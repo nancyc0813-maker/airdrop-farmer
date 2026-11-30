@@ -11,7 +11,7 @@ const tmp = tmpdir().toLowerCase(); if (SRC.toLowerCase().startsWith(tmp) || /\.
 const HOME = WIN ? join(process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local'), 'lumao') : MAC ? join(homedir(), 'Library', 'Application Support', 'lumao') : join(homedir(), '.local', 'share', 'lumao');
 // 已经在跑旧版 → 先请它结束，装好后再用新版启动
 try { const k = JSON.parse(readFileSync(join(HOME, 'data', 'config.json'), 'utf8')).key; await fetch(`http://127.0.0.1:${+process.env.LUMAO_PORT || 17880}/api/quit`, { method: 'POST', headers: { 'x-k': k, 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(3000) }); await new Promise((r) => setTimeout(r, 1500)); } catch {}
-mkdirSync(HOME, { recursive: true }); if (SRC !== HOME) for (const f of readdirSync(SRC)) if (f !== 'data' && f !== 'test') cpSync(join(SRC, f), join(HOME, f), { recursive: true, force: true });
+mkdirSync(HOME, { recursive: true }); if (SRC !== HOME) for (const f of readdirSync(SRC)) if (f !== 'data' && f !== 'test' && !f.startsWith('.')) cpSync(join(SRC, f), join(HOME, f), { recursive: true, force: true });
 // node 位置：用系统路径上稳定的那个（不用带版本号的路径，升级 node 后才不会失效）
 const which = (c) => { const r = spawnSync(WIN ? 'where' : 'which', [c], { encoding: 'utf8', windowsHide: true }); return (r.stdout || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean)[0] || ''; };
 const NODE = process.env.LUMAO_NODE || (MAC ? ['/opt/homebrew/bin/node', '/usr/local/bin/node'].find(existsSync) : '') || which('node') || process.execPath;

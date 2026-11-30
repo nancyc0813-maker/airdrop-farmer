@@ -2,6 +2,7 @@
 export const LANGS = { zh: '简体中文', en: 'English', vi: 'Tiếng Việt', ko: '한국어', ja: '日本語' };
 const D = {
   zh: {
+    aw_riskySign: "这个签名讯息可能会产生金钥、授权或移动资产，必须你自己确认",
     needTask: "先写要做什么任务", needPts: "先填积分或排名",
     needName: "请先填项目名称", needHttps: "链接要用 https:// 开头的网址", addedMine: "已加入：{n}",
     claimOnlyB: "仅限已合格", 'a:cClaimOnly': "只剩领取：快照已过，现在参加也拿不到，只有当时已合格的钱包能在截止前领", 'r:claimOnly': "只剩领取，不能再参加", 'k:claimOnly': "只剩领取，不能再参加",
@@ -78,6 +79,7 @@ const D = {
     tgNew: '🆕 新的值得做项目', tgClaim: '🎉 开放领取了', tgConfirmed: '📌 确认会发币／空投', tgActivity: '✨ 出了新活动', tgStatus: '状态：{a} → {b}', tgTodo: '📝 今天还没做的撸毛任务', tgLeft: '⏰ {n} 还剩 {d} 天截止（{e}）', tgDigest: '🪂 撸毛助手 每日摘要 {d}', tgWorthN: '值得做的项目：{n} 个', tgTodoN: '我的清单还没做：{n} 项', tgTestMsg: '✅ 撸毛助手：TG 通知设定成功', fundS: '融资', claimS: '可领', confS: '已确认',
   },
   en: {
+    aw_riskySign: "This signature message may derive keys, grant approval or move assets — you must confirm it yourself",
     needTask: "Type the task first", needPts: "Enter points or rank first",
     needName: "Enter a project name first", needHttps: "The link must be an https:// address", addedMine: "Added: {n}",
     claimOnlyB: "Eligible only", 'a:cClaimOnly': "Claim only: the snapshot has passed, joining now earns nothing — only wallets that already qualified can claim before the deadline", 'r:claimOnly': "Claim only — can no longer join", 'k:claimOnly': "Claim only — can no longer join",
@@ -154,6 +156,7 @@ const D = {
     tgNew: '🆕 New projects worth farming', tgClaim: '🎉 Claim is live', tgConfirmed: '📌 Token / airdrop confirmed', tgActivity: '✨ New activity', tgStatus: 'Status: {a} → {b}', tgTodo: '📝 Unfinished farming tasks today', tgLeft: '⏰ {n}: {d} day(s) left ({e})', tgDigest: '🪂 Airdrop Farmer daily digest {d}', tgWorthN: 'Worth-it projects: {n}', tgTodoN: 'Unfinished in my list: {n}', tgTestMsg: '✅ Airdrop Farmer: Telegram alerts are set up', fundS: 'Raised', claimS: 'Claimable', confS: 'Confirmed',
   },
   vi: {
+    aw_riskySign: "Tin nhắn ký này có thể tạo khóa, cấp quyền hoặc chuyển tài sản — bạn phải tự xác nhận",
     needTask: "Hãy nhập nhiệm vụ trước", needPts: "Hãy nhập điểm hoặc hạng trước",
     needName: "Hãy nhập tên dự án", needHttps: "Liên kết phải là địa chỉ https://", addedMine: "Đã thêm: {n}",
     claimOnlyB: "Chỉ ví đủ điều kiện", 'a:cClaimOnly': "Chỉ còn nhận: đã chụp snapshot, tham gia bây giờ không được gì — chỉ ví đã đủ điều kiện mới nhận được trước hạn", 'r:claimOnly': "Chỉ còn nhận, không thể tham gia", 'k:claimOnly': "Chỉ còn nhận, không thể tham gia",
@@ -230,6 +233,7 @@ const D = {
     tgNew: '🆕 Dự án mới đáng làm', tgClaim: '🎉 Đã mở nhận', tgConfirmed: '📌 Đã xác nhận token / airdrop', tgActivity: '✨ Có hoạt động mới', tgStatus: 'Trạng thái: {a} → {b}', tgTodo: '📝 Nhiệm vụ săn airdrop chưa làm hôm nay', tgLeft: '⏰ {n}: còn {d} ngày ({e})', tgDigest: '🪂 Tóm tắt hằng ngày {d}', tgWorthN: 'Dự án đáng làm: {n}', tgTodoN: 'Chưa làm trong danh sách: {n}', tgTestMsg: '✅ Trợ lý săn Airdrop: đã cài thông báo Telegram', fundS: 'Gọi vốn', claimS: 'Có thể nhận', confS: 'Đã xác nhận',
   },
   ko: {
+    aw_riskySign: "이 서명 메시지는 키 생성·권한 부여·자산 이동이 될 수 있어 직접 확인해야 합니다",
     needTask: "먼저 할 일을 입력하세요", needPts: "포인트나 순위를 먼저 입력하세요",
     needName: "프로젝트 이름을 먼저 입력하세요", needHttps: "링크는 https:// 주소여야 합니다", addedMine: "추가됨: {n}",
     claimOnlyB: "자격자만", 'a:cClaimOnly': "수령만 가능: 스냅샷이 끝나 지금 참여해도 받을 수 없으며, 이미 자격을 얻은 지갑만 마감 전에 수령 가능", 'r:claimOnly': "수령만 가능, 참여 불가", 'k:claimOnly': "수령만 가능, 참여 불가",
@@ -306,6 +310,7 @@ const D = {
     tgNew: '🆕 새로운 할 만한 프로젝트', tgClaim: '🎉 클레임 오픈', tgConfirmed: '📌 토큰/에어드랍 확정', tgActivity: '✨ 새 이벤트', tgStatus: '상태: {a} → {b}', tgTodo: '📝 오늘 미완료 파밍 할 일', tgLeft: '⏰ {n}: 마감까지 {d}일 ({e})', tgDigest: '🪂 파밍 도우미 일일 요약 {d}', tgWorthN: '할 만한 프로젝트: {n}개', tgTodoN: '내 목록 미완료: {n}개', tgTestMsg: '✅ 파밍 도우미: 텔레그램 알림 설정 완료', fundS: '투자', claimS: '클레임 가능', confS: '확정',
   },
   ja: {
+    aw_riskySign: "この署名メッセージは鍵の生成・承認・資産移動につながる可能性があるため、ご自身で確認してください",
     needTask: "先にタスクを入力してください", needPts: "先にポイントか順位を入力してください",
     needName: "先にプロジェクト名を入力してください", needHttps: "リンクは https:// で始まるアドレスにしてください", addedMine: "追加しました：{n}",
     claimOnlyB: "対象者のみ", 'a:cClaimOnly': "受け取りのみ：スナップショット済みのため今から参加しても対象外。すでに対象のウォレットだけが期限前に受け取れます", 'r:claimOnly': "受け取りのみ・参加不可", 'k:claimOnly': "受け取りのみ・参加不可",
