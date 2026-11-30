@@ -1,0 +1,135 @@
+/* ── 罗宾猫雷达 RCV2「品牌」外观移植：深紫底＋金色主色、环境光、卡片光泽、发光浮起。
+   只换画面不动功能；动画只动 transform／opacity。 ── */
+:root{--bg:#100C1A;--card:#171126;--card2:#1E1730;--line:rgba(255,214,120,.13);--ink:#FFF7EA;--mute:#9688AD;--m2:#C8BCD9;--gold:#FFC23D;--gold2:#FF8A3D;--green:#3CE3A0;--red:#FF5C8A;--purple:#B79BFF;--blue:#7DB4FF;--hov:#271E3D;--sel:#2A1F14;
+ --rcCard:#1E1730;--rcCardH:#271E3D;--rcCardB:rgba(255,214,120,.08);--rcR:16px;--rcRP:20px;
+ --rcShadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 34px -20px rgba(0,0,0,.9);--rcShadowH:0 22px 44px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,194,61,.35),0 0 30px -6px rgba(255,160,60,.35);
+ --rcSheen:linear-gradient(160deg,rgba(255,255,255,.035),transparent 40%);--accSoft:rgba(255,194,61,.13);--accLine:rgba(255,194,61,.42)}
+/* 环境光：画在页面底色上（不另开整页图层，省效能） */
+html,body{background:var(--bg)}
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(255,170,60,.16),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(150,100,255,.18),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(255,92,138,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-feature-settings:"tnum" 1}
+header#top{background:rgba(20,15,34,.72);border-bottom:1px solid var(--rcCardB)}
+nav#tabs .ti{background:var(--rcCard);box-shadow:inset 0 -2px 0 var(--gold),0 0 18px -6px rgba(255,194,61,.45)}
+/* 所有卡片：同一套底、光泽、圆角、阴影 */
+.pc,.ft,.kpi,.flt,.mc,.setCard,.led,.autoT,.calSide,.tblW,.note,.emptyBig,.mxW,.modBox,.pmBox,.wb,.wBook{background:var(--rcSheen),var(--rcCard)!important;border:1px solid var(--rcCardB)!important;box-shadow:var(--rcShadow);border-radius:var(--rcR)!important}
+.ft,.emptyBig,.kpi{border-radius:var(--rcRP)!important}
+.pc,.ft,.mc{transition:transform .25s var(--spring,cubic-bezier(.2,1.2,.3,1)),box-shadow .25s,background .2s}
+.pc:hover,.ft:hover,.mc:hover{transform:translateY(-3px);box-shadow:var(--rcShadowH);background:var(--rcSheen),var(--rcCardH)!important}
+.pc.sel{box-shadow:var(--rcShadowH)}
+/* 精选：比一般卡片大一号、金色光晕，跟下面清单做出层次 */
+.ft{min-height:178px;position:relative;overflow:hidden}
+
+.ftN b,.pcN b{color:var(--ink);letter-spacing:.1px}
+/* 数字：大、粗、等宽；标签：小、淡、加字距 */
+.pcM b,.ftM b,.kp b{font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.pcM b.money,.ftM b{background:linear-gradient(180deg,#FFE29A,#FFC23D 55%,#FF9F3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcM small,.ftM small,.kp small,.pcInv small{color:var(--mute);letter-spacing:.6px;font-size:11px}
+.kp b{font-size:26px}
+.kpi .kp{transition:background .2s}.kpi .kp:hover{background:rgba(255,194,61,.06)}
+.kpi .kp.on{background:linear-gradient(180deg,rgba(255,194,61,.14),rgba(255,194,61,.04));box-shadow:inset 0 -2px 0 var(--gold)}
+/* 按钮：金色主钮、玻璃次钮 */
+.btn.y{background:linear-gradient(180deg,#FFD36B,#FFC23D 55%,#FF9F3D)!important;color:#1D1203!important;border:0!important;box-shadow:0 8px 20px -10px rgba(255,170,60,.7)}
+.btn.y:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.g,.btn.s:not(.y):not(.r){background:rgba(255,255,255,.04)!important;border:1px solid var(--rcCardB)!important}
+.btn.g:hover{border-color:var(--accLine)!important}
+/* 徽章：降低饱和、统一圆角，避免满屏花花绿绿 */
+.b{border-radius:999px!important;font-weight:600}
+.b.n{background:rgba(255,255,255,.05)!important;color:var(--m2)!important;border-color:transparent!important}
+/* 输入框、搜寻 */
+.inp,#q,select.inp{background:rgba(10,7,18,.55)!important;border:1px solid var(--rcCardB)!important;border-radius:12px!important;color:var(--ink)!important;transition:border-color .2s,box-shadow .2s}
+.inp:focus,#q:focus{border-color:var(--accLine)!important;box-shadow:0 0 0 3px rgba(255,194,61,.12)!important;outline:none}
+/* 筛选列：选中项金色光条 */
+.flt .fo.on,.flt a.on{background:var(--accSoft)!important;color:var(--ink)!important;box-shadow:inset 2px 0 0 var(--gold)}
+/* 顶端资料来源：一颗胶囊 */
+#srcDots{display:flex}.srcPill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--rcCardB);background:rgba(255,255,255,.04);color:var(--m2);font-size:12.5px;cursor:pointer;transition:border-color .2s}
+.srcPill:hover{border-color:var(--accLine)}.dot.warn{background:var(--gold)!important;box-shadow:0 0 8px var(--gold)}
+/* 详情抽屉：玻璃感 */
+#drawer{background:linear-gradient(180deg,rgba(30,23,48,.97),rgba(20,15,34,.98))!important;border-left:1px solid var(--rcCardB)!important;backdrop-filter:blur(18px)}
+#drawer .sec{background:var(--rcSheen),rgba(255,255,255,.025);border:1px solid var(--rcCardB);border-radius:14px}
+/* 设定：每一列像卡片里的选项，滑过有底色 */
+.setCard{padding:18px 20px!important}.setCard h3{font-size:16px;letter-spacing:.2px}
+.setRow,.setCard .row{border-radius:12px;transition:background .2s}.setRow:hover{background:rgba(255,255,255,.03)}
+.setNav a.on,.setNav [data-sec].on{background:var(--accSoft)!important;color:var(--ink)!important;box-shadow:inset 2px 0 0 var(--gold)}
+/* 开关：金色 */
+input:checked+i,.sw input:checked+i{background:linear-gradient(90deg,#FFC23D,#FF9F3D)!important}
+/* 空状态 */
+.emptyBig{padding:46px 24px!important}.emptyBig .eIc{font-size:54px;filter:drop-shadow(0 10px 24px rgba(255,170,60,.35));animation:rcFloat 4s ease-in-out infinite}
+@keyframes rcFloat{50%{transform:translateY(-6px)}}
+/* 卷轴 */
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#40345E;border-radius:10px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:#5A4B80;background-clip:padding-box}
+@media (prefers-reduced-motion:reduce){.pc,.ft,.mc{transition:none}.emptyBig .eIc{animation:none}}
+.btn{color:var(--ink)}.btn.y{color:#1D1203!important}.btn.r{color:#fff}
+.mxT th{background:transparent!important}
+/* 互动层 2：滑鼠光点、按压、倾斜、详情分段进场 */
+.pc,.ft,.mc,.kp,.setCard,.mx{position:relative}
+.pc::before,.ft::before,.mc::before,.kp::before,.setCard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,194,61,.10),transparent 45%);z-index:0}
+.pc:hover::before,.ft:hover::before,.mc:hover::before,.kp:hover::before,.setCard:hover::before{opacity:1}
+.pc>*:not(.ftGlow):not(.pcS),.ft>*:not(.ftGlow),.mc>*,.kp>*:not(.ring){position:relative;z-index:1}
+.ft{transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .25s}
+.pc:active,.mc:active{transform:translateY(-1px) scale(.985)!important;transition-duration:.08s}
+.btn,.fo,.sortT a,.wc,.mxAdd,.srcPill{transition:transform .18s cubic-bezier(.2,1.2,.3,1),background .2s,border-color .2s,box-shadow .2s}
+.btn:active,.fo:active,.sortT a:active,.wc:active,.srcPill:active{transform:scale(.95)!important}
+.ftRow{scroll-snap-type:x proximity;cursor:grab}.ftRow.dragging{cursor:grabbing;scroll-snap-type:none}.ftRow.dragging .ft{pointer-events:none}.ftRow>*{scroll-snap-align:start}
+#drawer.on .sec,#drawer.open .sec,body.dOpen #drawer .sec{animation:rcSecIn .45s cubic-bezier(.2,.9,.2,1) both}
+#drawer .sec:nth-of-type(2){animation-delay:.05s}#drawer .sec:nth-of-type(3){animation-delay:.1s}#drawer .sec:nth-of-type(4){animation-delay:.15s}#drawer .sec:nth-of-type(5){animation-delay:.2s}
+@keyframes rcSecIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 开关：弹性小圆点 */
+.sw i::after,label.sw i::after{transition:transform .35s cubic-bezier(.2,1.4,.3,1)!important}
+/* 卡片里的加入钮：滑过转一下 */
+.pcAdd,.ab{transition:transform .3s cubic-bezier(.2,1.4,.3,1)}.pcAdd:hover{transform:rotate(90deg) scale(1.08)}
+@media (prefers-reduced-motion:reduce){.pc::before,.ft::before,.mc::before,.kp::before,.setCard::before{display:none}.ft{transform:none!important}#drawer .sec{animation:none!important}}
+/* ── 互动层 2：每一页都有（我的撸毛、日历、设定、详情、币安活动、无币协议、清单模式） ── */
+.mx::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(160px circle at var(--mx,50%) var(--my,50%),rgba(255,194,61,.14),transparent 60%)}.mx:hover::before{opacity:1}
+.mx{transition:transform .2s cubic-bezier(.2,1.2,.3,1),border-color .2s,background .2s}.mx:hover{transform:translateY(-2px);border-color:var(--accLine)}.mx:active{transform:scale(.96)}
+/* 列表类：滑过整列亮起＋左边金色光条滑入 */
+.fld,.tgR,.aRc,.aRun,.chR,.bnI,tbody tr,.ledR,.wRow{position:relative;transition:background .2s,transform .2s cubic-bezier(.2,1.2,.3,1)}
+.fld::after,.tgR::after,.aRc::after,.aRun::after,.chR::after,.bnI::after,tbody tr::after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;border-radius:2px;background:var(--gold);transform:scaleY(0);transition:transform .25s cubic-bezier(.2,1.2,.3,1);pointer-events:none}
+.fld:hover,.tgR:hover,.aRc:hover,.aRun:hover,.chR:hover,.bnI:hover,tbody tr:hover{background:rgba(255,194,61,.045)!important}
+.fld:hover::after,.tgR:hover::after,.aRc:hover::after,.aRun:hover::after,.chR:hover::after,.bnI:hover::after,tbody tr:hover::after{transform:scaleY(1)}
+.bnI:hover,.aRun:hover{transform:translateX(3px)}
+/* 列表进场：错落淡入 */
+.bnL>*,.tgR,.aRun,.fld,.cd:not(.x){animation:rcIn .4s cubic-bezier(.2,.9,.2,1) both}
+.bnL>*:nth-child(2),.tgR:nth-child(2),.aRun:nth-child(2),.fld:nth-child(2){animation-delay:.03s}.bnL>*:nth-child(3),.tgR:nth-child(3),.aRun:nth-child(3),.fld:nth-child(3){animation-delay:.06s}.bnL>*:nth-child(4),.tgR:nth-child(4),.aRun:nth-child(4),.fld:nth-child(4){animation-delay:.09s}.bnL>*:nth-child(n+5),.tgR:nth-child(n+5),.fld:nth-child(n+5){animation-delay:.12s}
+body.noAnim .bnL>*,body.noAnim .tgR,body.noAnim .aRun,body.noAnim .fld,body.noAnim .cd{animation:none!important}
+@keyframes rcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 任务打勾：弹一下 */
+.tgR input[type=checkbox]{transition:transform .25s cubic-bezier(.2,1.6,.3,1)}.tgR input[type=checkbox]:checked{transform:scale(1.15)}
+.tgR.done .tt{transition:color .3s,opacity .3s}
+/* 日历：格子浮起、今天呼吸光、事件胶囊滑过放大、换月滑动 */
+.cd{transition:transform .2s cubic-bezier(.2,1.2,.3,1),border-color .2s,background .2s;border-radius:12px}
+.cd:not(.x):hover{transform:translateY(-2px);background:rgba(255,194,61,.05)!important;border-color:var(--accLine)!important}
+.cd.td{box-shadow:0 0 0 1px var(--accLine),0 0 24px -6px rgba(255,194,61,.5);animation:rcIn .4s both,rcBreath 3.2s ease-in-out infinite .4s}
+@keyframes rcBreath{50%{box-shadow:0 0 0 1px var(--gold),0 0 30px -4px rgba(255,194,61,.65)}}
+.ce{transition:transform .18s cubic-bezier(.2,1.2,.3,1),filter .2s}.ce:hover{transform:translateX(2px) scale(1.03);filter:brightness(1.15)}
+.calG.slL{animation:rcSlL .38s cubic-bezier(.2,.9,.2,1)}.calG.slR{animation:rcSlR .38s cubic-bezier(.2,.9,.2,1)}
+@keyframes rcSlL{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes rcSlR{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+/* 设定：左边导航选中时滑动、开关弹性 */
+.setNav a,.setNav [data-sec]{transition:background .2s,color .2s,transform .2s cubic-bezier(.2,1.2,.3,1)}.setNav [data-sec]:hover{transform:translateX(3px)}
+.aTg i,.sw i{transition:background .25s}
+/* 钱包选择、来源胶囊、详情连结：滑过发光 */
+.wc:hover,.srcPill:hover{box-shadow:0 0 0 1px var(--accLine),0 0 18px -6px rgba(255,194,61,.45)}
+#drawer a.btn:hover,#drawer .lnk:hover{filter:brightness(1.12)}
+/* 待你批准：边框慢慢闪，提醒你 */
+.gate{animation:rcGate 2.4s ease-in-out infinite}@keyframes rcGate{50%{box-shadow:0 0 0 1px var(--gold),0 0 26px -6px rgba(255,194,61,.55)}}
+@media (prefers-reduced-motion:reduce){.bnL>*,.tgR,.aRun,.fld,.cd,.cd.td,.gate,.calG{animation:none!important}.mx::before{display:none}}
+.cd:not(.x){background:rgba(255,255,255,.022)!important;border:1px solid var(--rcCardB)!important}.cd.past{opacity:.55}.cd.td{background:linear-gradient(180deg,rgba(255,194,61,.10),rgba(255,194,61,.03))!important}
+.ce{background:rgba(183,155,255,.12)!important;color:var(--m2)!important;border-radius:8px}.ce.mine{background:rgba(255,194,61,.16)!important;color:var(--ink)!important}
+/* 详情：头部做成跟首页精选卡一样（大标志、金色光晕），资料表做成卡片 */
+#drawer .dh{position:relative;overflow:hidden;padding:18px;margin:-6px -4px 14px;border-radius:var(--rcRP);background:var(--rcSheen),linear-gradient(135deg,#2A1F45,#1E1730 60%)!important;border:1px solid var(--rcCardB);box-shadow:var(--rcShadow)}
+#drawer .dh::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.22),transparent 70%);pointer-events:none}
+#drawer .dh h2{font-size:22px;letter-spacing:.2px}#drawer .dh .x{position:relative;z-index:1}
+#drawer .kv{background:var(--rcSheen),var(--rcCard);border:1px solid var(--rcCardB);border-radius:var(--rcR);padding:12px 16px;box-shadow:var(--rcShadow);row-gap:0!important}
+#drawer .kv>span{padding:9px 0;border-bottom:1px solid rgba(255,214,120,.06)}#drawer .kv>span:nth-last-child(-n+2){border-bottom:0}
+#drawer .kv>span:nth-child(odd){color:var(--mute);font-size:12px;letter-spacing:.5px}
+#drawer .kv b.money{font-size:20px;font-weight:800;background:linear-gradient(180deg,#FFE29A,#FFC23D 55%,#FF9F3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 表格（无币协议、清单模式）：表头跟首页统计列同色、项目名金色滑过 */
+.tbl thead th{background:rgba(255,194,61,.05)!important;color:var(--mute);letter-spacing:.6px;font-size:11.5px}
+.tbl tbody td b{transition:color .2s}.tbl tbody tr:hover td b{color:var(--gold)}
+/* 排序列太长（越南文等）：排序可横向滑动，数量和卡片／清单切换永远留在同一行右边 */
+.tb{flex-wrap:nowrap}.tb .srch{flex:1 1 200px;min-width:160px}.tb .sortT{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.tb .sortT::-webkit-scrollbar{display:none}.tb .sortT a{flex:none}.tb .cnt,.tb .vw{flex:none}
+@media (max-width:760px){.tb{flex-wrap:wrap}}
+.pcM:empty{display:none}
+.cnt::after{content:none}.tb .cnt{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.pcM{flex-wrap:wrap;row-gap:6px}.pcM small{white-space:nowrap}.pcM:empty+*{margin-top:14px}
+.pcInv{display:flex;align-items:baseline;gap:6px;min-width:0}.pcInv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.pcInv small,.pcInv em{flex:none}
+.kpi.mk .kpR{justify-content:flex-start}
+.setCard .fld{padding:12px 14px;margin:0 -14px;border-radius:10px}

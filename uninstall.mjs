@@ -1,0 +1,8 @@
+// 移除：关掉开机自动启动、删桌面图示、结束程式。你的资料（data 资料夹）不会删。
+import { rmSync, readFileSync } from 'node:fs'; import { spawnSync } from 'node:child_process'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url'; import { homedir } from 'node:os';
+const ROOT = dirname(fileURLToPath(import.meta.url)); const PORT = +process.env.LUMAO_PORT || 17880; const NAMES = ['撸毛助手', 'Airdrop Farmer', 'Tro ly Airdrop', '에어드랍 파밍 도우미', 'エアドロップ助手'];
+if (process.platform === 'win32') { for (const f of ['lumao-autostart.vbs', 'lumao-autostart.lnk']) rmSync(join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', f), { force: true });
+  const ps = `$d=[Environment]::GetFolderPath('Desktop');${NAMES.map((n) => `Remove-Item -LiteralPath (Join-Path $d '${n.replace(/'/g, "''")}.lnk') -ErrorAction SilentlyContinue`).join(';')}`; spawnSync('powershell', ['-NoProfile', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], { windowsHide: true }); }
+if (process.platform === 'darwin') { const p = join(homedir(), 'Library', 'LaunchAgents', 'app.lumao.helper.plist'); spawnSync('launchctl', ['unload', p]); rmSync(p, { force: true }); rmSync(join(homedir(), 'Library', 'Application Support', 'lumao-setup'), { recursive: true, force: true }); for (const n of NAMES) { rmSync(join(homedir(), 'Desktop', n + '.command'), { force: true }); rmSync(join(homedir(), 'Desktop', n + '.app'), { recursive: true, force: true }); } }
+try { const k = JSON.parse(readFileSync(join(ROOT, 'data', 'config.json'), 'utf8')).key; await fetch(`http://127.0.0.1:${PORT}/api/quit`, { method: 'POST', headers: { 'x-k': k, 'content-type': 'application/json' }, body: '{}' }); } catch {}
+console.log('\n✅ Removed / 已移除 / Đã gỡ / 제거됨 / 削除しました  (data/ kept)\n');
