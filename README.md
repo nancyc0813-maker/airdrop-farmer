@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/nancyc0813-maker/airdrop-farmer/mai
 
 **出问题**：「设定 → 运行纪录 → 复制诊断报告」，整段贴给你的 AI 或开 Issue（报告里的金钥、网址密码已自动遮住）。
 
-移除：Windows 双击 `移除（Windows）.bat`；Mac 在终端机执行 `node ~/Library/Application\ Support/lumao/uninstall.mjs`（你的资料不会删）。
+移除：Windows 双击 `移除（Windows）.bat`；Mac 在终端机执行 `bash ~/Library/Application\ Support/lumao/移除（Mac）.command`（你的资料不会删）。
 
 - EN: Mac — open Terminal, paste the line above, press Enter (Node.js is downloaded and verified automatically, no admin password). Windows — install Node.js, Code → Download ZIP, extract, double-click the .bat. Updates install automatically.
 - VI: Mac — mở Terminal, dán dòng lệnh ở trên rồi nhấn Enter. Windows — cài Node.js, Code → Download ZIP, giải nén, nhấp đúp file .bat. Tự động cập nhật.
