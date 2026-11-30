@@ -396,8 +396,46 @@ const TY = {
   'Staking': ['质押', 'Staking', '스테이킹', 'ステーキング'], 'Analytics': ['数据分析', 'Phân tích', '분석', '分析'], 'Social': ['社交', 'Mạng xã hội', '소셜', 'ソーシャル'], 'NFT': ['NFT', 'NFT', 'NFT', 'NFT'],
   'Bridge': ['跨链桥', 'Bridge', '브리지', 'ブリッジ'], 'Wallet': ['钱包', 'Ví', '지갑', 'ウォレット'], 'Mainnet': ['主网', 'Mainnet', '메인넷', 'メインネット'], 'Node': ['节点', 'Node', '노드', 'ノード'],
 };
+Object.assign(TY, {
+  "Dexs": ["去中心化交易所", "DEX", "DEX", "DEX"],
+  "Liquid Staking": ["流动性质押", "Staking thanh khoản", "유동성 스테이킹", "リキッドステーキング"],
+  "Risk Curators": ["风险策展", "Quản lý rủi ro", "리스크 큐레이터", "リスクキュレーター"],
+  "Lending": ["借贷", "Cho vay", "대출", "レンディング"],
+  "Onchain Capital Allocator": ["链上资金配置", "Phân bổ vốn on-chain", "온체인 자본 배분", "オンチェーン資金運用"],
+  "Yield": ["收益", "Lợi suất", "수익", "利回り"],
+  "Yield Aggregator": ["收益聚合", "Tổng hợp lợi suất", "수익 애그리게이터", "利回りアグリゲーター"],
+  "Derivatives": ["衍生品", "Phái sinh", "파생상품", "デリバティブ"],
+  "Basis Trading": ["基差交易", "Giao dịch basis", "베이시스 트레이딩", "ベーシス取引"],
+  "Anchor BTC": ["锚定 BTC", "BTC neo giá", "앵커 BTC", "アンカーBTC"],
+  "Uncollateralized Lending": ["无抵押借贷", "Cho vay không thế chấp", "무담보 대출", "無担保レンディング"],
+  "Liquidity Manager": ["流动性管理", "Quản lý thanh khoản", "유동성 관리", "流動性管理"],
+  "Farm": ["挖矿", "Farm", "파밍", "ファーム"],
+  "Staking Pool": ["质押池", "Pool staking", "스테이킹 풀", "ステーキングプール"],
+  "Insurance": ["保险", "Bảo hiểm", "보험", "保険"],
+  "Payments": ["支付", "Thanh toán", "결제", "決済"],
+  "Prediction Market": ["预测市场", "Thị trường dự đoán", "예측 시장", "予測市場"],
+  "CDP": ["抵押稳定币（CDP）", "CDP", "CDP", "CDP"],
+  "Collateral Markets": ["抵押品市场", "Thị trường tài sản thế chấp", "담보 시장", "担保市場"],
+  "Restaking": ["再质押", "Restaking", "리스테이킹", "リステーキング"],
+  "Options Vault": ["期权金库", "Vault quyền chọn", "옵션 볼트", "オプションボールト"],
+  "Options": ["期权", "Quyền chọn", "옵션", "オプション"],
+  "Liquid Restaking": ["流动性再质押", "Liquid restaking", "유동성 리스테이킹", "リキッドリステーキング"],
+  "DEX Aggregator": ["DEX 聚合器", "Tổng hợp DEX", "DEX 애그리게이터", "DEXアグリゲーター"],
+  "Decentralized BTC": ["去中心化 BTC", "BTC phi tập trung", "탈중앙 BTC", "分散型BTC"],
+  "CeDeFi": ["CeDeFi", "CeDeFi", "CeDeFi", "CeDeFi"],
+  "Restaked BTC": ["再质押 BTC", "BTC restaking", "리스테이킹 BTC", "リステークBTC"],
+  "Leveraged Farming": ["杠杆挖矿", "Farm đòn bẩy", "레버리지 파밍", "レバレッジファーミング"],
+  "Dual-Token Stablecoin": ["双代币稳定币", "Stablecoin hai token", "이중 토큰 스테이블코인", "デュアルトークン型ステーブルコイン"],
+  "Privacy": ["隐私", "Quyền riêng tư", "프라이버시", "プライバシー"],
+  "OTC Marketplace": ["场外交易市场", "Chợ OTC", "OTC 마켓", "OTCマーケット"],
+  "Liquidity Automation": ["流动性自动化", "Tự động hóa thanh khoản", "유동성 자동화", "流動性自動化"],
+  "Stablecoin Issuer": ["稳定币发行", "Phát hành stablecoin", "스테이블코인 발행", "ステーブルコイン発行"],
+  "Perpetuals": ["永续合约", "Hợp đồng vĩnh cửu", "무기한 선물", "無期限先物"],
+  "Liquidations": ["清算", "Thanh lý", "청산", "清算"],
+}); /* DefiLlama 协议分类 */
 const TYI = { zh: 0, vi: 1, ko: 2, ja: 3 };
-export const tyName = (lang, x) => (TY[x] && TYI[lang] != null ? TY[x][TYI[lang]] : x);
+const ty1 = (lang, x) => (TY[x] && TYI[lang] != null ? TY[x][TYI[lang]] : x);
+export const tyName = (lang, x) => String(x || '').split(' / ').map((y) => ty1(lang, y.trim())).join(' / '); /* 「借贷 / 收益」这种组合分类逐段翻 */
 // 来源网站的等级字（成本／难度／评级）
 const LV = { 'very high': ['非常高', 'Rất cao', '매우 높음', '非常に高い'], high: ['高', 'Cao', '높음', '高い'], medium: ['中', 'Trung bình', '보통', '中'], low: ['低', 'Thấp', '낮음', '低い'], 'very low': ['非常低', 'Rất thấp', '매우 낮음', '非常に低い'], hard: ['难', 'Khó', '어려움', '難しい'], easy: ['简单', 'Dễ', '쉬움', '簡単'], free: ['免费', 'Miễn phí', '무료', '無料'] };
 export const lvName = (lang, x) => { const v = LV[String(x || '').trim().toLowerCase()]; return v && TYI[lang] != null ? v[TYI[lang]] : x; };
