@@ -140,3 +140,4 @@ body.noAnim .bnL>*,body.noAnim .tgR,body.noAnim .aRun,body.noAnim .fld,body.noAn
 /* 精选卡：没有融资就显示 X 影响力／热度／TVL（白字，金色只给融资）；底部列永远贴底，不会中间空一块 */
 .ftM.alt b{background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
 .ft{display:flex;flex-direction:column}.ft>.ftF{margin-top:auto}
+.ab{padding:0!important;display:inline-grid!important;place-items:center;line-height:1}
