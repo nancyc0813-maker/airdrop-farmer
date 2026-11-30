@@ -35,10 +35,21 @@ if (WIN) {
   spawnSync('launchctl', ['unload', plist]); spawnSync('launchctl', ['load', '-w', plist]);
   /* 桌面图示做成真正的 Mac 程式（.app），双击不会跳出终端机视窗；旧版的 .command 一并清掉 */
   const desk = join(homedir(), 'Desktop'); mkdirSync(desk, { recursive: true }); try { rmSync(join(desk, NAME + '.command'), { force: true }); } catch {}
-  icon = join(desk, NAME + '.app'); rmSync(icon, { recursive: true, force: true }); mkdirSync(join(icon, 'Contents', 'MacOS'), { recursive: true }); mkdirSync(join(icon, 'Contents', 'Resources'), { recursive: true });
-  writeFileSync(join(icon, 'Contents', 'Info.plist'), `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleExecutable</key><string>lumao</string><key>CFBundleIdentifier</key><string>app.lumao.open</string><key>CFBundleName</key><string>${xml(NAME)}</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>icon</string><key>LSUIElement</key><true/></dict></plist>\n`);
-  const exe = join(icon, 'Contents', 'MacOS', 'lumao'); writeFileSync(exe, `#!/bin/bash\nexec ${shq(NODE)} ${shq(join(HOME, 'open.mjs'))}\n`); chmodSync(exe, 0o755);
-  try { const png = join(SRC, 'assets', 'logo256.png'); if (existsSync(png)) { const set = join(tmpdir(), 'lumao.iconset'); rmSync(set, { recursive: true, force: true }); mkdirSync(set); for (const z of [16, 32, 128, 256, 512]) spawnSync('sips', ['-z', String(z), String(z), png, '--out', join(set, `icon_${z}x${z}.png`)]); spawnSync('iconutil', ['-c', 'icns', set, '-o', join(icon, 'Contents', 'Resources', 'icon.icns')]); } } catch {} /* 有 icon.png 就转成 Mac 图示（系统内建工具） */
+  /* Apple 建议不要用 shell 脚本当 .app 的主程式（Finder 双击会打不开，例 -10669）：改用系统内建 osacompile 做成标准的 AppleScript 小程式，
+     换上图示后用 ad-hoc 签名、清掉隔离标记；万一没有 osacompile 才退回旧做法 */
+  icon = join(desk, NAME + '.app'); rmSync(icon, { recursive: true, force: true });
+  const asq = (x) => '"' + String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  const cmd = `${shq(NODE)} ${shq(join(HOME, 'open.mjs'))} > /dev/null 2>&1 &`;
+  const osa = spawnSync('osacompile', ['-o', icon, '-e', `do shell script ${asq(cmd)}`]);
+  const RES = join(icon, 'Contents', 'Resources'); let iconFile = 'applet';
+  if (osa.status !== 0 || !existsSync(join(icon, 'Contents', 'MacOS'))) { /* 退回：自己组 .app */
+    rmSync(icon, { recursive: true, force: true }); mkdirSync(join(icon, 'Contents', 'MacOS'), { recursive: true }); mkdirSync(RES, { recursive: true }); iconFile = 'icon';
+    writeFileSync(join(icon, 'Contents', 'Info.plist'), `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>CFBundleExecutable</key><string>lumao</string><key>CFBundleIdentifier</key><string>app.lumao.open</string><key>CFBundleName</key><string>${xml(NAME)}</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>icon</string></dict></plist>\n`);
+    const exe = join(icon, 'Contents', 'MacOS', 'lumao'); writeFileSync(exe, `#!/bin/bash\nexec ${shq(NODE)} ${shq(join(HOME, 'open.mjs'))}\n`); chmodSync(exe, 0o755); }
+  else { const pl = join(icon, 'Contents', 'Info.plist'); spawnSync('plutil', ['-replace', 'CFBundleIdentifier', '-string', 'app.lumao.open', pl]); spawnSync('plutil', ['-replace', 'CFBundleName', '-string', NAME, pl]); }
+  try { const png = join(SRC, 'assets', 'logo256.png'); if (existsSync(png)) { const set = join(tmpdir(), 'lumao.iconset'); rmSync(set, { recursive: true, force: true }); mkdirSync(set); for (const z of [16, 32, 128, 256, 512]) spawnSync('sips', ['-z', String(z), String(z), png, '--out', join(set, `icon_${z}x${z}.png`)]); spawnSync('iconutil', ['-c', 'icns', set, '-o', join(RES, iconFile + '.icns')]); } } catch {} /* 图示（系统内建工具） */
+  spawnSync('xattr', ['-cr', icon]); spawnSync('codesign', ['--force', '--deep', '--sign', '-', icon]); /* 先清掉多余属性（不清的话签名会失败），改过内容要重新签名（ad-hoc） */
+  spawnSync('/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister', ['-f', icon]); /* 让 Finder 马上认得新图示 */
 } else { console.log('Linux: run  node run.mjs  at login, open with  node open.mjs'); }
 spawn(NODE, [join(HOME, 'open.mjs')], { cwd: HOME, detached: true, stdio: 'ignore', windowsHide: true }).unref();
 console.log(`\n${MSG[0]}\n${MSG[1]}\n${MSG[2]}${icon || '-'}\n${MSG[3]}\n`);
