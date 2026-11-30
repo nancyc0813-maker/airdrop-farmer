@@ -2,6 +2,8 @@
 export const LANGS = { zh: '简体中文', en: 'English', vi: 'Tiếng Việt', ko: '한국어', ja: '日本語' };
 const D = {
   zh: {
+    logAlready: "已经在运行（这次重复启动已自动略过）", logPortOther: "端口被其他程式占用，请关掉占用的程式或改用别的端口",
+    onePoint: "已记 1 笔。再记一笔就会画出走势。",
     upE_badSig: "更新文件的签名不对，已忽略（不是作者发布的）", upE_net: "连不上 GitHub，稍后会再试", upE_badHash: "下载的文件校验不通过，稍后会再试", updSkip: "v{v} 在这台电脑打不开，已退回并跳过，等下一版",
     updTitle: "版本更新", updNew: "有新版 v{v}", updLatest: "已经是最新版", updHint: "程式会自动更新：每 15 分钟检查一次，有新版就马上换上（自动任务跑完才换），你的设定和纪录都不会动。新版万一打不开，会自动退回旧版。", updCur: "目前版本", updLast: "上次检查", updErr: "检查失败", updNow: "立即更新", updCheck: "检查更新", updDoing: "处理中…", updDone: "已更新到 v{v}，几秒后自动重新载入",
     as_unverified: "做完了但无法确认成功", aNeedDone: "先填「完成后画面要出现的字」，才能确认真的成功，也才能开自动",
@@ -73,6 +75,8 @@ const D = {
     tgNew: '🆕 新的值得做项目', tgClaim: '🎉 开放领取了', tgConfirmed: '📌 确认会发币／空投', tgActivity: '✨ 出了新活动', tgStatus: '状态：{a} → {b}', tgTodo: '📝 今天还没做的撸毛任务', tgLeft: '⏰ {n} 还剩 {d} 天截止（{e}）', tgDigest: '🪂 撸毛助手 每日摘要 {d}', tgWorthN: '值得做的项目：{n} 个', tgTodoN: '我的清单还没做：{n} 项', tgTestMsg: '✅ 撸毛助手：TG 通知设定成功', fundS: '融资', claimS: '可领', confS: '已确认',
   },
   en: {
+    logAlready: "Already running (duplicate start skipped)", logPortOther: "The port is used by another program; close it or use another port",
+    onePoint: "1 record so far. Log one more to see the trend.",
     upE_badSig: "Update signature invalid — ignored (not from the author)", upE_net: "Cannot reach GitHub, will retry later", upE_badHash: "Downloaded file failed verification, will retry later", updSkip: "v{v} failed to start here, rolled back and skipped until the next version",
     updTitle: "Updates", updNew: "New version v{v}", updLatest: "Up to date", updHint: "Updates install automatically: checked every 15 minutes and applied right away (after any running auto task). Your settings and records are never touched. If a new version fails to start, it rolls back automatically.", updCur: "Current version", updLast: "Last checked", updErr: "Check failed", updNow: "Update now", updCheck: "Check for updates", updDoing: "Working…", updDone: "Updated to v{v}, reloading in a few seconds",
     as_unverified: "Finished, success not confirmed", aNeedDone: "Fill in \"Text that must appear when done\" so success can be confirmed — required before turning on Auto",
@@ -144,6 +148,8 @@ const D = {
     tgNew: '🆕 New projects worth farming', tgClaim: '🎉 Claim is live', tgConfirmed: '📌 Token / airdrop confirmed', tgActivity: '✨ New activity', tgStatus: 'Status: {a} → {b}', tgTodo: '📝 Unfinished farming tasks today', tgLeft: '⏰ {n}: {d} day(s) left ({e})', tgDigest: '🪂 Airdrop Farmer daily digest {d}', tgWorthN: 'Worth-it projects: {n}', tgTodoN: 'Unfinished in my list: {n}', tgTestMsg: '✅ Airdrop Farmer: Telegram alerts are set up', fundS: 'Raised', claimS: 'Claimable', confS: 'Confirmed',
   },
   vi: {
+    logAlready: "Đã đang chạy (bỏ qua lần khởi động trùng)", logPortOther: "Cổng đang bị chương trình khác dùng; hãy tắt nó hoặc đổi cổng",
+    onePoint: "Đã ghi 1 lần. Ghi thêm 1 lần nữa để thấy xu hướng.",
     upE_badSig: "Chữ ký bản cập nhật không đúng — đã bỏ qua", upE_net: "Không kết nối được GitHub, sẽ thử lại sau", upE_badHash: "Tệp tải về không khớp, sẽ thử lại sau", updSkip: "v{v} không chạy được trên máy này, đã quay về và bỏ qua",
     updTitle: "Cập nhật", updNew: "Có bản mới v{v}", updLatest: "Đã là bản mới nhất", updHint: "Tự động cập nhật: kiểm tra mỗi 15 phút, có bản mới là cài ngay (sau khi tác vụ tự động chạy xong). Cài đặt và dữ liệu của bạn không bị đụng tới. Nếu bản mới không chạy được sẽ tự quay về bản cũ.", updCur: "Phiên bản hiện tại", updLast: "Kiểm tra lần cuối", updErr: "Kiểm tra thất bại", updNow: "Cập nhật ngay", updCheck: "Kiểm tra cập nhật", updDoing: "Đang xử lý…", updDone: "Đã cập nhật lên v{v}, sẽ tải lại sau vài giây",
     as_unverified: "Đã chạy xong nhưng chưa xác nhận thành công", aNeedDone: "Hãy điền \"Chữ phải xuất hiện khi xong\" để xác nhận thành công — bắt buộc trước khi bật Tự động",
@@ -215,6 +221,8 @@ const D = {
     tgNew: '🆕 Dự án mới đáng làm', tgClaim: '🎉 Đã mở nhận', tgConfirmed: '📌 Đã xác nhận token / airdrop', tgActivity: '✨ Có hoạt động mới', tgStatus: 'Trạng thái: {a} → {b}', tgTodo: '📝 Nhiệm vụ săn airdrop chưa làm hôm nay', tgLeft: '⏰ {n}: còn {d} ngày ({e})', tgDigest: '🪂 Tóm tắt hằng ngày {d}', tgWorthN: 'Dự án đáng làm: {n}', tgTodoN: 'Chưa làm trong danh sách: {n}', tgTestMsg: '✅ Trợ lý săn Airdrop: đã cài thông báo Telegram', fundS: 'Gọi vốn', claimS: 'Có thể nhận', confS: 'Đã xác nhận',
   },
   ko: {
+    logAlready: "이미 실행 중입니다 (중복 실행은 건너뜀)", logPortOther: "다른 프로그램이 포트를 사용 중입니다. 해당 프로그램을 닫거나 다른 포트를 사용하세요",
+    onePoint: "1개 기록됨. 하나 더 기록하면 추이를 볼 수 있어요.",
     upE_badSig: "업데이트 서명이 올바르지 않아 무시했습니다", upE_net: "GitHub에 연결할 수 없어 나중에 다시 시도합니다", upE_badHash: "다운로드한 파일 검증 실패, 나중에 다시 시도합니다", updSkip: "v{v}이(가) 실행되지 않아 이전 버전으로 돌아가고 건너뜁니다",
     updTitle: "업데이트", updNew: "새 버전 v{v}", updLatest: "최신 버전입니다", updHint: "자동 업데이트: 15분마다 확인하고 새 버전이 있으면 바로 적용합니다(실행 중인 자동 작업이 끝난 뒤). 설정과 기록은 건드리지 않습니다. 새 버전이 실행되지 않으면 자동으로 이전 버전으로 돌아갑니다.", updCur: "현재 버전", updLast: "마지막 확인", updErr: "확인 실패", updNow: "지금 업데이트", updCheck: "업데이트 확인", updDoing: "처리 중…", updDone: "v{v}로 업데이트됨, 잠시 후 새로고침",
     as_unverified: "끝났지만 성공 여부 미확인", aNeedDone: "\"완료 시 나타나야 할 문구\"를 채워야 성공을 확인할 수 있고 자동도 켤 수 있습니다",
@@ -286,6 +294,8 @@ const D = {
     tgNew: '🆕 새로운 할 만한 프로젝트', tgClaim: '🎉 클레임 오픈', tgConfirmed: '📌 토큰/에어드랍 확정', tgActivity: '✨ 새 이벤트', tgStatus: '상태: {a} → {b}', tgTodo: '📝 오늘 미완료 파밍 할 일', tgLeft: '⏰ {n}: 마감까지 {d}일 ({e})', tgDigest: '🪂 파밍 도우미 일일 요약 {d}', tgWorthN: '할 만한 프로젝트: {n}개', tgTodoN: '내 목록 미완료: {n}개', tgTestMsg: '✅ 파밍 도우미: 텔레그램 알림 설정 완료', fundS: '투자', claimS: '클레임 가능', confS: '확정',
   },
   ja: {
+    logAlready: "すでに起動しています（重複起動はスキップ）", logPortOther: "ポートが他のプログラムで使用中です。そのプログラムを閉じるか別のポートを使ってください",
+    onePoint: "1 件記録済み。もう 1 件記録すると推移が表示されます。",
     upE_badSig: "更新の署名が正しくないため無視しました", upE_net: "GitHub に接続できません。後で再試行します", upE_badHash: "ダウンロードしたファイルの検証に失敗。後で再試行します", updSkip: "v{v} はこのPCで起動しなかったため、前の版に戻してスキップしました",
     updTitle: "アップデート", updNew: "新バージョン v{v}", updLatest: "最新版です", updHint: "自動アップデート：15分ごとに確認し、新しい版があればすぐ適用します（実行中の自動タスクが終わってから）。設定や記録はそのままです。新しい版が起動しない場合は自動で前の版に戻ります。", updCur: "現在のバージョン", updLast: "最終確認", updErr: "確認に失敗", updNow: "今すぐ更新", updCheck: "アップデートを確認", updDoing: "処理中…", updDone: "v{v} に更新しました。数秒後に再読み込みします",
     as_unverified: "終了したが成功は未確認", aNeedDone: "「完了時に表示されるべき文字」を入れると成功を確認でき、自動もオンにできます",
@@ -376,3 +386,5 @@ export const tyName = (lang, x) => (TY[x] && TYI[lang] != null ? TY[x][TYI[lang]
 // 来源网站的等级字（成本／难度／评级）
 const LV = { 'very high': ['非常高', 'Rất cao', '매우 높음', '非常に高い'], high: ['高', 'Cao', '높음', '高い'], medium: ['中', 'Trung bình', '보통', '中'], low: ['低', 'Thấp', '낮음', '低い'], 'very low': ['非常低', 'Rất thấp', '매우 낮음', '非常に低い'], hard: ['难', 'Khó', '어려움', '難しい'], easy: ['简单', 'Dễ', '쉬움', '簡単'], free: ['免费', 'Miễn phí', '무료', '無料'] };
 export const lvName = (lang, x) => { const v = LV[String(x || '').trim().toLowerCase()]; return v && TYI[lang] != null ? v[TYI[lang]] : x; };
+// 距离某天还有几天（按本机日历日相减）：今天截止＝0（显示「今天」）、明天＝1；不受现在几点影响
+export const daysTo = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return null; const n = new Date(); return Math.round((new Date(+m[1], m[2] - 1, +m[3]) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400e3); };

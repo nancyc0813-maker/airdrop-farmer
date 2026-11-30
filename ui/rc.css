@@ -133,3 +133,6 @@ body.noAnim .bnL>*,body.noAnim .tgR,body.noAnim .aRun,body.noAnim .fld,body.noAn
 .pcInv{display:flex;align-items:baseline;gap:6px;min-width:0}.pcInv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.pcInv small,.pcInv em{flex:none}
 .kpi.mk .kpR{justify-content:flex-start}
 .setCard .fld{padding:12px 14px;margin:0 -14px;border-radius:10px}
+/* 日历图例：纯说明，不是按钮 */
+.calLg{display:flex;gap:14px;align-items:center}.lgI{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);cursor:default;user-select:none}
+.lgD{width:10px;height:10px;border-radius:3px;display:inline-block}.lgD.start{background:rgba(183,155,255,.55)}.lgD.end{background:rgba(255,194,61,.55)}.lgD.mine{background:transparent;border:1.5px solid var(--gold)}

@@ -4,6 +4,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url)); const PORT = +process.env.
 const up = () => new Promise((r) => { const s = net.connect(PORT, '127.0.0.1'); s.on('connect', () => { s.destroy(); r(true); }); s.on('error', () => r(false)); });
 const key = () => { try { return JSON.parse(readFileSync(join(ROOT, 'data', 'config.json'), 'utf8')).key; } catch { return ''; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* 刚安装／刚开机时，开机启动的程式可能正在起来：先等它最多 3 秒，还没起来才自己启动，避免同时开两个 */
+for (let i = 0; i < 10 && !(await up()); i++) await sleep(T.pollMs);
 if (!(await up())) { spawn(process.execPath, [join(ROOT, 'run.mjs')], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref(); const t0 = Date.now(); while (Date.now() - t0 < T.waitMs && !(await up() && key())) await sleep(T.pollMs); }
 const url = `http://127.0.0.1:${PORT}/?k=${key()}`; const app = ['--app=' + url, '--start-maximized'];
 const E = process.env; const cands = process.platform === 'win32'
