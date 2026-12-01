@@ -34,3 +34,12 @@ curl -fsSL https://raw.githubusercontent.com/nancyc0813-maker/airdrop-farmer/mai
   2. OKX AI 钱包（可全自动）：终端执行 `npx -y @okxweb3/onchainos-installer install`，再 `onchainos wallet login 你的邮箱`。
   3. 币安 AI 钱包（只做链上交易，网站登入大多不行）：`npm install -g @binance/agentic-wallet`，`baw auth signin`，并在币安 App 打开开发者模式。
 - 安全规则：紧急全停、每笔／每天金额上限、陌生网站先问你、无上限授权／Permit／转币给别人一律要你亲自批准、遇到验证码或找不到按钮就停下来等你（不会假装完成）、每一步存截图。不破解验证码、不做多开防侦测。
+
+## 🛠 回报问题（隐私说明）
+设定 → 运行纪录 → 「回报问题」：写下遇到的问题、按「送出回报」，就会直接送到开发者的 Telegram。
+
+- **只有你按「送出」才会送**，工具不会自动回报任何东西
+- 送出前可以按「看看会送出的内容」，看到的就是实际送出的全部内容
+- 送出的只有：你写的说明、工具版本、作业系统、资料来源状态、最近 25 行运行纪录；金钥、钱包地址、电脑使用者名称都会先自动遮掉
+- 收件站是 `lumao-report.nightshift-hood.workers.dev`，程式完全公开在这个专案的 [`report-worker.js`](report-worker.js)：只收回报、不存 IP（IP 只用来限制频率，一小时后自动消失）
+- ⚠️ **我们绝不会主动私讯你，也绝不会跟你要私钥、助记词，或叫你连钱包「修复」。有人这样做就是诈骗。**

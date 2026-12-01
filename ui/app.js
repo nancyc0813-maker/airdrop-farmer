@@ -3,13 +3,10 @@ const K = new URLSearchParams(location.search).get('k') || ''; const RM = () => 
 let S = null, TAB = 'discover', F = { q: '', st: '', ty: '', ch: '', card: 'all', sort: 'score', fund: 0, kyc: '', wk: '', view: (() => { try { return localStorage.getItem('lm.view') || 'card'; } catch { return 'card'; } })(), more: '' }, OPEN = null;
 const $ = (s) => document.querySelector(s); const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lang = () => S?.set?.['ui.lang'] || S?.lang || 'zh'; const t = (k, a) => tr(lang(), k, a);
-/* 回报问题：开 GitHub 的新问题页（内容先在这里组好、遮掉敏感资料，使用者在 GitHub 上看过才送出） */
-const REPO_ISSUE = 'https://github.com/nancyc0813-maker/airdrop-farmer/issues/new';
-async function repBody() { const d = ($('#repTxt')?.value || '').trim(); if (!d) return null; let log = ''; if ($('#repLog')?.checked) { try { log = (await api('report', { pub: 1 })).text || ''; } catch {} }
-  const head = `${d}\n\n---\n${t('repEnv')}: v${S.v || ''} · ${navigator.platform} · ${lang()}`; return { head, log, full: log ? head + '\n\n<details><summary>log</summary>\n\n```\n' + log + '\n```\n</details>' : head }; }
-/* 网址有长度上限（中文编码后很长），日志放网址会被截断：网址只带描述，完整日志（已遮敏感资料）复制到剪贴簿，请使用者在 GitHub 贴上 */
-async function copyText(x) { try { await navigator.clipboard.writeText(x); return true; } catch { const ta = document.createElement('textarea'); ta.value = x; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; } }
-document.addEventListener('toggle', async (e) => { if (e.target.id === 'repPrevD' && e.target.open) { const b = await repBody(); $('#repPrev').textContent = b ? b.full : t('repNeed'); } }, true);
+/* 回报问题：直接送到开发者的 TG（只有开发者看得到）；预览显示的就是实际送出的内容（已遮敏感资料） */
+const fbBody = (preview) => api('feedback', { note: ($('#repTxt')?.value || '').trim(), attach: !!$('#repLog')?.checked, lang: lang(), preview });
+const fbText = (b) => [`${t('repEnv')}: v${b.version} · ${b.os} · ${b.lang}`, '', b.note, '', b.status, ...(b.logs.length ? ['', ...b.logs] : [])].join('\n');
+document.addEventListener('toggle', async (e) => { if (e.target.id === 'repPrevD' && e.target.open) { if (!($('#repTxt')?.value || '').trim()) { $('#repPrev').textContent = t('repNeed'); return; } const r = await fbBody(true); $('#repPrev').textContent = r.ok ? fbText(r.body) : t('repNeed'); } }, true);
 const api = async (p, b) => { const r = await fetch('/api/' + p, { method: b ? 'POST' : 'GET', headers: { 'x-k': K, 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); return r.json(); };
 const toast = (m) => { const e = $('#toast'); e.textContent = m; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (e.hidden = true), 2200); };
 const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : '');
@@ -353,9 +350,8 @@ document.addEventListener('click', async (e) => { const mo = e.target.closest('[
   if (a.id === 'tgSave') { const b = { chat: $('#tgChat').value.trim() }; if ($('#tgTok').value.trim()) b.token = $('#tgTok').value.trim(); const r = await api('tg', b); toast(r.ok ? t('setSaved') : t('setBad') + (r.err ? t(r.err) : '')); return load(); }
   if (a.id === 'kSave') { const b = {}; if ($('#kBs').value.trim()) b.bs = $('#kBs').value.trim(); if ($('#kNr').value.trim()) b.nr = $('#kNr').value.trim(); const r = await api('keys', b); toast(r.ok ? t('setSaved') : t('setBad') + (r.err ? t(r.err) : '')); return load(); }
   if (a.id === 'kClear') { if (!confirm(t('tgClear') + '?')) return; await api('keys', { bs: '', nr: '' }); return load(); }
-  if (e.target.closest('#repGo')) { const b = await repBody(); if (!b) return toast(t('repNeed')); const title = '[' + t('repT') + '] ' + (($('#repTxt').value || '').trim().split('\n')[0].slice(0, 70));
-    let body = b.head; if (b.log) { const ok = await copyText('<details><summary>log</summary>\n\n```\n' + b.log + '\n```\n</details>'); body += '\n\n' + (ok ? t('repPaste') : t('repPasteNo')); toast(ok ? t('repCopied') : t('repPasteNo')); }
-    window.open(REPO_ISSUE + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body.slice(0, 1800)), '_blank', 'noopener'); return; }
+  if (e.target.closest('#repGo')) { if (!($('#repTxt')?.value || '').trim()) return toast(t('repNeed')); const btn = $('#repGo'); btn.disabled = true; const r = await fbBody(false).catch((x) => ({ ok: false, err: x.message })); btn.disabled = false;
+    if (r.ok) { $('#repTxt').value = ''; $('#repPrevD').open = false; toast(t('repSent')); } else toast(t(r.err === 'tooFast' ? 'repFast' : 'repFail', { e: r.err || '' })); return; }
   if (e.target.closest('#repCopy')) { const r = await api('report'); let ok = false; try { await navigator.clipboard.writeText(r.text); ok = true; } catch { const ta = document.createElement('textarea'); ta.value = r.text; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch {} ta.remove(); } toast(ok ? t('logCopied') : t('aCodeFail')); return; }
   if (a.dataset.arexp) { const r = await api('auto/recipe', { id: a.dataset.arexp, export: 1 }); if (!r.ok) return toast(t('setBad')); let ok = false; try { await navigator.clipboard.writeText(r.code); ok = true; } catch { const ta = document.createElement('textarea'); ta.value = r.code; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch {} ta.remove(); } toast(ok ? t('aCodeCopied') : t('aCodeFail')); return; }
   if (a.dataset.arimp) { const inp = document.querySelector(`[data-arcode="${CSS.escape(a.dataset.arimp)}"]`); const code = (inp?.value || '').trim(); if (!code) return toast(t('aCodeBad')); const r = await api('auto/recipe', { code, key: a.dataset.arimp }); if (!r.ok) return toast(t(r.err === 'aUrlBad' ? 'aUrlBad' : 'aCodeBad')); AUO.add(a.dataset.arimp); toast(t('aImpOk')); return load(); }
