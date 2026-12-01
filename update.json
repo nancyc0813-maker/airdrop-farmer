@@ -1,0 +1,237 @@
+{
+ "version": "1.0.11",
+ "commit": "c191afb33b2f29b064c714b8f23db2907cb39d0d",
+ "notes": {
+  "zh": "移除时一并删掉另外下载的 Node.js；Windows 删桌面图示不再被防毒软体拦",
+  "en": "Uninstall also removes the bundled Node.js; Windows icon removal no longer blocked by antivirus"
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "d62a5fd9d8aa122cd212bad1428ec3034b70cf2dda8f3163357ff4373f215ab1",
+   "size": 3573
+  },
+  {
+   "path": "assets/logo256.png",
+   "sha256": "50d4d52b8bccb8f2492ad80807e490557c92eb06677fc5df31e76afc23a15af9",
+   "size": 34726
+  },
+  {
+   "path": "assets/lumao.ico",
+   "sha256": "2ef7d1dcfad534597d92f1d7aba21b1ff534ed0b05d4b35d13e5facd81e0b0a0",
+   "size": 73956
+  },
+  {
+   "path": "install.mjs",
+   "sha256": "abc7ef480322b2382ecd05a8511512876873e5442c4e9332e08d34de1518b949",
+   "size": 10767
+  },
+  {
+   "path": "lib/auto/cdp.mjs",
+   "sha256": "d300294aa00324b7c5985dddb10cab7d9cd4c2b5226b7beb687bae44b71cf488",
+   "size": 9430
+  },
+  {
+   "path": "lib/auto/page.mjs",
+   "sha256": "c4de1d7ddc927fc5a961f3447cdd111f8569ffb1e1ba3927c9444e795c514c6a",
+   "size": 13981
+  },
+  {
+   "path": "lib/auto/policy.mjs",
+   "sha256": "160a7c88c7402262ccb6be6b00023673af908b006ec235fea4c777385d63bcc9",
+   "size": 10807
+  },
+  {
+   "path": "lib/auto/runner.mjs",
+   "sha256": "f23499527681ac2983d777566295eed11e6c69008e28d400404768030249bede",
+   "size": 33520
+  },
+  {
+   "path": "lib/auto/wallet.mjs",
+   "sha256": "0d46ccb97730e414b82941864f357a6cd21160f3faaae9d7a89d8c7adf87fbd0",
+   "size": 10692
+  },
+  {
+   "path": "lib/ledger.mjs",
+   "sha256": "62c717d0e59ddf0a63875cf1a52566d2959b8aef0e7fe43d6a238cea89dc2108",
+   "size": 9091
+  },
+  {
+   "path": "lib/linkcheck.mjs",
+   "sha256": "3533183aed8f3b3c85ad30b061035e8197d452b274e4fb3c7e831c3cc83d4456",
+   "size": 4540
+  },
+  {
+   "path": "lib/merge.mjs",
+   "sha256": "a744d5182fdf90774ac83ac029507bac5cb699fa01e58d2163a1164731b54eef",
+   "size": 18392
+  },
+  {
+   "path": "lib/mods.mjs",
+   "sha256": "4468dea1b3fd993ad149f57bcf845dd9b8965dfae41253f1dd53878e4f47eb1f",
+   "size": 3085
+  },
+  {
+   "path": "lib/onchain.mjs",
+   "sha256": "4f9ad7f746c5cf0d106165aed084ea569d4e9bdb50bea59b103cd546011968de",
+   "size": 14054
+  },
+  {
+   "path": "lib/schema.mjs",
+   "sha256": "cbf22da46c764fd0baa4fed13721e5b68d1dbfb401e70925630f95c64dc54802",
+   "size": 1805
+  },
+  {
+   "path": "lib/score.mjs",
+   "sha256": "b3c1ce025e3d5d5da5ec89fcea8ab4faa253e691bcf8013349dd421e5267fc2a",
+   "size": 5976
+  },
+  {
+   "path": "lib/sources/airdropsio.mjs",
+   "sha256": "e0dfa06fb1f0ddf82094a4e7937dde5c8c6efff2be0ccdba5592975a30caea32",
+   "size": 10178
+  },
+  {
+   "path": "lib/sources/bnann.mjs",
+   "sha256": "3d140daff7e2add0d0a519de45ba5613c7ed63c5f6aaa51555817c9d0b96baf7",
+   "size": 2980
+  },
+  {
+   "path": "lib/sources/dropstab.mjs",
+   "sha256": "a050c62b10063d63c11b1c42e6158ec1a21c5580b03647ee7e3ef72f3329fd10",
+   "size": 5950
+  },
+  {
+   "path": "lib/sources/llama.mjs",
+   "sha256": "13a6de89c22928bca51af7a63bcfa3b9b0eef155d2e8639a169e8644efa7cdc9",
+   "size": 4600
+  },
+  {
+   "path": "lib/sources/pm.mjs",
+   "sha256": "b19db8b30a8991568419fbe056a697c0bc815fbc08e383ce3c62409273c921fc",
+   "size": 4430
+  },
+  {
+   "path": "lib/sources/tokens.mjs",
+   "sha256": "04b65280b5d0d088805b8852d1470b4805ab0996bacd8ab4b234eb8e7c13efc2",
+   "size": 5588
+  },
+  {
+   "path": "lib/sources/vc.mjs",
+   "sha256": "888435b176500f50caa2466c48cc11962c5fcf1b0ca9b5865660d32f96edbd5d",
+   "size": 5523
+  },
+  {
+   "path": "lib/store.mjs",
+   "sha256": "282f4b4bf055a7c5574ea17adb8b69f92b1dc7548a38f929bddabadb7bc40d6c",
+   "size": 2436
+  },
+  {
+   "path": "lib/tg.mjs",
+   "sha256": "1ae5b536c6b25413505b7f2ff8a5297f5affc6b4e646b264e4003ca8e3442c47",
+   "size": 788
+  },
+  {
+   "path": "lib/updater.mjs",
+   "sha256": "0b1ff41214577c64c445e47921ad34dc61f816e46c943d3de751bc10308a2170",
+   "size": 7127
+  },
+  {
+   "path": "mac-install.sh",
+   "sha256": "cb7f0a98f6bb65645b24ac66aeae3118fd9dab7ef80d9dc902394baecf7b2413",
+   "size": 2570
+  },
+  {
+   "path": "open.mjs",
+   "sha256": "e2abd6d751acf6c8dfad0cfeff370901a6df1c2b341adf468d376c70ac45927a",
+   "size": 2995
+  },
+  {
+   "path": "run.mjs",
+   "sha256": "4acab98f3f062ceb2c2ba860346e74c484b106fc6e084bca6e8a8d56e655a8de",
+   "size": 2432
+  },
+  {
+   "path": "server.mjs",
+   "sha256": "7c918e189f8ea3534cea5c2263bb2f756365a45648f2b1d90813477ede52b208",
+   "size": 48967
+  },
+  {
+   "path": "ui/app.css",
+   "sha256": "8263243cad34b0d0e68fee872238b83a3e674183f94518a13df2fc90ecf67ae1",
+   "size": 9597
+  },
+  {
+   "path": "ui/app.js",
+   "sha256": "e62b47189cd05528965a993164f92a3001ec003c6403f566f64539616a9cc61b",
+   "size": 105039
+  },
+  {
+   "path": "ui/fx.css",
+   "sha256": "888dd9814e49ebcd7f306e739431da4b95dcbb4bf202b9f5f25fc75d336fb855",
+   "size": 8941
+  },
+  {
+   "path": "ui/i18n.mjs",
+   "sha256": "ca9b1392098b9c4fbcd4f5c601afa1272f12ad3920360b529d38a5a3479ab807",
+   "size": 153325
+  },
+  {
+   "path": "ui/index.html",
+   "sha256": "ad3204f3d7b6da90385bb02dd6263899751df9a29df1c2f887d6d2729ee62dbc",
+   "size": 935
+  },
+  {
+   "path": "ui/layout.css",
+   "sha256": "8ca2bb58cca8d2acea72941bbfd431b03d502d9b81eb4602611a78da65f9c714",
+   "size": 41907
+  },
+  {
+   "path": "ui/logo.png",
+   "sha256": "a017cdca6f7e86ccbbf6a6d1f8ff11ce312db53d90097f9204103d5319d6826a",
+   "size": 32125
+  },
+  {
+   "path": "ui/logo.svg",
+   "sha256": "9912255cd7381328bfe9022e6b4bdb7530a7752ecf7247911ee6508d42939a38",
+   "size": 1954
+  },
+  {
+   "path": "ui/rc.css",
+   "sha256": "3e4a16d8c21065811523ea7632bc6a790d8897dc4f1748b1cddbadb85ff7ec69",
+   "size": 18349
+  },
+  {
+   "path": "uninstall.mjs",
+   "sha256": "cd54f8fb7ba6cccbd2ce5971092afd59b5078109376f6f9b6dcfb23ceff1296a",
+   "size": 4452
+  },
+  {
+   "path": "version.json",
+   "sha256": "c51efe506388f0e20873867a0c7a828134b04a07301fcced5c9bde5b24a50e06",
+   "size": 41
+  },
+  {
+   "path": "①双击安装（Windows）.bat",
+   "sha256": "f8fd8fede4df3b60ac720103a4f101bda656e91104e739435ca6eda47b29d1e2",
+   "size": 1001
+  },
+  {
+   "path": "安装（Mac）.command",
+   "sha256": "25dbd6a0be56aef4acb9f132a9c445b937168bf9c65aac89e260f9abae7478e9",
+   "size": 166
+  },
+  {
+   "path": "移除（Mac）.command",
+   "sha256": "aa862ca7b82358e1a6d7c4018141a4abec8f5664c9e406a390efe45c7b6f9d2c",
+   "size": 400
+  },
+  {
+   "path": "移除（Windows）.bat",
+   "sha256": "d24ba8014097dc8da09c65ef94d3f75a6feacde96be27b0a57ad6477f0211ecd",
+   "size": 304
+  }
+ ],
+ "publishedAt": "2026-12-01T10:57:34.410Z",
+ "sig": "FX024Im+1zs0OB/9t0NuBRpMj1oNKxNkq4W+7zkvPjyCnNpghWecxFvqr6+rZJCFTBdGeuWtETTDuyhg+RA/AA=="
+}
