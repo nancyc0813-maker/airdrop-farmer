@@ -154,3 +154,4 @@ body.noAnim .bnL>*,body.noAnim .tgR,body.noAnim .aRun,body.noAnim .fld,body.noAn
 .tbl.tblT th{white-space:nowrap}.tbl.tblT td:nth-child(1),.tbl.tblT td:nth-child(3),.tbl.tblT td:nth-child(4),.tbl.tblT td:nth-child(5),.tbl.tblT td:nth-child(8),.tbl.tblL td:nth-child(7){white-space:nowrap}
 
 @media (max-width:1200px){.tbl.tblL td:nth-child(3) .b{white-space:normal;text-align:left}}
+.offBox{position:fixed;inset:0;z-index:9999;background:rgba(8,6,14,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px}.offBox[hidden]{display:none}.offBox>div{max-width:440px;background:var(--card,#1a1626);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.offBox b{display:block;font-size:18px;margin-bottom:10px}.offBox p{margin:0;opacity:.8;line-height:1.6;font-size:14px}
