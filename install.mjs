@@ -53,5 +53,5 @@ if (WIN) {
   spawnSync('touch', [icon]); spawnSync('xattr', ['-cr', icon]); spawnSync('codesign', ['--force', '--deep', '--sign', '-', icon]); /* 先清掉多余属性（不清的话签名会失败），改过内容要重新签名（ad-hoc） */
   spawnSync('/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister', ['-f', icon]); /* 让 Finder 马上认得新图示 */
 } else { console.log('Linux: run  node run.mjs  at login, open with  node open.mjs'); }
-spawn(NODE, [join(HOME, 'open.mjs')], { cwd: HOME, detached: true, stdio: 'ignore', windowsHide: true }).unref();
+spawn(NODE, [join(HOME, 'open.mjs'), '--reuse'], { cwd: HOME, detached: true, stdio: 'ignore', windowsHide: true }).unref();
 console.log(`\n${MSG[0]}\n${MSG[1]}\n${MSG[2]}${icon || '-'}\n${MSG[3]}\n`);

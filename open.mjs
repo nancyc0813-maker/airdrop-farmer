@@ -7,6 +7,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* 刚安装／刚开机时，开机启动的程式可能正在起来：先等它最多 3 秒，还没起来才自己启动，避免同时开两个 */
 for (let i = 0; i < 10 && !(await up()); i++) await sleep(T.pollMs);
 if (!(await up())) { spawn(process.execPath, [join(ROOT, 'run.mjs')], { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref(); const t0 = Date.now(); while (Date.now() - t0 < T.waitMs && !(await up() && key())) await sleep(T.pollMs); }
+/* 安装／更新后（--reuse）：如果已经有视窗开着，它几秒内会自己接上，就不另开新视窗 */
+if (process.argv.includes('--reuse')) { const t0 = Date.now(); while (Date.now() - t0 < 4000) { try { const r = await (await fetch(`http://127.0.0.1:${PORT}/api/ping?q=1`, { signal: AbortSignal.timeout(2000) })).json(); if (r.ago != null && r.ago < 3000) process.exit(0); } catch {} await sleep(500); } }
 const url = `http://127.0.0.1:${PORT}/?k=${key()}`; const app = ['--app=' + url, '--start-maximized'];
 const E = process.env; const cands = process.platform === 'win32'
   ? [E.LOCALAPPDATA, E.PROGRAMFILES, E['PROGRAMFILES(X86)']].filter(Boolean).flatMap((d) => [join(d, 'Google', 'Chrome', 'Application', 'chrome.exe'), join(d, 'Microsoft', 'Edge', 'Application', 'msedge.exe'), join(d, 'BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe')])

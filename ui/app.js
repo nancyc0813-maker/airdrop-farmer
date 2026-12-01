@@ -433,6 +433,8 @@ document.addEventListener('toggle', (e) => { if (e.target?.dataset?.mtx) { if (e
   const T0 = Date.now(); bc.postMessage({ hello: 1, me, at: T0 }); } catch {} })();
 /* 程式关掉或被移除时：画面盖上提示（不让人对着旧资料操作）；程式重新打开后自动接上、重新载入 */
 (() => { let miss = 0, down = false; const box = document.createElement('div'); box.className = 'offBox'; box.hidden = true; document.body.appendChild(box);
-  setInterval(async () => { if (document.hidden && !down) return; let ok = false; try { const r = await fetch('app.js', { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(4000) }); ok = r.ok; } catch {}
-    if (ok) { miss = 0; if (down) location.reload(); return; } if (++miss >= 2 && !down) { down = true; box.innerHTML = `<div><b>${esc(t('offT'))}</b><p>${esc(t('offH'))}</p></div>`; box.hidden = false; } }, 5000); })();
+  const tick = async () => { let ok = false; if (!document.hidden || down) { try { const r = await fetch('/api/ping', { cache: 'no-store', signal: AbortSignal.timeout(4000) }); ok = r.ok; } catch {}
+      if (ok) { miss = 0; if (down) return location.reload(); } else if (++miss >= 2 && !down) { down = true; box.innerHTML = `<div><b>${esc(t('offT'))}</b><p>${esc(t('offH'))}</p></div>`; box.hidden = false; } }
+    setTimeout(tick, down ? 1500 : 4000); }; /* 断线时每 1.5 秒试一次，程式一起来就接上 */
+  setTimeout(tick, 4000); })();
 
