@@ -35,6 +35,9 @@ curl -fsSL https://raw.githubusercontent.com/nancyc0813-maker/airdrop-farmer/mai
   3. 币安 AI 钱包（只做链上交易，网站登入大多不行）：`npm install -g @binance/agentic-wallet`，`baw auth signin`，并在币安 App 打开开发者模式。
 - 安全规则：紧急全停、每笔／每天金额上限、陌生网站先问你、无上限授权／Permit／转币给别人一律要你亲自批准、遇到验证码或找不到按钮就停下来等你（不会假装完成）、每一步存截图。不破解验证码、不做多开防侦测。
 
+## 🔥 X 热门（选用）
+设定 → 链上查询金钥 → 填自己的 GetXAPI 或 TwitterAPI.io 金钥后，「发现」左侧会多一个「X 热门」：每 12 小时抓一次每个还能撸的项目，最近 24 小时别人 @ 它或贴它官网的推文数、互动数和 1 万粉以上大号数量。费用由你选的服务收取（GetXAPI 约 0.001 美元／次，抓 100 个项目一天约 0.2～0.6 美元）。金钥只存在你的电脑。
+
 ## 🛠 回报问题（隐私说明）
 设定 → 运行纪录 → 「回报给开发者（TG）」：工具会先把诊断报告复制好，再打开开发者的 Telegram 机器人 [@Nancy0813_bot](https://t.me/Nancy0813_bot)，你自己贴上、按送出。
 
