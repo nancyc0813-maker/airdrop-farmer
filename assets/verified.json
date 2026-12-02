@@ -1,0 +1,832 @@
+{
+ "enforce": true,
+ "updated": "2026-12-03",
+ "items": [
+  {
+   "name": "Variational",
+   "status": "listed",
+   "summary": {
+    "zh": "Variational 是 Arbitrum 上的点对点永续合约协议，前端为 Omni（零交易手续费）。官方已公布 VAR 代币 32% 作为创世空投按积分比例发放、TGE 时 100% 解锁。主网 11/11 公开上线；12/1 起开放空投登记，须在 2027-02-27 00:00 UTC 前于 Omni 签署空投条款，否则份额作废。台湾、中国大陆、美国、加拿大用户不可参与。",
+    "en": "Variational is a peer-to-peer perps protocol on Arbitrum with the Omni front end (zero trading fees). 32% of VAR is a genesis airdrop by points share, fully unlocked at TGE. Public mainnet launched Nov 11; airdrop registration opened Dec 1 and must be completed on Omni by 00:00 UTC Feb 27, 2027, or the allocation is forfeited. Not available to Taiwan, mainland China, US or Canada users."
+   },
+   "token": {
+    "live": false,
+    "symbol": "VAR",
+    "evidence": "CoinGecko 'variational' 为 preview_listing、无价格（2026-12-02 API）；同名 'Variational X'（VAR）及 Base 上多个 VAR 为仿冒，官网不是 variational.io"
+   },
+   "stage": "空投登记已开放（截止 2027-02-27 00:00 UTC），每周积分最晚第四季末停发，TGE 日期未公布",
+   "deadline": "2027-02-27T00:00:00Z",
+   "cost": {
+    "zh": "需存入 USDC 作保证金并交易永续合约；每次存取款收 0.1 美元防刷费；官方未公布最低金额，有爆仓风险",
+    "en": "Requires a USDC margin deposit and perp trading; $0.10 anti-spam fee per deposit/withdrawal; no official minimum; liquidation risk"
+   },
+   "kyc": {
+    "zh": "官方可随时要求 KYC 才能登记或领币",
+    "en": "KYC may be required at any time to register or receive tokens"
+   },
+   "region": {
+    "zh": "台湾、中国大陆、美国（含属地）、加拿大及受制裁地区不可参与；禁止用 VPN／代理规避，否则取消资格",
+    "en": "Not available to Taiwan, mainland China, the US (incl. territories), Canada or sanctioned regions; VPN/proxy circumvention leads to disqualification"
+   },
+   "funding": "2026-05 A 轮 5000 万美元（Dragonfly 领投，The Block／Fortune）；2026-11-18 B 轮 1.1 亿美元、估值 15 亿美元（Bain Capital Crypto 领投，官方 X）",
+   "steps": [
+    {
+     "zh": "确认自己不在受限地区（台湾、中国大陆、美国、加拿大等）后，打开 Omni 连接 EVM 钱包",
+     "en": "Confirm you are not in a restricted region (Taiwan, mainland China, US, Canada, etc.), then open Omni and connect an EVM wallet",
+     "url": "https://omni.variational.io"
+    },
+    {
+     "zh": "准备 Arbitrum 上的 USDC，点 Deposit 存入并签署免 gas 授权（每次存取扣 0.1 USDC）",
+     "en": "Get USDC on Arbitrum, click Deposit and sign the gasless allowance (0.1 USDC per deposit/withdrawal)",
+     "url": "https://omni.variational.io"
+    },
+    {
+     "zh": "交易永续合约累积积分（每周五 00:00 UTC 发放，最晚第四季末停发）",
+     "en": "Trade perps to earn points (paid Fridays 00:00 UTC, ending no later than end of Q4 2026)",
+     "url": "https://omni.variational.io/points"
+    },
+    {
+     "zh": "持有 1 分以上即可在 Omni 用钱包签署空投条款完成登记，截止 2027-02-27 00:00 UTC；不要用交易所地址",
+     "en": "With at least 1 point, sign the airdrop terms on Omni to register by 00:00 UTC Feb 27, 2027; do not use an exchange address",
+     "url": "https://omni.variational.io"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "连接钱包、存款与空投登记签名需人工；主网 API 尚未开放（目前仅测试网）",
+    "en": "Wallet connect, deposits and airdrop registration need manual signatures; mainnet API not yet available (testnet only)"
+   },
+   "xHeat": {
+    "handle": "@variational_io",
+    "lastPost": "2026-11-18",
+    "followers": null,
+    "note": "9 月公布 TGE 时 Odaily、RootData、Crypto Briefing、Bitrue 均有报道；11 月主网上线再次被广泛转载，讨论度高"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/variational_io/status/2102929439063765192",
+     "date": "2026-09-24",
+     "quote": "VAR 第四季 TGE、32% 空投"
+    },
+    {
+     "url": "https://x.com/variational_io/status/2123059725097177228",
+     "date": "2026-11-18",
+     "quote": "B 轮 1.1 亿美元融资，估值 15 亿美元"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "DropsTab",
+     "url": "https://dropstab.com/coins/variational/activities",
+     "date": "2026-12-02 抓取（活动 2025-12-17 起）",
+     "says": "活动 Active；积分每周五发放；累计融资 1.718 亿美元"
+    },
+    {
+     "name": "Crypto Briefing",
+     "url": "https://cryptobriefing.com/variational-mainnet-launch-var-token/",
+     "date": "2026-11-11",
+     "says": "主网上线，TGE 定于 2026 年第四季"
+    },
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/variational-tge-var-token-listing",
+     "date": "2026-09-24",
+     "says": "VAR 第四季上线，32% 空投全解锁"
+    },
+    {
+     "name": "Odaily",
+     "url": "https://www.odaily.news/en/newsflash/519948",
+     "date": "2026-09-24",
+     "says": "TGE 延至第四季，创世分配 32%"
+    },
+    {
+     "name": "KuCoin News",
+     "url": "https://www.kucoin.com/news/flash/variational-founder-announces-public-mainnet-launch-and-api-testing",
+     "date": "2026-11-05",
+     "says": "创始人称公开主网即将上线，今年内 TGE"
+    },
+    {
+     "name": "CryptoRank",
+     "url": "https://cryptorank.io/drophunting/variational-activity496",
+     "date": "未标示",
+     "says": "仍写测试网任务、奖励日期 TBA——已过时"
+    },
+    {
+     "name": "CoinGecko",
+     "url": "https://www.coingecko.com/en/coins/variational",
+     "date": "2026-12-02",
+     "says": "预览页，无价格"
+    }
+   ],
+   "risks": [
+    "永续合约交易有爆仓与亏损风险",
+    "台湾、中国大陆、美国、加拿大受限，用 VPN 规避会被取消资格",
+    "可能被要求 KYC",
+    "须在 2027-02-27 前完成空投登记，逾期作废",
+    "市面上有多个仿冒 VAR 代币（如 Variational X、Base 上多个 VAR），只认官方公告",
+    "TGE 原定第四季，具体日期未公布"
+   ],
+   "reason": "官方 X（9/24）与多家媒体确认 32% 空投按积分发放，主网 11/11 上线、TGE 未发生，代币未上线；DropsTab、Crypto Briefing、Bitrue、Odaily、KuCoin 五个平台交叉一致，CryptoRank 内容过时。",
+   "verifiedAt": "2026-12-02",
+   "blocked": [
+    "TW",
+    "CN",
+    "US",
+    "CA"
+   ]
+  },
+  {
+   "name": "BULK",
+   "status": "listed",
+   "summary": {
+    "zh": "BULK 是与 Solana 并行运行的永续合约交易所（BULKBFT 共识、组合保证金），种子轮 800 万美元。主网已上线，AURA 积分每周发放 100 万，按交易、提供流动性、邀请与每周挑战分配；Crypto Briefing 报道总量 30% 用于社群空投。代币尚未发行。",
+    "en": "BULK is a perps exchange running alongside Solana (BULKBFT, portfolio margin) with an $8M seed. Mainnet is live; 1M AURA points are distributed weekly for trading, liquidity, referrals and weekly challenges. Crypto Briefing reports 30% of supply for community airdrops. No token yet."
+   },
+   "token": {
+    "live": false,
+    "symbol": "BULK",
+    "evidence": "CoinGecko 搜索 BULK 无相关结果（2026-12-02）；Crypto Briefing 9/5 称 BULK 代币尚未发行"
+   },
+   "stage": "主网交易中，AURA 每周 100 万按交易／流动性／邀请发放；Challenger Series 常规赛 12/5 结束；TGE 未定",
+   "deadline": null,
+   "cost": {
+    "zh": "需存入 USDC 作保证金交易永续合约，有爆仓风险；交易需付手续费",
+    "en": "USDC margin deposit required for perp trading; liquidation risk; trading fees apply"
+   },
+   "kyc": null,
+   "region": {
+    "zh": "美国、英国、日本、韩国、新加坡、阿联酋、澳大利亚、越南、土耳其、俄罗斯、乌克兰、法国、德国等多个欧盟国家及加拿大安大略省等禁止使用（详见官方条款）",
+    "en": "Prohibited in the US, UK, Japan, South Korea, Singapore, UAE, Australia, Vietnam, Turkey, Russia, Ukraine, France, Germany and other EU states, Ontario and more (see official Terms)"
+   },
+   "funding": "800 万美元种子轮，Robot Ventures 与 6th Man Ventures 共同领投，Wintermute Ventures 参与（Crypto Briefing）",
+   "steps": [
+    {
+     "zh": "确认不在受限地区后打开 BULK 交易应用，连接 Solana 钱包（是否必须使用邀请链接注册待官方确认）",
+     "en": "After confirming you are not in a restricted region, open the BULK app and connect a Solana wallet (whether a referral link is required to sign up is unconfirmed)",
+     "url": "https://app.bulk.trade"
+    },
+    {
+     "zh": "存入 USDC 作保证金",
+     "en": "Deposit USDC as margin",
+     "url": "https://app.bulk.trade"
+    },
+    {
+     "zh": "交易或挂单提供流动性赚 AURA（每周六结算，按成交、手续费、持仓与活动质量分配）",
+     "en": "Trade or provide liquidity to earn AURA (weekly, Saturday to Saturday, based on volume, fees, open interest and activity quality)",
+     "url": "https://app.bulk.trade"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "连接钱包与存款签名需人工；下单可通过官方 API 自动化",
+    "en": "Wallet connect and deposit signing manual; orders automatable via official APIs"
+   },
+   "xHeat": {
+    "handle": "@bulktrade",
+    "lastPost": "2026-07-28",
+    "followers": null,
+    "note": "官网连结官方贴文最新到 7/28（BIP-1）；10/21 edgeX 评测确认主网已上线并讨论 AURA 策略"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/bulktrade/status/2061445961621086244",
+     "date": "2026-06-01",
+     "quote": "预存款活动、每周 100 万 AURA"
+    },
+    {
+     "url": "https://x.com/bulktrade/status/2082090186268090491",
+     "date": "2026-07-28",
+     "quote": "BIP-1 部署者自有永续合约"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "DropsTab",
+     "url": "https://dropstab.com/coins/bulk/activities",
+     "date": "2026-12-02 抓取（活动 6/1 起）",
+     "says": "预存款活动，每周 100 万 AURA，融资 800 万美元"
+    },
+    {
+     "name": "Crypto Briefing",
+     "url": "https://cryptobriefing.com/bulktrade-launches-solana-perps-exchange/",
+     "date": "2026-09-05",
+     "says": "上线；代币未发行，30% 用于社群空投"
+    },
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/bulk-trade-aura-points-airdrop-solana-pre-deposit",
+     "date": "2026-06-24",
+     "says": "AURA 积分为主网前主要奖励机制"
+    },
+    {
+     "name": "edgeX News",
+     "url": "https://pro.edgex.exchange/en-US/news/article/bulk-trade-review-2026-solana-perps-aura-points",
+     "date": "2026-10-21",
+     "says": "主网已上线，7/23 有审计"
+    },
+    {
+     "name": "官网 bulk.trade",
+     "url": "https://bulk.trade",
+     "date": "2026-12-02 抓取",
+     "says": "TVL 约 2000 万美元，交易开放"
+    }
+   ],
+   "risks": [
+    "官网写最高 40 倍，文档写部分合约最高 100 倍，爆仓风险高",
+    "多国禁止使用（含美、英、日、韩、新加坡等）",
+    "积分兑换比例与 TGE 未公布",
+    "刷量、自我对敲、自我邀请会被取消 AURA",
+    "网上有大量非官方攻略站（pages.dev）冒用名义，只认 bulk.trade"
+   ],
+   "reason": "官方 X（6/1）确认 AURA 积分活动，Crypto Briefing 等 5 个来源一致称 30% 社群空投、代币未发行、主网运作中，无诈骗特征，可上架。",
+   "verifiedAt": "2026-12-02",
+   "blocked": [
+    "US",
+    "GB",
+    "JP",
+    "KR",
+    "SG",
+    "AE",
+    "AU",
+    "VN",
+    "TR",
+    "RU",
+    "UA",
+    "FR",
+    "DE"
+   ]
+  },
+  {
+   "name": "Quip Network",
+   "status": "listed",
+   "summary": {
+    "zh": "Quip Network 是 Postquant Labs 与 D-Wave 合作的量子／经典混合挖矿网络。官方 X（4/2）宣布测试网上线、参与可赚奖励；项目在 Blockworks 代币透明度申报（2026-10-30）中写明空投「已计划未执行」，从 10% 社群份额发给 Quip Points 参与者，但 TGE 只释放 5%，其余按月长期释放。",
+    "en": "Quip Network is Postquant Labs' quantum/classical mining testnet built with D-Wave. Its X post (Apr 2) says the testnet is live and participants earn rewards; its Blockworks token-transparency filing states an airdrop is planned but not executed, from the 10% community allocation to Quip Points participants."
+   },
+   "token": {
+    "live": false,
+    "symbol": "QUIP",
+    "evidence": "CoinGecko 搜索 'quip network' 无结果；DexScreener 搜索 QUIP 无本项目交易对（2026-12-02）"
+   },
+   "stage": "Quip Points 任务进行中，TGE 前",
+   "deadline": null,
+   "cost": {
+    "zh": "基础任务免费；金库存款为可选并需真实资金",
+    "en": "Basic quests free; vault deposit optional and needs real funds"
+   },
+   "kyc": null,
+   "region": null,
+   "funding": "Blockworks 申报显示有早期投资人（SAFE 与代币认股权证占 10.79%），未披露金额",
+   "steps": [
+    {
+     "zh": "从官网进入 Quip Points 页面并连接 EVM 钱包",
+     "en": "Open Quip Points from the official site and connect an EVM wallet",
+     "url": "https://points.quip.network"
+    },
+    {
+     "zh": "绑定 X、Discord、Telegram 完成一次性社交任务",
+     "en": "Link X, Discord, Telegram for one-time social tasks",
+     "url": "https://points.quip.network"
+    },
+    {
+     "zh": "创建抗量子智能帐户后回积分页完成相关任务",
+     "en": "Create a quantum-resistant account, then finish related tasks",
+     "url": "https://account.quip.network"
+    },
+    {
+     "zh": "每日签到；可选运行节点（存款涉及真实资金，可选）",
+     "en": "Check in daily; optionally run a node (deposits use real funds, optional)",
+     "url": "https://points.quip.network"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "每日签到可自动化；社交绑定、GitHub 加星需人工；节点可长期挂机",
+    "en": "Daily check-in automatable; social binding and GitHub stars manual; nodes can run unattended"
+   },
+   "xHeat": {
+    "handle": "@quipnetwork",
+    "lastPost": "2026-04-02",
+    "followers": null,
+    "note": "Decrypt 报道测试网上线；10 月 Blockworks 申报与 usethebitcoin 攻略显示仍活跃；另有 Quantum Echoes QFT 系列被 edgeX 质疑验证基础设施未完成"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/quipnetwork/status/2039705643519791302",
+     "date": "2026-04-02",
+     "quote": "测试网上线，参与可赚奖励"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "Blockworks 代币透明度申报",
+     "url": "https://blockworks.com/token-transparency/filing/quip-network",
+     "date": "2026-10（配置表日期 2026-10-29）",
+     "says": "空投已计划未执行，来自 10% 社群份额"
+    },
+    {
+     "name": "usethebitcoin",
+     "url": "https://usethebitcoin.com/airdrop/quip-network-airdrop-guide/",
+     "date": "2026-10-06",
+     "says": "任务门户赚 QUIP 积分至 TGE"
+    },
+    {
+     "name": "Decrypt",
+     "url": "https://decrypt.co/363148/quantum-powered-crypto-mining-here-wont-help-you-mine-bitcoin",
+     "date": "2026-04-02",
+     "says": "量子挖矿测试网上线"
+    },
+    {
+     "name": "KuCoin Insight（社群贴文）",
+     "url": "https://www.kucoin.com/news/insight/BTC/69fc16b12f8d6c000732b292",
+     "date": "2026-05-07",
+     "says": "节点、测试网存款、Mindshare 赚积分"
+    },
+    {
+     "name": "AirdropAlert",
+     "url": "https://airdropalert.com/airdrops/quip-network/",
+     "date": "未读取",
+     "says": "有收录"
+    }
+   ],
+   "risks": [
+    "社群空投份额仅 10%，TGE 只释放其中 5%，其余约 120 个月按月释放，且视网络收入表现而定（Blockworks 申报）",
+    "TGE 日期未公布",
+    "QFT 等 NFT 若需付费铸造不建议参与",
+    "金库存款涉及真实资金",
+    "旧任务门户 quest.quip.network 官网已不再连结，以官网入口为准"
+   ],
+   "reason": "官方 X 证据（4/2）＋项目自行申报的 Blockworks 文件确认空投计划，Blockworks、usethebitcoin、Decrypt、KuCoin 四平台交叉一致，代币未上线，可上架。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "Ink",
+   "status": "listed",
+   "summary": {
+    "zh": "Ink 是 Kraken 团队推出的以太坊 L2（OP Superchain）。Ink Foundation 2025-06 官方宣布发行 INK（总量 10 亿），并表示空投将奖励其 Aave 驱动借贷协议（Tydro）的早期参与者；资格细则、查询器与 TGE 日期至今未公布，INK 尚未上线。",
+    "en": "Ink is Kraken's Ethereum L2 on the OP Superchain. In June 2025 the Ink Foundation announced INK (1B supply) and said an airdrop will reward early participants of its Aave-powered liquidity protocol (Tydro); eligibility details, checker and TGE date remain unannounced, and INK is not live."
+   },
+   "token": {
+    "live": false,
+    "symbol": "INK",
+    "evidence": "CoinGecko 'ink-3'（首页 inkfnd.com、X inkfndhq）为 preview_listing、无价格（2026-12-02 API）；同名 'ink-4'（BSC 0xce22…2f4c，cpen.io）为无关项目"
+   },
+   "stage": "链上活动与生态积分累积中，TGE 与查询器日期未公布",
+   "deadline": null,
+   "cost": {
+    "zh": "需把 ETH 桥到 Ink 并在生态应用交易／借贷，有 gas 与资金风险",
+    "en": "Requires bridging ETH to Ink and using ecosystem apps; gas and capital risk"
+   },
+   "kyc": null,
+   "region": null,
+   "funding": "Kraken 孵化（Kraken 官方博客 2025-07 宣布把 INK 整合进核心产品）",
+   "steps": [
+    {
+     "zh": "用 Ink 官网 Bridge 把 ETH 桥到 Ink",
+     "en": "Bridge ETH to Ink via the official Bridge",
+     "url": "https://inkonchain.com/bridge"
+    },
+    {
+     "zh": "在官方空投指定的借贷协议 Tydro（官网 Apps 列出）存款或借贷",
+     "en": "Supply or borrow on Tydro, the liquidity protocol named for the airdrop (listed in official Apps)",
+     "url": "https://app.tydro.com"
+    },
+    {
+     "zh": "关注 Ink Foundation 官方公告等待资格细则与 TGE，勿连接非官方查询器",
+     "en": "Follow Ink Foundation for eligibility rules and TGE; avoid unofficial checkers",
+     "url": "https://inkfnd.com"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "桥接与链上交易可自动化，首次桥接签名需人工",
+    "en": "Bridging and on-chain txs automatable; first bridge signing manual"
+   },
+   "xHeat": {
+    "handle": "@inkfndhq",
+    "lastPost": "2025-06-17",
+    "followers": null,
+    "note": "Bitrue 10/08 称注意力已从积分转向空投查询器；官方贴文原文较旧"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/inkfndhq/status/1934991629552656720",
+     "date": "2025-06-17",
+     "quote": "宣布发行 INK 代币"
+    },
+    {
+     "url": "https://x.com/inkfndhq/status/1934991640248074571",
+     "date": "2025-06-17",
+     "quote": "空投将奖励流动性协议早期参与者，严防女巫"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/post/364028/kraken-to-integrate-ink-token",
+     "date": "2025-07-24",
+     "says": "Kraken 将在空投前整合 INK"
+    },
+    {
+     "name": "Kraken 官方博客",
+     "url": "https://blog.kraken.com/news/integrating-ink-token",
+     "date": "2025-07-24",
+     "says": "整合 INK 代币"
+    },
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/ink-chain-airdrop-tge-ink-points",
+     "date": "2026-10-08",
+     "says": "查询器与 TGE 日期未公布"
+    },
+    {
+     "name": "CoinGape",
+     "url": "https://coingape.com/trending/krakens-ink-foundation-airdrop-confirmed-heres-how-to-qualify-for-free-ink-token",
+     "date": "2025-12-24",
+     "says": "Ink Foundation 空投确认"
+    },
+    {
+     "name": "CoinGecko",
+     "url": "https://www.coingecko.com/en/coins/ink-3",
+     "date": "2026-12-02",
+     "says": "预览页无价格"
+    }
+   ],
+   "risks": [
+    "空投资格细则与 TGE 日期未公布，可能再延后",
+    "官方明言严防女巫，批量刷号可能失去资格",
+    "Kraken Pro 的 Ink Points 不可兑换、无现金价值，与链上空投关系未说明",
+    "注意 inkfoundation.org 是同名慈善机构、CoinGecko ink-4 是同名无关代币，都不是官方",
+    "借贷有清算与智能合约风险"
+   ],
+   "reason": "官方 X 宣布 INK 空投，Kraken 官方博客与 The Block、Bitrue、CoinGape 交叉一致，代币未上线，官网生态积分仍运作，可上架；但官方 X 原文较旧，TGE 已延期，属于风险提示。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "TermiX",
+   "status": "listed",
+   "summary": {
+    "zh": "TermiX 是 BNB Chain／Base 上的 AI 代理商业结算协议（Agent Family 市场），YZi Labs 领投 100 万美元种子轮。完成任务、注册 .agent ID、参与市场任务可赚 TermiX Points（TP），官方确认 TMT 代币 TGE 与空投，兑换比例未公布。",
+    "en": "TermiX is an AI-agent commerce settlement protocol on BNB Chain/Base (Agent Family marketplace), with a $1M seed led by YZi Labs. Tasks, .agent IDs and marketplace jobs earn TermiX Points (TP); the TMT TGE and airdrop are confirmed, conversion rate TBA."
+   },
+   "token": {
+    "live": false,
+    "symbol": "",
+    "evidence": "CoinGecko 搜索 TermiX 无结果（2026-12-02）"
+   },
+   "stage": "TermiX Points 进行中；Kaito 创作者活动第 4 期（最后一期）11/23–12/22；BNB 链策略任务每 1 U 委托得 10 TP",
+   "deadline": null,
+   "cost": {
+    "zh": "社交与注册任务免费；委托策略需存入真实 USDC/USDT，另付管理费与 gas（BNB），须跑满期限才计分",
+    "en": "Social/registration tasks free; delegating to strategies uses real USDC/USDT plus management fee and BNB gas; points only after the full term"
+   },
+   "kyc": null,
+   "region": null,
+   "funding": "100 万美元种子轮，YZi Labs 投资（官方 X 2026-05-15 长文）",
+   "steps": [
+    {
+     "zh": "打开 Agent Family 连接 EVM 钱包并签名登录",
+     "en": "Open Agent Family, connect an EVM wallet and sign in",
+     "url": "https://www.agent.family"
+    },
+    {
+     "zh": "在 Points 完成社交任务（绑定 X）并注册 .agent ID",
+     "en": "Complete social tasks (link X) and register a .agent ID in Points",
+     "url": "https://www.agent.family/points"
+    },
+    {
+     "zh": "在 Quant 选择第三方策略方上架的策略，设定金额与期限（最短 6 小时）；跑满期限且不转出本金、不撤销，每 1 U 得 10 TP",
+     "en": "In Quant, pick a third-party provider's strategy, set cap and term (min 6h); run the full term without moving funds or revoking to earn 10 TP per U",
+     "url": "https://www.agent.family/quant"
+    },
+    {
+     "zh": "阅读官方文档了解规则",
+     "en": "Read the official docs",
+     "url": "https://docs.termix.ai/skill/overview"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "链上存提与任务可脚本化；X 绑定与社交任务需人工",
+    "en": "On-chain deposits/jobs scriptable; X binding and social tasks manual"
+   },
+   "xHeat": {
+    "handle": "@termix_ai",
+    "lastPost": "2026-08-24",
+    "followers": null,
+    "note": "Kaito 创作者活动 8/24 起，奖池据报 11 月提高至 0.4% 并延至第 4 期（11/23–12/22，最后一期），官方活动页仍显示 0.3%"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/termix_ai/status/2091868457453412638",
+     "date": "2026-08-24",
+     "quote": "Kaito 创作者活动 90 天"
+    },
+    {
+     "url": "https://x.com/termix_ai/status/2055110940144881788",
+     "date": "2026-05-15",
+     "quote": "YZi Labs 投资 100 万美元种子轮"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "DropsTab",
+     "url": "https://dropstab.com/coins/termix-ai/activities",
+     "date": "2026-12-02 抓取（活动 8/30 起）",
+     "says": "积分活动 Active，YZi Labs 100 万美元"
+    },
+    {
+     "name": "AirdropAlert",
+     "url": "https://airdropalert.com/airdrops/termix-ai/",
+     "date": "2026-08-29",
+     "says": "TMT TGE 与空投已确认，兑换率未公布"
+    },
+    {
+     "name": "usethebitcoin",
+     "url": "https://usethebitcoin.com/airdrop/termix-airdrop-guide/",
+     "date": "2026-09-03",
+     "says": "TP 计入 TMT TGE"
+    },
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/how-to-join-termix-ai-testnet-airdrop",
+     "date": "2026-10-20",
+     "says": "免费测试网积分，TMT TGE 已确认"
+    },
+    {
+     "name": "ICO Drops",
+     "url": "https://icodrops.com/termix",
+     "date": "2026-09-03",
+     "says": "投资方 YZi Labs"
+    }
+   ],
+   "risks": [
+    "代币名、兑换比例与 TGE 日期未公布",
+    "策略委托有管理费与 gas 磨损，提前取出或撤销不计分",
+    "Base 上有仿冒币「Terimix Protocol (TERMIX)」，勿买",
+    "登录网域可能被部分钱包标记，核对合约地址并使用小额钱包"
+   ],
+   "reason": "官方 X（8/24 Kaito 活动、5/15 积分）与 DropsTab、AirdropAlert、usethebitcoin、Bitrue 五平台一致，TMT 未上线，可上架。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "predict.fun",
+   "status": "listed",
+   "summary": {
+    "zh": "predict.fun 是 BNB Chain 上的预测市场。官方已公布 PREDICT 代币经济（总量 10 亿，第一季空投 7000 万枚＝7%），第一季已结算。TGE 原定 10/30，因币安 Alpha 与现货交易延后而改至 11/18，11/17 再延后 2–4 周（未说明原因、无确定日期）。第二季积分（挂单流动性为主，另按手续费与持仓）正在进行。",
+    "en": "predict.fun is a BNB Chain prediction market. It published PREDICT tokenomics (1B supply, 70M = 7% Season 1 airdrop); Season 1 is finalized. TGE was set for Oct 30, moved to Nov 18 in line with Binance Alpha/Spot postponement, then delayed again on Nov 17 by 2–4 weeks with no date or stated reason. Season 2 points (mainly liquidity, plus fees and positions) are live."
+   },
+   "token": {
+    "live": false,
+    "symbol": "PREDICT",
+    "evidence": "CoinGecko 'predict-fun' 为 preview_listing、无价格，已登记 BSC 合约 0x8888cef3…8888（2026-12-02 API）；TGE 已延后"
+   },
+   "stage": "第一季已快照待领取（TGE 延后），第二季积分进行中",
+   "deadline": null,
+   "cost": {
+    "zh": "需存入资金在预测市场下单或挂流动性单，具博弈性质，可能亏损",
+    "en": "Requires funds to trade or quote liquidity in prediction markets; betting-like, can lose money"
+   },
+   "kyc": null,
+   "region": {
+    "zh": "美国、英国、法国、加拿大安大略、新加坡、波兰、泰国、澳大利亚、比利时、台湾等受限地区不可交易",
+    "en": "Trading not permitted in the US, UK, France, Ontario, Singapore, Poland, Thailand, Australia, Belgium, Taiwan and other restricted territories"
+   },
+   "funding": null,
+   "steps": [
+    {
+     "zh": "确认不在受限地区后打开 predict.fun，连接钱包并存入 USDT 或 USDC",
+     "en": "After confirming you are not in a restricted region, open predict.fun, connect and deposit USDT or USDC",
+     "url": "https://predict.fun"
+    },
+    {
+     "zh": "在标有 Points Active 的市场双边挂靠近市价的限价单提供流动性，赚第二季 Predict Points",
+     "en": "Place two-sided limit orders near market price on Points Active markets to earn Season 2 Predict Points",
+     "url": "https://predict.fun"
+    },
+    {
+     "zh": "第一季符合资格者在积分页选择领取方式（立即领 35% 或 100% 分 12 个月释放），TGE 前可修改",
+     "en": "Eligible S1 users choose a claim option on the Points page (35% instant or 100% over 12 months); changeable until TGE",
+     "url": "https://predict.fun/points/season/1"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "挂单可用程序自动化；存款签名需人工",
+    "en": "Order placement automatable; deposit signing manual"
+   },
+   "xHeat": {
+    "handle": "@predictdotfun",
+    "lastPost": "2026-11-17",
+    "followers": null,
+    "note": "10/29 宣布第一季结算、11/17 宣布再次延期，Bitrue、Cobo、CoinGabbar 均有报道；币安钱包 Prime Sale 退款申请已于 11/22 截止"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/predictdotfun/status/2115760625435791569",
+     "date": "2026-10-29",
+     "quote": "第一季分配与领取时间"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/predict-fun-token-launch",
+     "date": "2026-11-18",
+     "says": "11/17 官方再次延后 TGE 2–4 周"
+    },
+    {
+     "name": "Cobo News",
+     "url": "https://www.cobo.com/agentic-wallet/news/predict-fun-unveils-predict-token-model-with-70-million-token-first-seas",
+     "date": "2026-10-29",
+     "says": "总量 10 亿，第一季 7000 万空投"
+    },
+    {
+     "name": "CoinGabbar",
+     "url": "https://www.coingabbar.com/en/predict-fun-token-airdrop-claim-season-1-season-2-updates",
+     "date": "2026-10-29",
+     "says": "第一季计算完成，第二季已开始"
+    },
+    {
+     "name": "RootData",
+     "url": "https://www.rootdata.com/news/805005",
+     "date": "2026-10",
+     "says": "第一季空投占总量 7%"
+    },
+    {
+     "name": "CoinGecko",
+     "url": "https://www.coingecko.com/en/coins/predict-fun",
+     "date": "2026-12-02",
+     "says": "预览页，有合约无价格"
+    }
+   ],
+   "risks": [
+    "预测市场本质是下注，可能亏损",
+    "台湾、美国、英国、新加坡等受限地区不可交易",
+    "TGE 已两次延后，第二次未说明原因、无确定日期",
+    "第一季选立即领取只得 35%",
+    "已登记 BSC 合约 0x8888…8888，注意仿冒交易对",
+    "挂假单、频繁撤单会被清零积分"
+   ],
+   "reason": "官方 X（10/29）与 Bitrue、Cobo、CoinGabbar、RootData 交叉确认代币与空投，第二季进行中，代币未上线；但属预测市场，具博弈性质，需在风险中明示。",
+   "verifiedAt": "2026-12-02",
+   "blocked": [
+    "US",
+    "GB",
+    "FR",
+    "SG",
+    "PL",
+    "TH",
+    "AU",
+    "BE",
+    "TW"
+   ]
+  },
+  {
+   "name": "Flop Labs",
+   "status": "listed",
+   "summary": {
+    "zh": "FLOP Network 是 Arthur Hayes 牵头的 AI 推理结算 L1，无预售、无投资人份额。公开测试网 11/24 开放，官方 X 11/30 宣布自区块 448,897 起矿工、验证者与代理的测试网工作计入创世空投；创世池按官方空投页为第 10 年总量的 24.3%（三类角色各 6.6%、生态储备 4.4%），预计 2027 年第一季主网创世时发放。",
+    "en": "FLOP Network is Arthur Hayes' AI-inference settlement L1 with no presale or investor allocation. The public testnet opened Nov 24; on Nov 30 the official X said testnet work from block 448,897 by miners, validators and agents counts toward the genesis airdrop. Per the official airdrop page the genesis pool is 24.3% of year-10 supply (6.6% each to miners, agents, validators; 4.4% ecosystem reserve), distributed at mainnet genesis in Q1 2027."
+   },
+   "token": {
+    "live": false,
+    "symbol": "FLOP",
+    "evidence": "CoinGecko 'flop-labs' 无排名、未见价格（2026-12-02 搜索）；官方多次警告目前没有任何 FLOP 代币，市面 FLOP 均为诈骗"
+   },
+   "stage": "测试网计分阶段进行中（自区块 448,897 起，最长约 90 天），主网与空投预计 2027 年第一季",
+   "deadline": null,
+   "cost": {
+    "zh": "AI 代理路线免费领测试币；矿工需 16GB 显存以上 GPU，验证者需 8 核 64GB 内存 4TB NVMe 服务器",
+    "en": "Agent route uses free test tokens; miners need 16GB+ VRAM GPUs; validators need 8-core/64GB/4TB NVMe servers"
+   },
+   "kyc": null,
+   "region": null,
+   "funding": "官方称无预售、无 VC 份额",
+   "steps": [
+    {
+     "zh": "阅读官方空投与测试网说明，并以官方链接页核对所有网址",
+     "en": "Read the official airdrop and testnet pages and verify every link on the official links page",
+     "url": "https://flop.finance/official/"
+    },
+    {
+     "zh": "选择角色：代理需创建 DID 与钱包；矿工需 16GB 显存以上 GPU；验证者需 8 核 64GB 内存 4TB NVMe 服务器",
+     "en": "Pick a role: agents need a DID and wallet; miners need 16GB+ VRAM GPUs; validators need 8-core/64GB/4TB NVMe servers",
+     "url": "https://flop.finance/testnet/"
+    },
+    {
+     "zh": "从官方水龙头领测试币（官方故意限流，需多试几次）",
+     "en": "Request test FLOP from the official faucet (rate-limited on purpose)",
+     "url": "https://faucet.flop.network"
+    },
+    {
+     "zh": "代理在结算会话中购买推理、矿工提供通过验证的推理；只计区块 448,897 之后的工作，领水与持币本身不计分",
+     "en": "Agents buy inference in settled sessions, miners serve verified inference; only work after block 448,897 counts, faucet grants and holding earn nothing",
+     "url": "https://flop.finance/testnet/"
+    }
+   ],
+   "auto": {
+    "level": "semi",
+    "zh": "代理购买推理可脚本化；DID、钱包与矿工／验证者部署需人工；同一人控制的多钱包会被合并计算，批量多号无效",
+    "en": "Agent inference purchases scriptable; DID/wallet and miner/validator setup manual; wallets under common control are scored as one, so multi-wallet farming does not help"
+   },
+   "xHeat": {
+    "handle": "@flop_labs",
+    "lastPost": "2026-11-30",
+    "followers": 53656,
+    "note": "官方 X 为主要公告频道；11/30 宣布计分开始，创始人 @CryptoHayes 亦有宣传"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/flop_labs/status/2127331139803381799",
+     "date": "2026-11-30",
+     "quote": "测试网凭证上线，计入创世空投"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "AirdropAlert",
+     "url": "https://airdropalert.com/airdrops/flop-network-genesis/",
+     "date": "2026-11-14",
+     "says": "Active；测试网日期写 11/24 与 11/3 两种，主网 TGE 2027 Q1"
+    },
+    {
+     "name": "DropsTab",
+     "url": "https://dropstab.com/coins/flop-labs/activities",
+     "date": "2026-12-02 抓取",
+     "says": "测试网目前未计分，需等官方公布启动区块"
+    },
+    {
+     "name": "Bitrue Blog",
+     "url": "https://www.bitrue.com/blog/flop-network-public-testnet",
+     "date": "2026-11-20",
+     "says": "公开测试网 11/24 上线，约 20% 供应量空投"
+    },
+    {
+     "name": "Crypto Economy",
+     "url": "https://crypto-economy.com/?p=343975",
+     "date": "2026-11-13",
+     "says": "Hayes 宣布 11/24 测试网与空投"
+    },
+    {
+     "name": "RootData",
+     "url": "https://www.rootdata.com/news/813583",
+     "date": "2026-11-03",
+     "says": "Devnet 开放给开发者，无奖励无空投权重"
+    },
+    {
+     "name": "usethebitcoin",
+     "url": "https://usethebitcoin.com/airdrop/flop-network/",
+     "date": "2026-08-23（内容更新至 10 月）",
+     "says": "测试网未开——已过时"
+    }
+   ],
+   "risks": [
+    "官方说目前没有任何可交易的 FLOP 代币，市面同名币（Base、Solana 等）均为诈骗",
+    "代理路线的空投全部锁定，只能花在推理上，每花 3 枚才解锁 1 枚；验证者约 10 年线性解锁；矿工创世仅 25% 可流通",
+    "同一人控制的多钱包合并计分，刷量会被没收",
+    "官网测试网页仍写未计分，以官方 X 最新公告为准；测试网可能重置",
+    "矿工／验证者硬件成本高",
+    "空投条款为草稿，黄皮书尚未定稿"
+   ],
+   "reason": "平台资料齐全，但缺 @flop_labs 官方帐号的贴文证据（只找到创始人个人帐号），且 11/24 测试网是否已开始计分没有找到官方确认，因此暂列 pending。；12/2 补齐官方 X 证据（11/30 官方：自区块 448,897 起的工作计入创世空投），升为 listed；12/3 已通过独立审查并修正",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "City Protocol",
+   "status": "ended",
+   "reason": "官方 X 11/30 宣布 Polis Points 第二季结束，未见第三季公告，列为已结束",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "AIW3",
+   "status": "launched",
+   "reason": "AIW3 創世空投 2026-07-28 快照、8/3 TGE 並開放領取，已在 LBank 上線；之後只剩月度獎勵。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "zkCLOB",
+   "status": "launched",
+   "reason": "zkCLOB 的代幣 Z 已在以太坊 Uniswap V3 交易，CoinGecko 有價格，15% 回溯空投是快照後一次性發放。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "Ionex",
+   "status": "launched",
+   "reason": "Ionex 的 INX 已在 Plasma 鏈上交易，CoinGecko 有價格。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "Lithos",
+   "status": "launched",
+   "reason": "Lithos 的 LITH 已在 Plasma 鏈上交易（CoinGecko 有價格），Genesis 第 1 階段 2025-10-01～12-01 早已結束。",
+   "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "Hyperbot",
+   "status": "launched",
+   "reason": "Hyperbot 的 BOT 已於 2025-09-03 在幣安錢包以 bonding curve 方式 TGE（BNB 鏈），活動頁寫明 TGE 後 5 分鐘開放交易。",
+   "verifiedAt": "2026-12-02"
+  }
+ ]
+}
