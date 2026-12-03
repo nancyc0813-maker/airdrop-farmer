@@ -827,6 +827,131 @@
    "status": "launched",
    "reason": "Hyperbot 的 BOT 已於 2025-09-03 在幣安錢包以 bonding curve 方式 TGE（BNB 鏈），活動頁寫明 TGE 後 5 分鐘開放交易。",
    "verifiedAt": "2026-12-02"
+  },
+  {
+   "name": "Melee",
+   "status": "listed",
+   "summary": {
+    "zh": "Melee 是 Solana 上的无许可预测市场，任何人都能开市场。2025 年 9 月获 350 万美元融资，Variant 共同领投，DBA 与天使投资人参投。目前 Beta 用测试币交易、不用入金；官方说 Beta 段位与 Melee Score 会带到主网，但没说发币，第三方解读为主网 Score 倍数，不是代币、无兑换比例。",
+    "en": "Melee is a permissionless prediction market on Solana where anyone can create markets. It raised $3.5M in Sep 2025, co-led by Variant with DBA and angels. The beta uses test funds with no deposit; the team says beta rank and Melee Score carry benefits to mainnet but has not announced a token — third parties describe it as a mainnet Score multiplier, not tokens and with no conversion rate."
+   },
+   "token": {
+    "live": false,
+    "symbol": "",
+    "evidence": "官方未宣布代币；MEXC Blog（2026-11-03）写明 Score 不是代币、无兑换比例、不保证价值"
+   },
+   "stage": "Beta 进行中（测试币，免入金），主网时间未公布",
+   "deadline": null,
+   "cost": {
+    "zh": "免费，Beta 用测试币；可能需要邀请码",
+    "en": "Free; beta uses test funds; an invite code may be required"
+   },
+   "kyc": null,
+   "region": {
+    "zh": "官方条款禁止美国人及美国居民、受制裁地区（古巴、伊朗、朝鲜、叙利亚、俄罗斯、克里米亚）及禁止加密交易的地区使用；须满 18 岁，禁止用 VPN 绕过。台湾未被点名。",
+    "en": "Official terms bar US persons and residents, sanctioned regions (Cuba, Iran, North Korea, Syria, Russia, Crimea) and places that ban crypto trading; 18+ only; using a VPN to get around this is prohibited."
+   },
+   "blocked": [
+    "US",
+    "CU",
+    "IR",
+    "KP",
+    "SY",
+    "RU"
+   ],
+   "funding": "$3.5M（2025-09-24），Variant 共同领投，DBA 及天使投资人参投",
+   "steps": [
+    {
+     "zh": "打开 Melee Beta，用 email、X 或 Solana 钱包（如 Phantom）登录；若要求邀请码需先取得",
+     "en": "Open the Melee beta and sign in with email, X or a Solana wallet such as Phantom; get an invite code first if asked",
+     "url": "https://beta.melee.markets"
+    },
+    {
+     "zh": "设定用户名、完成新手教学；第一笔交易后 Melee Score 从 1,000 起算",
+     "en": "Set a username and finish the tutorial; Melee Score starts at 1,000 after your first trade",
+     "url": "https://beta.melee.markets"
+    },
+    {
+     "zh": "用测试币交易（预测越准分数越高）、收集徽章",
+     "en": "Trade with test funds (accurate calls raise your Score) and collect badges",
+     "url": "https://beta.melee.markets"
+    },
+    {
+     "zh": "自己创建市场：创作者市场有 2 倍分数；每周排行榜活动另有奖励",
+     "en": "Create your own markets: creator markets earn a 2x Score multiplier; weekly leaderboard events have extra prizes",
+     "url": "https://beta.melee.markets/leaderboard"
+    }
+   ],
+   "auto": {
+    "level": "manual",
+    "zh": "需要 Solana 钱包与判断预测结果，工具目前以 EVM 为主，先手动做",
+    "en": "Needs a Solana wallet and real prediction choices; the tool is EVM-first, so do this manually for now"
+   },
+   "risks": {
+    "zh": "无公开安全审计、程序码未开源；Beta 分数是否换成代币官方未承诺",
+    "en": "No public security audit and closed source; the team has not promised beta Score converts into tokens"
+   },
+   "xHeat": {
+    "handle": "@meleemarkets",
+    "lastPost": "2026-11-19",
+    "note": "官方 X 持续发 Beta 排行榜活动"
+   },
+   "xEvidence": [
+    {
+     "url": "https://x.com/meleemarkets",
+     "date": "2026-09-01",
+     "quote": "where you finish carries benefits to mainnet and beyond"
+    },
+    {
+     "url": "https://x.com/meleemarkets",
+     "date": "2026-09-03",
+     "quote": "Beta 阶段分数会带给主网阶段福利（交易、收集徽章、创建市场都加分）"
+    },
+    {
+     "url": "https://x.com/meleemarkets",
+     "date": "2026-10-09",
+     "quote": "创作者市场 2x 分数倍数"
+    }
+   ],
+   "platforms": [
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/business/2025/09/24/melee-raises-usd3-5m-to-launch-viral-prediction-markets-without-gatekeepers",
+     "date": "2025-09-24",
+     "says": "$3.5M，Variant、DBA 与天使投资人"
+    },
+    {
+     "name": "Variant",
+     "url": "https://variant.fund/?p=3199",
+     "date": "2025-09",
+     "says": "官方投资文，co-lead"
+    },
+    {
+     "name": "ChainCatcher",
+     "url": "https://www.chaincatcher.com/en/article/2208752",
+     "date": "2025-09-24",
+     "says": "$3.5M 种子轮"
+    },
+    {
+     "name": "Odaily",
+     "url": "https://www.odaily.news/en/newsflash/449805",
+     "date": "2025-09-24",
+     "says": "$3.5M"
+    },
+    {
+     "name": "Solana Compass",
+     "url": "https://solanacompass.com/projects/melee-markets",
+     "date": "2026",
+     "says": "Beta 以邀请码发放"
+    },
+    {
+     "name": "airdrops.io",
+     "url": "https://airdrops.io/melee/",
+     "date": "2026-12-01",
+     "says": "Beta 分数为未来奖励基础，未确认代币"
+    }
+   ],
+   "verifiedAt": "2026-12-03"
   }
  ]
 }
