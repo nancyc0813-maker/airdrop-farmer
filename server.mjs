@@ -12,7 +12,7 @@ const DB = makeStore(join(ROOT, 'data'), (n, lost) => setTimeout(() => log(lost 
 let CFG = DB.read('config.json', {}); if (!CFG.key) { CFG.key = randomBytes(24).toString('hex'); DB.write('config.json', CFG); }
 let SET = DB.read('settings.json', {}); let MY = DB.read('my.json', { items: {}, wallets: [] }); MY.items = Object.assign(Object.create(null), MY.items); /* 项目名刚好叫 constructor、toString 也能正常加入 */ let ST = DB.read('state.json', { list: [], diag: {}, at: 0, llamaAt: 0 }); let DET = DB.read('details.json', {}); let CHAIN = DB.read('chain.json', {}); let PX = DB.read('prices.json', {});
 const VER = makeVerified(ROOT, (m) => log(m)); /* 已查证名单：只上架有证据的项目 */
-const KEYMODE = !!process.env.LUMAO_KEYS; /* 私钥模式（第一阶段关闭；Windows 真机实测＋独立复审通过后才打开） */
+const KEYMODE = process.env.LUMAO_KEYS !== '0'; /* 私钥模式：v1.2.0 起开放（Windows 真机实测＋两次独立审查通过）；设 LUMAO_KEYS=0 可关 */
 /* 多钱包（同 Cielo／Jupiter 的地址簿做法）：钱包统一放地址簿、可加标签；每个项目选要用哪几个钱包；任务按钱包分别打勾。旧资料（一个项目一个钱包）自动搬过来 */
 const byKey = (L) => { const m = Object.create(null); for (const o of L || []) m[o.key] = o; return m; }; /* 用项目 key 查表：不继承 Object 的内建属性 */
 const W_ = '_'; const cols = (it) => (it.wallets?.length ? it.wallets : [W_]); const wAddr = (id) => (MY.wallets.find((w) => w.id === id)?.addr || '');

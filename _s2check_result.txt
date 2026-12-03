@@ -1,0 +1,6 @@
+platform=linux node=v22.23.4 user=\
+FAIL 作业系统支援「记住这台电脑」
+PASS 建立金库
+PASS 产生 2 个测试钱包
+FAIL 意外错误  rememberUnsupported
+win_check: 2 passed, 2 failed
