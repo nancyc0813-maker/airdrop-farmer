@@ -1,9 +1,9 @@
 {
- "version": "1.2.0",
- "commit": "a51396b",
+ "version": "1.2.1",
+ "commit": "0917143",
  "notes": {
-  "zh": "开放本地钱包：可自己产生／汇入多个撸毛钱包，加密存在这台电脑；高风险动作与汇出都要密码",
-  "en": "Local wallets are now available: generate or import farming wallets, stored encrypted on this computer; risky actions and exports need your password"
+  "zh": "查证名单新增 Melee",
+  "en": "Verified list adds Melee"
  },
  "files": [
   {
@@ -23,8 +23,8 @@
   },
   {
    "path": "assets/verified.json",
-   "sha256": "ea101736fa9da8db7e96286a5d0c6ffefcbb3c9cb1f28e795f87c97ac137dfe1",
-   "size": 37868
+   "sha256": "5a4bb581cf5c7b6677972fd8f4162b12e586988d47cd972c13a867e2626eb74c",
+   "size": 43171
   },
   {
    "path": "install.mjs",
@@ -373,7 +373,7 @@
   },
   {
    "path": "version.json",
-   "sha256": "fe3c7bd6aa473c5502a974e84c007c2d7bc5c9c78be8cf17ea5fbb3ba773a06b",
+   "sha256": "4892bc923724c6aaeb113ee95047893c7b4f21f6257d6154d4534736d702873d",
    "size": 40
   },
   {
@@ -397,6 +397,6 @@
    "size": 304
   }
  ],
- "publishedAt": "2026-12-03T06:42:04.222Z",
- "sig": "xSvpxqRgTezv8/bK886XRQVs8rWjNGz8t44vR9ycVdDdcNduwEwtZIR4+XidsBPzAd0nnJR/noCiRrqJQkCtAw=="
+ "publishedAt": "2026-12-03T07:14:14.105Z",
+ "sig": "LEXSJk1lnS8YZCydQZjUTCqhn5NlBpBGqxE7l4v1poaS47DNUGZMKcJZ8UpLBjcT5G7KpzFnNu0rCadDVAfNBA=="
 }
