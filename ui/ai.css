@@ -1,7 +1,7 @@
 /* AI 风格主题（12/24 她选定）：极光背景＋玻璃面板＋光束／流光。
    只换外观：所有按钮、data-* 处理、页面结构都沿用原本的，不新增任何花钱或签名的路径。
    只在深色模式生效（html.bDk）；浅色模式保持原样。 */
-html.bDk{--ai-v:#8B6CFF;--ai-c:#3DD9F5;--ai-g:#F6C76B;--ai-ink:#EEF0FF;--ai-mute:#9AA0C3;--ai-glass:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.022));color-scheme:dark}
+html.bDk{--ai-v:#8B6CFF;--ai-c:#3DD9F5;--ai-g:#F6C76B;--ai-ink:#EEF0FF;--ai-mute:#9AA0C3;--ai-glass:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),linear-gradient(rgba(22,13,14,.8),rgba(22,13,14,.8));color-scheme:dark}
 html.bDk,html.bDk body.cx{background:#05060B!important}html.bDk body.cx{background:transparent!important;color:var(--ai-ink)}html.bDk #shell{position:relative;z-index:0}
 /* 背景：极光三团＋地平线网格＋颗粒（固定在最底层，不挡点击） */
 html.bDk body.cx::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
@@ -145,3 +145,90 @@ html.bDk{--c-gold:#E8A98E;--c-gold-h:#F2BBA3;--c-link:#F0B49C;--gold:#E8A98E;--b
 .aiGold{background:linear-gradient(100deg,#E8A98E,#FFE1D0 50%,#E8A98E)!important;background-size:200% 100%!important;color:#2A120C!important}
 html.bDk{--ai-mute:#B3A39C}html.bDk .aiSecH span,html.bDk .aiPanel h3 small,html.bDk .aiPanel h3 a,html.bDk .aiPl li span,html.bDk .aiLead,html.bDk .mute{color:#B3A39C!important}
 html.bDk #tabs a{color:#B9ABA5}
+
+/* ───────── 首页数据看板（12/24） ───────── */
+@property --n{syntax:"<integer>";inherits:false;initial-value:0}
+.aiNum{--n:0;counter-reset:n var(--n);animation:aiCount 1.4s cubic-bezier(.2,.8,.2,1) both;font-variant-numeric:tabular-nums}
+.aiNum::after{content:counter(n)}
+@keyframes aiCount{from{--n:0}}
+.aiDash{display:flex;flex-direction:column;gap:16px}
+.aiKs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.aiK{position:relative;padding:16px 18px;border-radius:18px;display:flex;flex-direction:column;gap:4px;cursor:default;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+html.bDk .aiK{background:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),rgba(232,169,142,.16),transparent 60%) fixed,linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html:not(.bDk) .aiK{background:#fff;border:1px solid #e6e7ec}
+.aiK[data-tab]{cursor:pointer}.aiK:hover{transform:translateY(-3px)}
+html.bDk .aiK:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px -22px rgba(232,169,142,.6)}
+.aiK>span{font-size:12.5px;color:#B3A39C}
+.aiK>b{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+html.bDk .aiK>b{background:linear-gradient(120deg,#fff,#F5C6B1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aiK>small{font-size:12px;color:#B3A39C;min-height:16px}.aiK i.up{font-style:normal;color:#7CF3C8}
+.aiNum0{font-size:34px;font-weight:800;color:#6B5A55}
+.aiBarMini{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:6px}.aiBarMini i{border-radius:9px}.aiBarMini i{display:block;height:100%;background:linear-gradient(90deg,#B76E5A,#F2BBA3);animation:aiGrow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aiGrow{from{width:0}}
+.aiDashG{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.aiPanel h4{font-size:13px;font-weight:700;margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center;color:#EEE3DE}
+.aiPanel h4 a{font-weight:400;font-size:12.5px;color:#E8A98E;cursor:pointer}
+html:not(.bDk) .aiPanel h4{color:#16181D}
+.aiStack{display:flex;height:16px;gap:2px}.aiStack i:first-child{border-radius:9px 0 0 9px}.aiStack i:last-child{border-radius:0 9px 9px 0}
+.aiStack i{background:var(--c);position:relative;transition:filter .2s,transform .2s;transform-origin:center;animation:aiGrowX .9s cubic-bezier(.2,.8,.2,1) both}
+.aiStack i:hover,.aiStack i:focus-visible{filter:brightness(1.15);transform:scaleY(1.3);outline:none}
+@keyframes aiGrowX{from{transform:scaleX(0)}}
+.aiLeg{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#C9BAB3}
+.aiLeg li{display:flex;align-items:center;gap:6px}.aiLeg li i{width:9px;height:9px;border-radius:3px;background:var(--c)}.aiLeg b{color:#fff;font-weight:700}
+html:not(.bDk) .aiLeg{color:#4B5160}html:not(.bDk) .aiLeg b{color:#16181D}
+.aiCh{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.aiCh li{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:12.5px;color:#D9CCC6;border-radius:8px;padding:2px 4px;transition:background .2s}
+.aiCh li:hover,.aiCh li:focus-visible{background:rgba(232,169,142,.08);outline:none}
+.aiCh li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiCh li i{height:8px;border-radius:9px;width:var(--w);background:linear-gradient(90deg,#B76E5A,#F2BBA3);animation:aiGrow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.aiCh li b{text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+html:not(.bDk) .aiCh li{color:#4B5160}html:not(.bDk) .aiCh li b{color:#16181D}
+.aiPxL{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.aiPxL li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:background .2s}
+.aiPxL li:hover{background:rgba(232,169,142,.09)}
+.aiPxL .sym{font-size:12px;color:#B3A39C;font-weight:600}.aiPxL b{font-size:17px;font-variant-numeric:tabular-nums;color:#fff}
+html:not(.bDk) .aiPxL li{background:#F6F6F8}html:not(.bDk) .aiPxL b{color:#16181D}
+.aiSpark{width:100%;height:28px}.aiSpark polyline{fill:none;stroke-width:2;stroke:#7CF3C8;vector-effect:non-scaling-stroke}.aiSpark.dn polyline{stroke:#FF8A80}
+.aiBnL{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.aiBnL li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;cursor:pointer;font-size:13px;color:#E6DAD5;line-height:1.45;transition:background .2s,transform .2s}
+.aiBnL li:hover,.aiBnL li:focus-visible{background:rgba(240,185,11,.08);transform:translateX(3px);outline:none}
+.aiBnL .k{flex:none;font-style:normal;font-size:10.5px;font-weight:800;color:#1A1300;background:#F0B90B;border-radius:6px;padding:2px 6px;margin-top:1px}
+.aiBnL span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html:not(.bDk) .aiBnL li{color:#2A2E38}
+.aiSafe{display:grid;grid-template-columns:76px 1fr;gap:6px 14px;align-items:center}
+.aiSafe h3{grid-column:1/-1}.aiSafe p{margin:0;font-size:13px;color:#D9CCC6;grid-column:2}.aiSafe p.mute{font-size:12px}
+.aiRing{grid-row:span 2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7CF3C8 var(--p),rgba(255,255,255,.1) 0);position:relative}.aiRing::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#160D0E}html:not(.bDk) .aiRing::before{background:#fff}
+.aiSafe .aiRing b{position:relative;font-size:15px;color:#fff}html:not(.bDk) .aiSafe .aiRing b{color:#16181D}
+.aiSafe{position:relative}
+.aiCta{grid-column:1/-1;display:block;margin-top:8px;padding:10px 12px;border-radius:12px;font-size:12.5px;color:#F5C6B1;background:rgba(232,169,142,.1);box-shadow:inset 0 0 0 1px rgba(232,169,142,.3);cursor:pointer;transition:background .2s}
+.aiCta:hover{background:rgba(232,169,142,.18)}
+html:not(.bDk) .aiSafe p{color:#4B5160}
+/* 首页的提示泡泡（滑鼠停留／键盘聚焦） */
+.aiHome [data-tip]{position:relative}
+.aiHome [data-tip]:hover::after,.aiHome [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:#fff;background:rgba(20,12,12,.92);border:1px solid rgba(232,169,142,.35);padding:6px 10px;border-radius:9px;z-index:20;pointer-events:none;animation:aiTip .15s ease-out both}
+@keyframes aiTip{from{opacity:0;transform:translate(-50%,4px)}}
+.aiCard{cursor:default}
+html.bDk .aiCard{background:radial-gradient(320px circle at var(--mx,-999px) var(--my,-999px),rgba(232,169,142,.13),transparent 60%) fixed,linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important}
+@media (max-width:1280px){.aiKs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.aiDashG{grid-template-columns:1fr}}
+@media (max-width:520px){.aiKs{grid-template-columns:1fr 1fr}.aiK>b,.aiNum0{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.aiNum,.aiBarMini i,.aiStack i,.aiCh li i{animation:none!important}.aiK,.aiK:hover,.aiBnL li:hover{transform:none!important}}
+html:not(.bDk) .aiKick{color:#9E5A48!important;background:rgba(183,110,90,.12)!important}
+html:not(.bDk) .aiCta{color:#9E5A48;background:rgba(183,110,90,.08)}
+html:not(.bDk) .aiK>span,html:not(.bDk) .aiK>small{color:#5F6472}
+
+html:not(.bDk) .aiK i.up{color:#0E8F63}html:not(.bDk) .aiSpark polyline{stroke:#0E8F63}html:not(.bDk) .aiSpark.dn polyline{stroke:#C0392B}
+html:not(.bDk) .aiPxL .sym,html:not(.bDk) .aiPanel h4 a{color:#9E5A48}
+html:not(.bDk) .aiBarMini{background:rgba(0,0,0,.08)}html:not(.bDk) .aiRing{background:conic-gradient(#0E8F63 var(--p),rgba(0,0,0,.08) 0)}
+@media (prefers-reduced-motion:reduce){.aiHome [data-tip]:hover::after{animation:none!important}.aiStack i:hover{transform:none!important}}
+
+/* 效能（12/24）：她的 Chrome 上整页特效太重会画不出来——拿掉毛玻璃（backdrop-filter，改用半透明实底），无限循环的动画只跑几次就停 */
+html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.bDk body.cx::before{animation:none!important}
+html.bDk .bHd h2,html.bDk .aiH1,html.bDk .bPH h2,html:not(.bDk) .aiH1{animation-iteration-count:2!important}
+.aiKick i{animation-iteration-count:4!important}.aiOrb .core,.aiOrb .ring{animation:none!important}.aiOrb .ring{transform:rotateX(70deg)}
+.aiBeam{animation-iteration-count:3!important}.aiGold{animation-iteration-count:2!important}
+/* 浅色模式也用玫瑰金 */
+html:not(.bDk) .aiH1{background-image:linear-gradient(100deg,#16181D 30%,#A65D48 60%,#16181D 90%)!important}
+html:not(.bDk) .aiAsk:focus-within{box-shadow:inset 0 0 0 1px #A65D48,0 0 0 4px rgba(166,93,72,.2)!important}
+html:not(.bDk) .aiBtn,html:not(.bDk) .bRun{background:linear-gradient(120deg,#A65D48,#D98E74)!important;color:#fff!important;border:0!important}

@@ -114,3 +114,69 @@ html.bDk .bR .pcAdd{color:#E8A98E!important}
 html.bDk .bR .pcAdd:hover{background:#B76E5A!important;border-color:#B76E5A!important}
 html.bDk .bR .pcIn{background:#B76E5A!important}
 html.bDk .bR .pcIn{background:linear-gradient(140deg,#F2BBA3,#B76E5A)!important;color:#1E0E0A!important}
+
+/* 浅色模式：同样把蓝色重点换成玫瑰金（深一点，白底看得清楚） */
+html:not(.bDk){--c-gold:#A65D48;--c-gold-line:#E9C3B4;--c-gold-soft:#FBEFEA;--c-link:#A65D48;--b-blue:#A65D48;--sel:#FBEFEA;--gold2:#A65D48}
+html:not(.bDk) .cx :focus-visible{outline:2px solid #A65D48!important}
+html:not(.bDk) .cxSrch:focus-within{border-color:#A65D48!important}
+html:not(.bDk) #side nav#tabs a[data-tab="mine"] .cxI{color:#A65D48!important}
+html:not(.bDk) .bP.more{color:#A65D48!important}
+html:not(.bDk) #verSt.new a{color:#A65D48!important}
+html:not(.bDk) .btn.bRun{background:#A65D48!important}
+html:not(.bDk) .cxSpin{border-top-color:#A65D48!important}
+html:not(.bDk) .bPie{background:conic-gradient(#A65D48 var(--p),#dfe3e8 0)!important}
+html:not(.bDk) .bR.dn .bPie{background:#A65D48!important}
+html:not(.bDk) .bW:hover{border-color:#A65D48!important}
+html:not(.bDk) .bW.d{background:#FBEFEA!important;border-color:#E9C3B4!important;color:#8A4A38!important}
+html:not(.bDk) .bW.d::before{border-color:#A65D48!important;background:#A65D48 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat!important}
+html:not(.bDk) .bW:has(input:focus-visible){outline:2px solid #A65D48!important}
+html:not(.bDk) .bEmpty .btn{background:#A65D48!important}
+html:not(.bDk) .bSec h3 a{color:#A65D48!important}
+html:not(.bDk) .bL .nm:hover{color:#A65D48!important}
+html:not(.bDk) .bL .btn{color:#A65D48!important}
+html:not(.bDk) .inp:focus{border-color:#A65D48!important}
+html:not(.bDk) .bSys a:hover{color:#A65D48!important}
+html:not(.bDk) .bW.more{color:#A65D48!important}
+html:not(.bDk){--gold:#A65D48;--blue:#A65D48;--sel:#FBEFEA;--accSoft:#FBEFEA;--accLine:#E9C3B4}
+html:not(.bDk) .bPg-mine .bPH .cxI{color:#A65D48!important}
+html:not(.bDk) .b.y{background:#FBEFEA!important;color:#8A4A38!important;border-color:#E9C3B4!important}
+html:not(.bDk) .aPart{border-color:#E9C3B4!important;color:#8A4A38!important;background:#FBEFEA!important}
+html:not(.bDk) .tgR .bd{background:#FBEFEA!important;color:#8A4A38!important}
+html:not(.bDk) .pj .ph,html:not(.bDk) .dh .ph,html:not(.bDk) .ch .ph,html:not(.bDk) .ftH .ph,html:not(.bDk) .pcH .ph,html:not(.bDk) .mcH .ph,html:not(.bDk) .cxLedN .ph,html:not(.bDk) .ph{background:#FBEFEA!important;color:#8A4A38!important}
+html:not(.bDk) .srch:focus-within{border-color:#A65D48!important}
+html:not(.bDk) .wc.on{background:#FBEFEA!important;border-color:#E9C3B4!important;color:#8A4A38!important}
+html:not(.bDk) .wc:hover{border-color:#A65D48!important}
+html:not(.bDk) .inW:focus-within{border-color:#A65D48!important}
+html:not(.bDk) .btn.y{background:#A65D48!important;border-color:#A65D48!important}
+html:not(.bDk) .mx.mid{background:#FBEFEA!important;border-color:#E9C3B4!important}
+html:not(.bDk) .mx.mid b{color:#8A4A38!important}
+html:not(.bDk) .prog i{background:#A65D48!important}
+html:not(.bDk) .tbl tbody tr.sel{background:#FBEFEA!important}
+html:not(.bDk) .stat.kp.on,html:not(.bDk) .kpi .kp.on{box-shadow:inset 0 -2px 0 #A65D48!important}
+html:not(.bDk) .sbr u{background:#A65D48!important}
+html:not(.bDk) .tlI:first-child i{background:#A65D48!important}
+html:not(.bDk) .osB a{color:#A65D48!important}
+html:not(.bDk) .pcAdd{border:1px solid #E9C3B4!important;background:#FBEFEA!important;color:#A65D48!important}
+html:not(.bDk) .pcAdd:hover{background:#A65D48!important}
+html:not(.bDk) .lgD.mine{border-color:#A65D48!important}
+html:not(.bDk) .lgD.end{background:#E9C3B4!important}
+html:not(.bDk) .b.bl{background:#FBEFEA!important;color:#8A4A38!important;border-color:#E9C3B4!important}
+html:not(.bDk) .task .bd,html:not(.bDk) .chR .bd{background:#FBEFEA!important;color:#8A4A38!important}
+html:not(.bDk) .cxSkip{background:#A65D48!important}
+html:not(.bDk) .cd.td{border-color:#A65D48!important;box-shadow:inset 0 0 0 1px #A65D48!important}
+html:not(.bDk) .cd.td b{color:#A65D48!important}
+html:not(.bDk) .ce.mine{border-color:#A65D48!important}
+html:not(.bDk) .cu img,html:not(.bDk) .cu .ph{background:#FBEFEA!important}
+html:not(.bDk) .fchips a.on{background:#A65D48!important;border-color:#A65D48!important}
+html:not(.bDk) .bPg-discover .kpi .stat.on small{color:#A65D48!important}
+html:not(.bDk) .bPg-discover .kpi .stat.on b{color:#A65D48!important}
+html:not(.bDk) .bFltB em{color:#A65D48!important}
+html:not(.bDk) .bGh2{color:#A65D48!important}
+html:not(.bDk) .bR.sel{background:#FBEFEA!important}
+html:not(.bDk) .bR:focus-visible{outline:2px solid #A65D48!important}
+html:not(.bDk) .bSt.b{color:#A65D48!important}
+html:not(.bDk) .bR .pcAdd{color:#A65D48!important}
+html:not(.bDk) .bR .pcAdd:hover{background:#A65D48!important;border-color:#A65D48!important}
+html:not(.bDk) .bR .pcIn{background:#A65D48!important}
+@media (hover:hover) and (pointer:fine){html:not(.bDk) .bPg-discover .kpi .stat:hover b{color:#A65D48!important}}
+html:not(.bDk) .aiOrb .ring{border-color:rgba(166,93,72,.3)}
