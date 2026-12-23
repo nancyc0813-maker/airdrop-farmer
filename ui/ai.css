@@ -1,0 +1,147 @@
+/* AI 风格主题（12/24 她选定）：极光背景＋玻璃面板＋光束／流光。
+   只换外观：所有按钮、data-* 处理、页面结构都沿用原本的，不新增任何花钱或签名的路径。
+   只在深色模式生效（html.bDk）；浅色模式保持原样。 */
+html.bDk{--ai-v:#8B6CFF;--ai-c:#3DD9F5;--ai-g:#F6C76B;--ai-ink:#EEF0FF;--ai-mute:#9AA0C3;--ai-glass:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.022));color-scheme:dark}
+html.bDk,html.bDk body.cx{background:#05060B!important}html.bDk body.cx{background:transparent!important;color:var(--ai-ink)}html.bDk #shell{position:relative;z-index:0}
+/* 背景：极光三团＋地平线网格＋颗粒（固定在最底层，不挡点击） */
+html.bDk body.cx::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+  background:radial-gradient(38% 45% at 12% 8%,rgba(107,75,255,.42),transparent 70%),radial-gradient(34% 40% at 88% 6%,rgba(25,198,238,.32),transparent 70%),radial-gradient(30% 35% at 55% 105%,rgba(240,178,74,.22),transparent 70%);
+  animation:aiDrift 22s ease-in-out infinite alternate}
+html.bDk body.cx::after{content:"";position:fixed;left:-20%;right:-20%;bottom:-8%;height:46%;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(140,150,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(140,150,255,.10) 1px,transparent 1px);background-size:64px 64px;
+  transform:perspective(700px) rotateX(64deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%)}
+@keyframes aiDrift{to{transform:translate(3%,2%) scale(1.06)}}
+/* 玻璃面板共用 */
+html.bDk #side,html.bDk .bG,html.bDk .bSec,html.bDk .bFlag,html.bDk .mc,html.bDk .cdSec,html.bDk .wBook,html.bDk .led,html.bDk .setCard,html.bDk .setNav,html.bDk .bGrp,html.bDk .kpi,html.bDk .aiCard,html.bDk .aiHero,html.bDk .aiPanel,html.bDk .setSafe{
+  background:var(--ai-glass)!important;-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(255,255,255,.09)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 70px -32px rgba(0,0,0,.85)!important}
+@media (min-width:1001px){html.bDk #side{border-radius:0 24px 24px 0!important}}
+html.bDk #top{background:transparent!important;border:0!important;box-shadow:none!important}
+html.bDk #shell,html.bDk #main{background:transparent!important}
+/* 左侧选单 */
+html.bDk #tabs a{border-radius:14px;color:#9AA0C3;transition:background .25s,color .25s}
+html.bDk #tabs a:hover{background:rgba(255,255,255,.05);color:#fff}
+html.bDk #tabs a.on,html.bDk #tabs a[aria-current]{color:#fff!important;background:linear-gradient(120deg,rgba(139,108,255,.55),rgba(61,217,245,.22))!important;box-shadow:0 8px 24px -8px rgba(139,108,255,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+html.bDk .cxSrch{background:rgba(5,6,12,.5)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important}
+html.bDk .brand img{filter:drop-shadow(0 6px 14px rgba(246,199,107,.45))}
+/* 标题：流光渐层字 */
+html.bDk .bHd h2,html.bDk .aiH1{background:linear-gradient(100deg,#fff 20%,#CBB8FF 45%,#7FE6FF 70%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:aiSh 7s linear infinite}
+html.bDk .bHd h2 .bStar,html.bDk .bHd h2 svg{-webkit-text-fill-color:initial;color:var(--ai-g)}
+@keyframes aiSh{to{background-position:-220% 0}}
+/* 按钮 */
+html.bDk .btn{border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#EEF0FF;transition:transform .15s,box-shadow .25s,background .25s}
+html.bDk .btn:hover{background:rgba(255,255,255,.1)}
+html.bDk .btn:active{transform:translateY(1px)}
+html.bDk .btn.y,html.bDk .btn.b,html.bDk .bRun,html.bDk .aiBtn{color:#fff!important;border:0!important;background:linear-gradient(120deg,#6B4BFF,#3DB8F5)!important;box-shadow:0 10px 26px -10px rgba(107,75,255,.95),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.bDk .bRun:disabled{opacity:.55}
+html.bDk .aiGold{color:#16131F!important;border:0!important;background:linear-gradient(100deg,#F6C76B,#FFE7B0 50%,#F6C76B)!important;background-size:200% 100%!important;animation:aiSh 4s linear infinite;box-shadow:0 10px 24px -8px rgba(246,199,107,.8)!important}
+/* 输入框 */
+html.bDk .inp,html.bDk input[type=text],html.bDk input[type=search],html.bDk input[type=number],html.bDk select,html.bDk textarea{background:rgba(5,6,12,.55)!important;border:1px solid rgba(255,255,255,.1)!important;color:#EEF0FF!important;border-radius:12px!important}
+html.bDk .inp:focus,html.bDk input:focus,html.bDk select:focus,html.bDk textarea:focus{outline:none;border-color:rgba(139,108,255,.7)!important;box-shadow:0 0 0 4px rgba(139,108,255,.18)!important}
+/* 文字颜色 */
+html.bDk .mute,html.bDk .bSub{color:var(--ai-mute)!important}
+/* 进度条／环用 AI 渐层 */
+html.bDk .prog i,html.bDk .bar i{background:linear-gradient(90deg,#6B4BFF,#3DD9F5)!important}
+
+/* ───────── 首页（新版版面） ───────── */
+.bHome.aiHome{max-width:1480px!important;margin:0 auto}.aiHome{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.aiMainCol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.aiSideCol{display:flex;flex-direction:column;gap:20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.aiHero{position:relative;overflow:hidden;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center;border-radius:24px}
+.aiKick{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#C9C2FF;background:rgba(139,108,255,.14);border-radius:999px;padding:4px 12px 4px 9px;box-shadow:inset 0 0 0 1px rgba(139,108,255,.35)}
+.aiKick i{width:8px;height:8px;border-radius:50%;background:#7CF3C8;animation:aiPu 1.8s infinite}
+@keyframes aiPu{0%{box-shadow:0 0 0 0 rgba(124,243,200,.7)}70%{box-shadow:0 0 0 9px rgba(124,243,200,0)}100%{box-shadow:0 0 0 0 rgba(124,243,200,0)}}
+.aiH1{font-size:clamp(26px,2.6vw,36px);line-height:1.25;font-weight:800;margin:14px 0 8px;letter-spacing:-.01em}
+.aiLead{color:var(--ai-mute,#9AA0C3);font-size:15.5px;max-width:56ch;margin:0}.aiLead b{color:#fff}
+.aiAsk{margin-top:20px;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:16px;background:rgba(5,6,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 0 4px rgba(139,108,255,.08)}
+.aiAsk svg{flex:none;color:#CBB8FF}
+.aiAsk input{flex:1;min-width:0;background:none!important;border:0!important;box-shadow:none!important;color:#fff;font:inherit;outline:none;padding:6px 0}
+.aiAsk .btn{flex:none;padding:9px 16px}
+.aiHeroAct{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.aiOrb{width:180px;height:180px;position:relative;justify-self:end}
+.aiOrb .core{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C8B6FF 18%,#7B5CFF 45%,#1B1550 78%);box-shadow:0 0 60px rgba(139,108,255,.85),0 0 140px rgba(61,217,245,.3),inset -12px -16px 40px rgba(61,217,245,.45);animation:aiBr 4s ease-in-out infinite;display:grid;place-items:center}
+.aiOrb .core b{font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(20,10,60,.8)}
+.aiOrb .core small{display:block;font-size:11px;color:#E6E0FF!important;text-align:center}
+.aiOrb .ring{position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(160,220,255,.35);transform:rotateX(70deg);animation:aiRot 9s linear infinite}
+.aiOrb .ring.r2{inset:-8px;border-color:rgba(246,199,107,.35);animation-duration:14s;animation-direction:reverse}
+@keyframes aiBr{50%{transform:scale(1.05);filter:brightness(1.15)}}
+@keyframes aiRot{to{transform:rotateX(70deg) rotateZ(360deg)}}
+.aiSecH{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;margin:0}
+.aiSecH h3{font-size:16px;font-weight:700;margin:0;color:#EEF0FF}.aiSecH span{color:#9AA0C3;font-size:12.5px}
+.aiPicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.aiCard{position:relative;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:hidden;border-radius:20px!important;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.aiCard:hover{transform:translateY(-3px)}
+.aiCard.hot{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 70px -28px rgba(139,108,255,.7)!important}
+.aiBeam{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--aiA),transparent 0 70%,#8B6CFF 80%,#7FE6FF 88%,#F6C76B 93%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:aiBeam 4.5s linear infinite}
+@property --aiA{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes aiBeam{to{--aiA:360deg}}
+.aiPh{display:flex;align-items:center;gap:12px;min-width:0}
+.aiAv{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#0B0A14;background:linear-gradient(140deg,hsl(var(--h) 90% 85%),hsl(var(--h) 70% 55%));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -6px hsl(var(--h) 70% 50%)}
+.aiPh a{font-size:16px;font-weight:700;color:#fff;cursor:pointer;text-decoration:none}.aiPh small{display:block;font-size:12.5px}
+.aiCard p{color:#C9CCE6;font-size:14px;line-height:1.6;flex:1;margin:0}
+.aiChips{display:flex;gap:6px;flex-wrap:wrap}
+.aiChip{font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#C9CCE6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.aiChip.g{color:#FFE2A3;background:rgba(246,199,107,.12);box-shadow:inset 0 0 0 1px rgba(246,199,107,.3)}
+.aiChip.hot{color:#FFB4B4;background:rgba(255,90,90,.12);box-shadow:inset 0 0 0 1px rgba(255,90,90,.3)}
+.aiActs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.aiActs .bW{margin:0}
+.aiPanel{padding:20px;border-radius:22px!important}
+.aiPanel h3{font-size:15px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;color:#EEF0FF}
+.aiPanel h3 small,.aiPanel h3 a{font-weight:400;font-size:12.5px;color:#9AA0C3;cursor:pointer}
+.aiPl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.aiPl li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13.5px;align-items:center}
+.aiPl li a{color:#EEF0FF;cursor:pointer}.aiPl li span{color:#9AA0C3;font-variant-numeric:tabular-nums;font-size:12.5px}
+.aiBar{grid-column:1/-1;height:5px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.aiBar i{display:block;height:100%;min-width:4px;border-radius:9px;background:linear-gradient(90deg,#6B4BFF,#3DD9F5)}
+.aiDl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.aiDl li{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+.aiDl em{grid-row:span 2;font-style:normal;font-weight:700;font-size:12.5px;color:#16131F;background:linear-gradient(140deg,#FFE7B0,#E2A93F);border-radius:10px;padding:6px 8px;min-width:46px;text-align:center}
+.aiDl em.hot{background:linear-gradient(140deg,#FFB4B4,#E25A5A)}
+.aiDl a{font-size:14px;color:#EEF0FF;cursor:pointer}.aiDl small{font-size:12px}
+.aiAll{margin-top:4px}
+html:not(.bDk) .aiHero,html:not(.bDk) .aiCard,html:not(.bDk) .aiPanel{background:#fff;border:1px solid #e6e7ec;border-radius:20px;box-shadow:0 10px 30px -20px rgba(20,20,40,.25)}
+html:not(.bDk) .aiH1,html:not(.bDk) .aiPh a,html:not(.bDk) .aiPanel h3,html:not(.bDk) .aiSecH h3,html:not(.bDk) .aiDl a,html:not(.bDk) .aiPl li a{color:#16181D}
+html:not(.bDk) .aiCard p,html:not(.bDk) .aiLead{color:#4B5160}
+html:not(.bDk) .aiAsk{background:#F4F5F8}html:not(.bDk) .aiAsk input{color:#16181D}
+@media (max-width:1180px){.aiHome{grid-template-columns:1fr}.aiSideCol{position:static}}
+@media (max-width:760px){.aiHero{grid-template-columns:1fr}.aiOrb{display:none}}
+@media (prefers-reduced-motion:reduce){html.bDk body.cx::before,.aiOrb *,.aiBeam,.aiH1,.bHd h2,.aiGold,.aiKick i{animation:none!important}}
+
+html.bDk .aiAsk input#aiQ{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important}
+html.bDk header#top{background:transparent!important;border-bottom:0!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* 其他页：同一套玻璃面板、置中、标题流光 */
+html.bDk .bPg{max-width:1240px!important;margin:0 auto!important}
+html.bDk .autoT,html.bDk .ledT,html.bDk .note,html.bDk .addBox,html.bDk .kpi,html.bDk .cdWrap .cdSec,html.bDk .cxLedL>*,html.bDk .lay .mainCol>.bGrp,html.bDk .wBook{
+  background:var(--ai-glass)!important;-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(255,255,255,.09)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -34px rgba(0,0,0,.85)!important}
+html.bDk .kpi{padding:16px 20px!important}
+html.bDk .bPH h2{background:linear-gradient(100deg,#fff 20%,#CBB8FF 45%,#7FE6FF 70%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:aiSh 7s linear infinite}
+html.bDk .bPH h2 svg{color:#CBB8FF}
+html.bDk .kpi b,html.bDk .kpi .n{background:linear-gradient(120deg,#fff,#CBB8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.bDk .bRI:hover,html.bDk .bR:hover{background:rgba(139,108,255,.08)!important}
+html.bDk .setNav a.on,html.bDk .setNav [aria-current]{background:linear-gradient(120deg,rgba(139,108,255,.45),rgba(61,217,245,.18))!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){html.bDk .bPH h2{animation:none!important}}
+html:not(.bDk) .aiLead b{color:#16181D}html:not(.bDk) .aiKick{color:#5B3FE0;background:rgba(107,75,255,.1)}
+html:not(.bDk) .aiChip{color:#4B5160;background:#F1F2F6}html:not(.bDk) .aiDl small,html:not(.bDk) .aiPl li span{color:#6B7080}
+html:not(.bDk) .aiH1{background:linear-gradient(100deg,#16181D 30%,#5B3FE0 60%,#16181D 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aiSh 7s linear infinite}
+
+.aiAsk:focus-within{box-shadow:inset 0 0 0 1px rgba(139,108,255,.85),0 0 0 4px rgba(139,108,255,.28)!important}
+html:not(.bDk) .aiAsk:focus-within{box-shadow:inset 0 0 0 1px #5B3FE0,0 0 0 4px rgba(91,63,224,.2)!important}
+html:not(.bDk) .aiSecH span,html:not(.bDk) .aiPanel h3 a,html:not(.bDk) .aiPanel h3 small{color:#5F6472}
+html:not(.bDk) .aiChip.hot{color:#B42318;background:#FDE8E7}html:not(.bDk) .aiChip.g{color:#8A5A00;background:#FFF3D6}
+html.bDk .btn.s.aiBtn{color:#fff!important;border:0!important;background:linear-gradient(120deg,#6B4BFF,#3DB8F5)!important}
+@media (prefers-reduced-motion:reduce){.aiCard,.aiCard:hover,.btn{transition:none!important;transform:none!important}}
+
+/* 12/24 她選定的配色：玫瑰金（跟桌面圖示同一套）——蓋過上面的紫藍 */
+
+html.bDk body.cx::before{background:radial-gradient(38% 45% at 12% 8%,rgba(190,110,90,.45),transparent 70%),radial-gradient(34% 40% at 88% 6%,rgba(120,40,60,.45),transparent 70%),radial-gradient(30% 35% at 55% 105%,rgba(240,190,150,.22),transparent 70%)!important}
+html.bDk #tabs a.on,html.bDk #tabs a[aria-current],html.bDk .setNav a.on{background:linear-gradient(120deg,rgba(183,110,90,.6),rgba(232,169,142,.25))!important;box-shadow:0 8px 24px -8px rgba(183,110,90,.6)!important}
+html.bDk .btn.y,html.bDk .btn.b,html.bDk .bRun,html.bDk .aiBtn,html.bDk .btn.s.aiBtn{background:linear-gradient(120deg,#B76E5A,#E8A98E)!important;box-shadow:0 10px 26px -10px #B76E5A!important}
+html.bDk .bHd h2,html.bDk .aiH1,html.bDk .bPH h2{background-image:linear-gradient(100deg,#fff 20%,#F5C6B1 45%,#FFE1D0 70%,#fff 90%)!important}
+.aiOrb .core{background:radial-gradient(circle at 35% 30%,#fff,#F7CDB8 18%,#B76E5A 45%,#2A0F14 78%)!important;box-shadow:0 0 60px #B76E5A,inset -12px -16px 40px #F7CDB8!important}
+.aiBeam{background:conic-gradient(from var(--aiA),transparent 0 70%,#B76E5A 80%,#F5C6B1 88%,#FFE1D0 93%,transparent 100%)!important}
+.aiBar i,html.bDk .prog i{background:linear-gradient(90deg,#B76E5A,#E8A98E)!important}
+.aiKick{color:#F5C6B1!important;background:color-mix(in srgb,#B76E5A 18%,transparent)!important}
+html.bDk .aiOrb .ring{border-color:color-mix(in srgb,#FFE1D0 45%,transparent)}
+html.bDk{--c-gold:#E8A98E;--c-gold-h:#F2BBA3;--c-link:#F0B49C;--gold:#E8A98E;--blue:#E8A98E;--c-gold-line:rgba(232,169,142,.35);--c-gold-soft:rgba(232,169,142,.12);--accSoft:rgba(232,169,142,.12);--accLine:rgba(232,169,142,.35);--c-on-gold:#1E0E0A}
+.aiGold{background:linear-gradient(100deg,#E8A98E,#FFE1D0 50%,#E8A98E)!important;background-size:200% 100%!important;color:#2A120C!important}
+html.bDk{--ai-mute:#B3A39C}html.bDk .aiSecH span,html.bDk .aiPanel h3 small,html.bDk .aiPanel h3 a,html.bDk .aiPl li span,html.bDk .aiLead,html.bDk .mute{color:#B3A39C!important}
+html.bDk #tabs a{color:#B9ABA5}

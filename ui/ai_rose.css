@@ -1,0 +1,116 @@
+/* 玫瑰金配色（12/24 她選定）：把深色主題裡原本的藍色重點色換成玫瑰金。由 b/bd/bm/bdk.css 自動產生，只換顏色、只在深色模式 */
+html.bDk .cx :focus-visible{outline:2px solid #E8A98E!important}
+html.bDk .cxSrch:focus-within{border-color:#E8A98E!important}
+html.bDk #side nav#tabs a[data-tab="mine"] .cxI{color:#E8A98E!important}
+html.bDk .bP.more{color:#E8A98E!important}
+html.bDk #verSt.new a{color:#E8A98E!important}
+html.bDk .btn.bRun{background:#E8A98E!important}
+html.bDk .cxSpin{border-top-color:#E8A98E!important}
+html.bDk .bPie{background:conic-gradient(#E8A98E var(--p),#dfe3e8 0)!important}
+html.bDk .bR.dn .bPie{background:#E8A98E!important}
+html.bDk .bW:hover{border-color:#E8A98E!important}
+html.bDk .bW.d::before{border-color:#E8A98E!important;background:#E8A98E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat!important}
+html.bDk .bW:has(input:focus-visible){outline:2px solid #E8A98E!important}
+html.bDk .bEmpty .btn{background:#E8A98E!important}
+html.bDk .bSec h3 a{color:#E8A98E!important}
+html.bDk .bL .nm:hover{color:#E8A98E!important}
+html.bDk .bL .btn{color:#E8A98E!important}
+html.bDk .inp:focus{border-color:#E8A98E!important}
+html.bDk .bSys a:hover{color:#E8A98E!important}
+html.bDk .bW.more{color:#E8A98E!important}
+html.bDk .bPg-mine .bPH .cxI{color:#E8A98E!important}
+html.bDk .srch:focus-within{border-color:#E8A98E!important}
+html.bDk .wc:hover{border-color:#E8A98E!important}
+html.bDk .inW:focus-within{border-color:#E8A98E!important}
+html.bDk .btn.y{background:#E8A98E!important;border-color:#E8A98E!important}
+html.bDk .prog i{background:#E8A98E!important}
+html.bDk .stat.kp.on,html.bDk .kpi .kp.on{box-shadow:inset 0 -2px 0 #E8A98E!important}
+html.bDk .sbr u{background:#E8A98E!important}
+html.bDk .tlI:first-child i{background:#E8A98E!important}
+html.bDk .osB a{color:#E8A98E!important}
+html.bDk .pcAdd{color:#E8A98E!important}
+html.bDk .pcAdd:hover{background:#E8A98E!important}
+html.bDk .lgD.mine{border-color:#E8A98E!important}
+html.bDk .cxSkip{background:#E8A98E!important}
+html.bDk .cd.td{border-color:#E8A98E!important;box-shadow:inset 0 0 0 1px #E8A98E!important}
+html.bDk .cd.td b{color:#E8A98E!important}
+html.bDk .ce.mine{border-color:#E8A98E!important}
+html.bDk .fchips a.on{background:#E8A98E!important;border-color:#E8A98E!important}
+html.bDk .bPg-discover .kpi .stat.on small{color:#E8A98E!important}
+html.bDk .bPg-discover .kpi .stat.on b{color:#E8A98E!important}
+html.bDk .bFltB em{color:#E8A98E!important}
+html.bDk .bGh2{color:#E8A98E!important}
+html.bDk .bR:focus-visible{outline:2px solid #E8A98E!important}
+html.bDk .bSt.b{color:#E8A98E!important}
+html.bDk .bR .pcAdd{color:#E8A98E!important}
+html.bDk .bR .pcAdd:hover{background:#E8A98E!important;border-color:#E8A98E!important}
+html.bDk .bR .pcIn{background:#E8A98E!important}
+@media (hover:hover) and (pointer:fine){html.bDk .bPg-discover .kpi .stat:hover b{color:#E8A98E!important}}
+html.bDk .bFltB.on em{color:#E8A98E!important}
+html.bDk{--c-gold:#E8A98E;--c-gold-h:#F2BBA3;--c-gold-line:rgba(232,169,142,.35);--c-gold-soft:rgba(232,169,142,.12);--c-link:#E8A98E;--b-blue:#E8A98E;--sel:rgba(232,169,142,.12);--gold2:#E8A98E}
+html.bDk ::selection{background:rgba(232,169,142,.18)!important}
+html.bDk .cx :focus-visible{outline:2px solid #B76E5A!important}
+html.bDk .cxSrch:focus-within{border-color:#B76E5A!important}
+html.bDk #side nav#tabs a[data-tab="mine"] .cxI{color:#E8A98E!important}
+html.bDk .bP.more{color:#E8A98E!important}
+html.bDk #verSt.new a{color:#E8A98E!important}
+html.bDk .btn.bRun{background:#B76E5A!important}
+html.bDk .btn.bRun:hover{background:#9E5A48!important}
+html.bDk .cxSpin{border-top-color:#B76E5A!important}
+html.bDk .bPie{background:conic-gradient(#B76E5A var(--p),hsl(213 16% 18.2%) 0)!important}
+html.bDk .bR.dn .bPie{background:#B76E5A!important}
+html.bDk .bW:hover{border-color:#B76E5A!important}
+html.bDk .bW.d{background:rgba(232,169,142,.12)!important;border-color:rgba(232,169,142,.35)!important;color:#E8A98E!important}
+html.bDk .bW.d::before{border-color:#B76E5A!important;background:#B76E5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat!important}
+html.bDk .bW:has(input:focus-visible){outline:2px solid #B76E5A!important}
+html.bDk .bEmpty .btn{background:#B76E5A!important}
+html.bDk .bSec h3 a{color:#E8A98E!important}
+html.bDk .bL .nm:hover{color:#E8A98E!important}
+html.bDk .bL .btn{color:#E8A98E!important}
+html.bDk .inp:focus{border-color:#B76E5A!important}
+html.bDk .bSys a:hover{color:#E8A98E!important}
+html.bDk .bW.more{color:#E8A98E!important}
+html.bDk{--gold:#E8A98E;--blue:#E8A98E;--sel:rgba(232,169,142,.12);--accSoft:rgba(232,169,142,.12);--accLine:rgba(232,169,142,.35)}
+html.bDk .bPg-mine .bPH .cxI{color:#E8A98E!important}
+html.bDk .b.y{background:rgba(232,169,142,.12)!important;color:#E8A98E!important;border-color:rgba(232,169,142,.35)!important}
+html.bDk .aPart{border-color:rgba(232,169,142,.35)!important;color:#E8A98E!important;background:rgba(232,169,142,.12)!important}
+html.bDk .tgR .bd{background:rgba(232,169,142,.12)!important;color:#E8A98E!important}
+html.bDk .pj .ph,html.bDk .dh .ph,html.bDk .ch .ph,html.bDk .ftH .ph,html.bDk .pcH .ph,html.bDk .mcH .ph,html.bDk .cxLedN .ph,html.bDk .ph{background:rgba(232,169,142,.12)!important;color:#E8A98E!important}
+html.bDk .srch:focus-within{border-color:#B76E5A!important}
+html.bDk .wc.on{background:rgba(232,169,142,.12)!important;border-color:rgba(232,169,142,.35)!important;color:#E8A98E!important}
+html.bDk .wc:hover{border-color:#B76E5A!important}
+html.bDk .inW:focus-within{border-color:#B76E5A!important}
+html.bDk .btn.y{background:#B76E5A!important;border-color:#B76E5A!important}
+html.bDk .btn.y:hover{background:#9E5A48!important}
+html.bDk .mx.mid{background:rgba(232,169,142,.12)!important;border-color:rgba(232,169,142,.35)!important}
+html.bDk .mx.mid b{color:#E8A98E!important}
+html.bDk .prog i{background:#B76E5A!important}
+html.bDk .tbl tbody tr.sel{background:rgba(232,169,142,.12)!important}
+html.bDk .stat.kp.on,html.bDk .kpi .kp.on{box-shadow:inset 0 -2px 0 #B76E5A!important}
+html.bDk .sbr u{background:#B76E5A!important}
+html.bDk .tlI:first-child i{background:#B76E5A!important}
+html.bDk .osB a{color:#E8A98E!important}
+html.bDk .pcAdd{border:1px solid rgba(232,169,142,.35)!important;background:rgba(232,169,142,.12)!important;color:#E8A98E!important}
+html.bDk .pcAdd:hover{background:#B76E5A!important}
+html.bDk .lgD.mine{border-color:#B76E5A!important}
+html.bDk .lgD.end{background:rgba(232,169,142,.35)!important}
+html.bDk .b.bl{background:rgba(232,169,142,.12)!important;color:#E8A98E!important;border-color:rgba(232,169,142,.35)!important}
+html.bDk .task .bd,html.bDk .chR .bd{background:rgba(232,169,142,.12)!important;color:#E8A98E!important}
+html.bDk .cxSkip{background:#B76E5A!important}
+html.bDk .cd.td{border-color:#B76E5A!important;box-shadow:inset 0 0 0 1px #B76E5A!important}
+html.bDk .cd.td b{color:#E8A98E!important}
+html.bDk .ce.mine{border-color:#B76E5A!important}
+html.bDk .cu img,html.bDk .cu .ph{background:rgba(232,169,142,.12)!important}
+html.bDk .fchips a.on{background:#B76E5A!important;border-color:#B76E5A!important}
+html.bDk .bPg-discover .kpi .stat.on small{color:#E8A98E!important}
+html.bDk .bPg-discover .kpi .stat.on b{color:#E8A98E!important}
+html.bDk .bFltB em{color:#E8A98E!important}
+html.bDk .bFltB.on em{color:#F5C6B1!important}
+html.bDk .bGh2{color:#E8A98E!important}
+html.bDk .bR.sel{background:rgba(232,169,142,.12)!important}
+html.bDk .bR:focus-visible{outline:2px solid #B76E5A!important}
+html.bDk .bSt.b{color:#E8A98E!important}
+html.bDk .bR .pcAdd{color:#E8A98E!important}
+html.bDk .bR .pcAdd:hover{background:#B76E5A!important;border-color:#B76E5A!important}
+html.bDk .bR .pcIn{background:#B76E5A!important}
+html.bDk .bR .pcIn{background:linear-gradient(140deg,#F2BBA3,#B76E5A)!important;color:#1E0E0A!important}

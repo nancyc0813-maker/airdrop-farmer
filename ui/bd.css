@@ -1,0 +1,48 @@
+/* 发现页样张：排版照 Things；视觉交叉参考 Flighty（粗细分明的字、状态用彩色字）、Structured（每个项目一个有颜色的圆角图示）、App Store（分段切换） */
+.bPg-discover{max-width:980px;margin:0 auto}
+.bPg-discover .kpi{display:flex;gap:28px;margin:2px 0 22px;padding:0;border:0;background:none}
+.bPg-discover .kpi .stat{background:none!important;border:0!important;box-shadow:none!important;padding:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0}
+.bPg-discover .kpi .stat b{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#0c0d10;line-height:1.1}
+.bPg-discover .kpi .stat small{font-size:12.5px;color:#5f626a}
+.bPg-discover .kpi .stat.on small{color:#1068c0;font-weight:600}
+.bPg-discover .kpi .stat.on b{color:#1068c0}
+.bLay{display:block!important}
+.bFlt{display:none!important}.bFlt.on{display:flex!important;flex-wrap:wrap;gap:6px 28px;padding:14px 16px;margin:0 0 14px;background:#f7f8fa;border-radius:12px;position:static!important;max-height:none!important;width:auto!important}
+.bFlt .fg{min-width:150px}
+.bPg-discover .tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;padding:0;border:0;background:none}
+.bPg-discover .srch{flex:1 1 220px;background:#f1f2f4;border:0;border-radius:10px;height:34px}
+.bPg-discover .sortT,.bPg-discover .vw{background:#eceef1;border-radius:9px;padding:2px;display:inline-flex;gap:0;border:0}
+.bPg-discover .sortT a,.bPg-discover .vw a{border-radius:7px;padding:5px 11px;font-size:13px;color:#393a3d;border:0;background:none}
+.bPg-discover .sortT a.on,.bPg-discover .vw a.on{background:#fff;color:#0c0d10;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12),0 0 0 .5px rgba(16,24,40,.06)}
+.bPg-discover .cnt{display:none}
+.bFltB{height:30px;padding:0 12px;border-radius:9px;border:0;background:#eceef1;color:#393a3d;font:inherit;font-size:13px;cursor:pointer}
+.bFltB.on{background:#0c0d10;color:#fff}.bFltB em{font-style:normal;font-weight:700;color:#1068c0}.bFltB.on em{color:#9cc6f2}
+.bGrp{margin:22px 0 4px}
+.bGh2{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;padding:0 0 8px;border-bottom:1px solid #e3e5e9;font-size:14px;font-weight:700;color:#1068c0;letter-spacing:-.005em}
+.bGh2 small{font-size:12.5px;font-weight:400;color:#5f626a}
+.bR{display:flex;align-items:center;gap:14px;padding:11px 10px;margin:0 -10px;border-radius:12px;cursor:pointer;transition:background .12s}
+.bR+.bR{box-shadow:inset 0 1px 0 #eff0f3}
+.bR:hover{background:#f5f6f8;box-shadow:none}.bR:hover+.bR{box-shadow:none}
+.bR.sel{background:#eaf2fb}
+.bR:focus-visible{outline:2px solid #1068c0;outline-offset:-2px}
+.bRI{flex:none;width:40px;height:40px}
+.bRI img{width:40px;height:40px;border-radius:11px;object-fit:cover;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 3px rgba(16,24,40,.1)}
+.bIc{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(160deg,hsl(var(--h) 62% 56%),hsl(var(--h) 58% 44%));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 3px rgba(16,24,40,.15)}
+.bRM{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.bRT{display:flex;align-items:center;gap:8px;min-width:0}
+.bRT b{font-size:15px;font-weight:600;color:#0c0d10;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bRS{font-size:12.5px;color:#5f626a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bRS i{font-style:normal;margin:0 6px;color:#b4b8bf}
+.bRE{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:84px}
+.bSt{font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.bSt::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.bSt.g{color:#18703d}.bSt.b{color:#1068c0}.bSt.p{color:#6a48c9}.bSt.y{color:#8a5a00}.bSt.n{color:#5f626a}
+.bEnd{font-size:12.5px;font-variant-numeric:tabular-nums;color:#5f626a}
+.bEnd.y{color:#8a5a00;font-weight:600}.bEnd.r{color:#c0261a;font-weight:600}.bEnd.p{color:#6a48c9}
+.bR .pcAdd{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #c3c7ce;background:#fff;color:#1068c0;font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .12s,border-color .12s}
+.bR .pcAdd:hover{background:#1068c0;border-color:#1068c0;color:#fff}
+.bR .pcIn{flex:none;width:30px;height:30px;border-radius:50%;background:#1068c0;color:#fff;display:grid;place-items:center;font-size:14px}
+@media (max-width:760px){.bPg-discover .kpi{gap:18px}.bPg-discover .kpi .stat b{font-size:22px}.bRE{min-width:0}.bRS{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.bR{transition:none}}
+@media (prefers-contrast:more){.bRS,.bEnd,.bGh2 small{color:#393a3d}.bR+.bR{box-shadow:inset 0 1px 0 #8a8f98}}
+@media (forced-colors:active){.bSt::before{background:CanvasText}.bIc{border:1px solid CanvasText}.bR.sel{outline:2px solid Highlight}}

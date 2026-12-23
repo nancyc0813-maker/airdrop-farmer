@@ -1,0 +1,380 @@
+/* ── 方向 B：照 Things 3（Cultured Code，2017 Apple Design Award）的整套做法 ──
+   视觉参考：culturedcode.com/things 官网截图（只参考版面与层次，没有复制任何图档、程式码或字型）。
+   整套规则：浅色、大量留白；左侧栏浅灰、内容纯白；内容不用卡片框，用分组标题＋细线分段；
+   清单列高约字高 2.2 倍；大标题约清单字 1.7 倍；左侧栏每项一个彩色小图示、右边数字；系统状态放侧栏最下面。
+   本档最后载入，只覆写颜色／字级／版面 token，以及首页 .bHome 的新结构；所有按钮的行为照原本 app.js。
+   安全规则不变：紧急全停一直在顶列；高风险批准红框 #ff4d4f、右下角只有一份；手机（≤760px）预设收起成红条。 */
+:root{
+ --c-bg:#ffffff;--c-side:#f4f5f7;--c-card-t:#ffffff;--c-card-b:#ffffff;--c-elev:#f4f5f7;--c-inset:#f7f8fa;--c-input:#ffffff;
+ --c-line:#e3e5e9;--c-line2:#eceef1;--c-line3:#d4d7dd;
+ --c-ink:#0c0d10;--c-ink2:#393a3d;--c-mute:#5f626a;--c-dim:#8a8d94;
+ --c-gold:#1068c0;--c-gold-h:#0d5aa8;--c-on-gold:#ffffff;--c-gold-line:#b9d3ee;--c-gold-soft:#eaf2fb;
+ --c-sel:#e2e6ec;--c-link:#1068c0;--c-red:#d92d20;--c-red-h:#c0261a;--c-green:#1f8a4c;--c-peach:#c4501a;--c-done:#8a8d94;
+ --b-blue:#1068c0;--b-pink:#f84870;--b-star:#f5b301;--b-alert:#ff4d4f;
+ --fs-xs:11.5px;--fs-s:12.5px;--fs-sm:13px;--fs-b:14px;--fs-m:15px;--fs-t:16px;--fs-h:26px;
+ --sh-card:none;--sh-pop:0 12px 36px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.08);
+ --top-h:52px;
+ --red:#d92d20;--green:#1f8a4c;--sel:#eaf2fb;--gold2:#1068c0}
+@media (min-width:1280px){:root{--side-w:248px}} /* 1001～1279 沿用原本的窄栏 68px */
+html,body{background:#fff!important;color:var(--c-ink)}
+::selection{background:#cfe2f7}
+.cx :focus-visible{outline:2px solid #1068c0}
+
+/* 左侧栏：浅灰、彩色小图示（Things 的 Today 星、Upcoming 日历…） */
+#side{background:var(--c-side);border-right:1px solid #e6e8ec;padding:14px 12px 12px}
+#side .brand{color:var(--c-ink)}
+.cxSrch{background:#e9ebef;border-color:transparent;color:var(--c-mute);height:30px}
+.cxSrch:focus-within{background:#fff;border-color:#1068c0;box-shadow:0 0 0 3px rgba(16,104,192,.18)}
+.cxSrch input::-webkit-search-cancel-button{filter:none}
+#side nav#tabs a{color:var(--c-ink);font-size:14px;min-height:32px;border-radius:7px}
+#side nav#tabs a:hover{background:#e9ebef!important;color:var(--c-ink)}
+#side nav#tabs a.on{background:#dde1e7!important;color:var(--c-ink);font-weight:600}
+#side .cxI{opacity:1}
+#side nav#tabs a[data-tab="home"] .cxI{color:var(--b-star)}
+#side nav#tabs a[data-tab="mine"] .cxI{color:#1068c0}
+#side nav#tabs a[data-tab="discover"] .cxI{color:#40a0d8}
+#side nav#tabs a[data-tab="cal"] .cxI{color:#e8443a}
+#side nav#tabs a[data-tab="wallets"] .cxI{color:#8a63d2}
+#side nav#tabs a[data-tab="ledger"] .cxI{color:#2e9e5b}
+#side nav#tabs a[data-tab="settings"] .cxI{color:#7a7d84}
+.cxBd{background:transparent;color:var(--c-mute);font-weight:500}
+nav#tabs a.on .cxBd{background:transparent;color:var(--c-mute)}
+.cxBd.y,nav#tabs a.on .cxBd.y{background:var(--b-pink);color:#fff;font-weight:700}
+.cxSec{color:var(--c-mute);font-weight:600;margin:18px 10px 4px}
+.bP{display:flex;align-items:center;gap:9px;min-height:30px;padding:4px 10px;border-radius:7px;font-size:14px;color:var(--c-ink);text-decoration:none!important;cursor:pointer}
+.bP:hover{background:#e9ebef}
+.bP i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.bP span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bP em{font-style:normal;font-size:var(--fs-s);color:var(--c-mute);font-variant-numeric:tabular-nums}
+.bP.more{color:#1068c0}
+.cxWl{color:var(--c-ink2)}.cxWl:hover{background:#e9ebef;color:var(--c-ink)}.cxWl em{color:var(--c-mute)}
+.cxAuto{background:transparent;border:0;border-top:1px solid #e3e5e9;border-radius:0;padding:10px 6px 4px}.cxAuto:hover{background:#e9ebef;border-radius:7px}.cxAuto b{color:var(--c-ink)}
+.cxAuto .st.on{color:#18703d}.cxAuto .st.k,.cxAuto.k b{color:#b42318}.cxAuto.k{border:2px solid var(--b-alert);border-radius:8px;background:#fff4f4}
+/* 系统状态放侧栏最下面（首页也显示） */
+body.cxOnHome #side #srcDots{display:flex}
+#side .srcPill{background:#fff;border-color:#e3e5e9;color:var(--c-ink2)}
+#verSt.new a{color:#1068c0}
+
+/* 顶列：白底、细线；只留页名＋更新、语言、紧急全停 */
+header#top{background:rgba(255,255,255,.88)!important;border-bottom:1px solid #eceef1!important}
+body.cxOnHome #pgT,body.cxOnHome #pgD{visibility:hidden} /* 首页的「今天」大标题在内容里，顶列不重复 */
+header#top #btnRefresh,header#top .lgBtn{background:#fff;border:1px solid #dcdfe4;color:var(--c-ink)}
+.cxEstop{background:#d92d20;box-shadow:0 0 0 3px rgba(217,45,32,.16)}
+.cxEstop:hover{background:#b42318}
+.cxKilled{background:#fde8e7;color:#a11b10}
+main#main{padding:28px 40px 80px}
+
+/* ── 首页 ── */
+.bHome{max-width:760px;margin:0 auto;padding-top:6px}
+.bHd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bHd h2{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.bStar{color:var(--b-star);font-size:24px}
+.btn.bRun{height:34px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;background:#1068c0;border:0;color:#fff}
+.btn.bRun:hover{background:#0d5aa8}
+.btn.bRun:disabled{background:#eef0f3;color:var(--c-ink2);cursor:default;opacity:1}
+.cxSpin{border-color:#d4d7dd;border-top-color:#1068c0}
+.bSub{margin:6px 0 22px 38px;color:var(--c-mute);font-size:14px;line-height:1.5}.bSub b{color:var(--c-ink2);font-weight:600}
+
+/* 红框：等你批准（有才出现） */
+.bFlag{border:2px solid var(--b-alert);border-radius:12px;padding:12px 16px 10px;margin:0 0 28px;background:#fff}
+.bFlag h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:700;color:#b42318}
+.bN{margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:#c4161c;color:#fff;font-size:12px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.bFi{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #f3d6d6}
+.bFi .l{flex:1;min-width:0}.bFi b{display:block;font-weight:600;overflow-wrap:anywhere}
+.bFi small{display:block;color:var(--c-mute);font-size:var(--fs-s);overflow-wrap:anywhere}.bFi code{font-family:var(--c-mono);font-size:12px}
+.bFi .btn{flex:none;height:32px;padding:0 12px;border-radius:8px;font-size:13.5px;background:#fff;border:1px solid #d4d7dd;color:var(--c-ink)}
+.bFi .btn.bRed{background:#d92d20;border-color:#d92d20;color:#fff;font-weight:600}.bFi .btn.bRed:hover{background:#b42318}
+.bFoot{margin:6px 0 0;font-size:var(--fs-s);color:var(--c-mute)}
+
+/* 任务清单：照项目分组（蓝色分组标题＋细线），每列一个任务，右边每个钱包一个勾选标签 */
+.bG{margin:0 0 26px}
+.bGh{display:flex;align-items:baseline;gap:10px;margin:0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:15px;font-weight:700}
+.bGh a{color:var(--b-blue);text-decoration:none;cursor:pointer}.bGh a:hover{text-decoration:underline}
+.bGh small{margin-left:auto;font-size:var(--fs-s);font-weight:500;color:var(--c-mute);white-space:nowrap}
+.hot{color:#b42318;font-weight:600}
+.bG ul,.bL{list-style:none;margin:0;padding:0}
+.bR{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-bottom:1px solid #f1f2f4}
+.bPie{flex:none;width:14px;height:14px;border-radius:50%;background:conic-gradient(#1068c0 var(--p),#dfe3e8 0)} /* 进度圆饼（只是显示，勾选在右边的钱包标签） */
+.bR.dn .bPie{background:#1068c0;position:relative}
+.bR.dn .bPie::after{content:"";position:absolute;left:4.5px;top:2px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bR .tx{flex:1;min-width:0}
+.bR .tx span{display:block;font-size:15px;line-height:1.35;color:var(--c-ink);overflow-wrap:anywhere}
+.bR .tx small{display:block;font-size:var(--fs-s);color:var(--c-mute)}
+.bR.dn .tx span{color:var(--c-mute)}
+.ws{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:60%}
+.bW{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:14px;border:1px solid #d4d7dd;background:#fff;font-size:13px;color:var(--c-ink2);cursor:pointer;white-space:nowrap;user-select:none}
+.bW input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.bW::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;border:1.5px solid #9aa0a8;box-sizing:border-box}
+.bW:hover{border-color:#1068c0}
+.bW.d{background:#eaf2fb;border-color:#b9d3ee;color:#0d4f93}
+.bW.d::before{border-color:#1068c0;background:#1068c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.bW:has(input:focus-visible){outline:2px solid #1068c0;outline-offset:2px}
+.bW span{max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.bEmpty{padding:20px 0 30px;color:var(--c-mute)}.bEmpty p{margin:0 0 10px}
+.bEmpty .btn{background:#1068c0;border:0;color:#fff;height:34px;padding:0 14px;border-radius:8px}
+
+/* 下方两段：截止与里程碑、已查证（细线分段，不用卡片） */
+.bBelow{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.bSec h3{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:13px;font-weight:700;color:var(--c-mute);letter-spacing:.02em}
+.bSec h3 a{margin-left:auto;font-weight:500;color:#1068c0;text-decoration:none;cursor:pointer}
+.bL li{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 0;border-bottom:1px solid #f1f2f4}
+.bL .nm{flex:0 1 auto;min-width:0;color:var(--c-ink);font-weight:500;text-decoration:none;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bL .nm:hover{color:#1068c0}
+.bL .m{flex:1;min-width:0;text-align:right;font-size:var(--fs-s);color:var(--c-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bL img,.bL .ph{flex:none;width:22px;height:22px;border-radius:6px}
+.bL .btn{flex:none;height:28px;padding:0 10px;border-radius:7px;background:#fff;border:1px solid #d4d7dd;color:#1068c0;font-size:13px}
+.bTag{flex:none;font-size:var(--fs-xs);color:var(--c-mute);white-space:nowrap}
+.bNone{margin:10px 0;color:var(--c-mute);font-size:14px}
+
+/* 批准视窗：右下角一份；白底；高风险红框 #ff4d4f（材质：浮动卡可用玻璃，照 HIG） */
+#gateBar .gate{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--c-ink);border:1px solid #d4d7dd;box-shadow:var(--sh-pop)}
+#gateBar .gate.hard,#gateBar .gate.key.hard{border:2px solid #ff4d4f}
+.gate.cxPing{animation:bPing 1s ease 2!important}@keyframes bPing{50%{box-shadow:0 0 0 4px rgba(255,77,79,.45),var(--sh-pop)}}
+
+/* 旧样式（rc.css／layout.css／fx.css）里写死的深色元件，换成浅色同一套（行为不变） */
+.btn.g,.btn.s:not(.y):not(.r){background:#fff!important;border:1px solid #d4d7dd!important;color:var(--c-ink)}
+.btn.g:hover,.btn.s:not(.y):not(.r):hover{background:#f4f5f7!important}
+#main .bFi .btn.s.bRed{background:#d92d20!important;border:1px solid #d92d20!important;color:#fff!important;font-weight:600}
+#main .bFi .btn.s.bRed:hover{background:#b42318!important}
+.inp{background:#fff!important;border:1px solid #8a8f98!important;color:var(--c-ink)!important}
+.inp:focus{border-color:#1068c0!important;box-shadow:0 0 0 3px rgba(16,104,192,.18)!important}
+.gWhy span{background:#fde8e7;color:#a11b10;font-weight:600}
+.gInfo code{color:#393a3d}.gInfo span{color:var(--c-mute)}
+.gTxt{background:#f4f5f7;color:#393a3d}
+.lgMenu{background:#fff;border-color:#e3e5e9;box-shadow:var(--sh-pop)}
+
+/* 侧栏窄栏（1001～1279）的名称提示：深底白字 */
+#side nav#tabs a::after,#side .cxVer.new #verSt a::after{background:#1d1e21!important;color:#fff!important}
+/* 系统状态：宽画面在侧栏最下面；侧栏收窄或手机时，侧栏那块会被藏起来，改在「今天」标题下显示一行 */
+.bSys{display:none;flex-wrap:wrap;gap:6px 14px;margin:-12px 0 22px 38px;font-size:var(--fs-s);color:var(--c-mute)}
+.bSys a{display:inline-flex;align-items:center;gap:6px;color:var(--c-ink2);text-decoration:none;cursor:pointer;min-height:28px}.bSys a:hover{color:#1068c0}
+.bSys i{width:8px;height:8px;border-radius:50%;background:#9aa0a8}.bSys i.ok{background:#1f8a4c}.bSys i.warn{background:#d4a106}.bSys i.bad{background:#d92d20}
+@media (max-width:1279px){.bSys{display:flex}}
+.bW.more{color:#1068c0;cursor:pointer}.bW.more::before{display:none}
+
+@media (max-width:1000px){
+ #side{background:var(--c-side);border-bottom:1px solid #e6e8ec}
+ main#main{padding:18px 16px 80px}
+ .gbTog{border:2px solid #ff4d4f;background:#c4161c;color:#fff;font-weight:700;position:sticky;top:0;z-index:2}
+}
+@media (max-width:760px){
+ .bSub,.bSys{margin-left:0}
+ .bW{height:36px}
+ .bR{flex-wrap:wrap;align-items:flex-start}
+ .bR .tx{flex:1 1 calc(100% - 40px)}
+ .ws{max-width:none;width:100%;justify-content:flex-start;padding-left:30px}
+ .bW{height:32px}
+ .bL .m{text-align:left}
+ .bL li{flex-wrap:wrap}
+}
+
+/* 降低动态、降低透明度、高对比、强制色彩 */
+@media (prefers-reduced-motion:reduce){.gate.cxPing{animation:none!important}.bW,.bP,.btn{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){header#top{background:#fff!important;backdrop-filter:none}#gateBar .gate{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){
+ :root{--c-mute:#3d4047;--c-ink2:#1d1e21}
+ .bR,.bL li{border-bottom-color:#9aa0a8}.bGh,.bSec h3{border-bottom-color:#5c6068}
+ .bW{border-color:#5c6068}.bFlag{border-width:3px}
+}
+@media (forced-colors:active){
+ .bFlag,#gateBar .gate.hard{border:3px solid CanvasText}
+
+ .bW{border:1px solid ButtonText}.bW.d{border:2px solid Highlight}
+ .bW::before{border-color:ButtonText}.bW.d::before{background:Highlight}
+ .bPie{forced-color-adjust:none;border-color:CanvasText}
+ .gbTog{border:2px solid ButtonText}
+}
+
+/* ══════════ 全部页面（2026-12-04 第二轮）：把旧的深色 token 整套换成 B，再把各页的卡片改成 Things 的「标题＋细线」分段 ══════════ */
+:root{
+ --bg:#ffffff;--card:#ffffff;--card2:#f4f5f7;--line:#e3e5e9;--ink:#0c0d10;--mute:#6b6e75;--gold:#1068c0;--red:#d92d20;--green:#1f8a4c;--blue:#1068c0;--purple:#8a63d2;--hov:#f4f5f7;--sel:#eaf2fb;--text:#0c0d10;
+ --accSoft:#eaf2fb;--accLine:#b9d3ee;
+ --rcCard:#ffffff;--rcCardB:transparent;--rcCardH:#f7f8fa;--rcShadow:none;--rcShadowH:none;--rcSheen:none;--rcR:0px;--rcRP:0px}
+/* 每页最上面：彩色图示＋大标题（跟「今天」同一套），顶列不重复页名 */
+#pgT,#pgD{visibility:hidden}
+.bPg{max-width:1080px;margin:0 auto}
+.bPH{margin:0 0 18px}
+.bPH h2 .cxI{flex:none}
+.bPg-discover .bPH .cxI{color:#40a0d8}.bPg-mine .bPH .cxI{color:#1068c0}.bPg-cal .bPH .cxI{color:#e8443a}
+.bPg-wallets .bPH .cxI{color:#8a63d2}.bPg-ledger .bPH .cxI{color:#2e9e5b}.bPg-settings .bPH .cxI{color:#7a7d84}
+
+/* 卡片 → 分段：白底、无框、无阴影；段与段之间一条细线（Things 的做法） */
+.pc,.ft,.kpi,.flt,.mc,.setCard,.led,.autoT,.calSide,.tblW,.note,.emptyBig,.mxW,.modBox,.pmBox,.wb,.wBook{background:#fff!important;border:0!important;border-top:1px solid #e6e8ec!important;border-radius:0!important;box-shadow:none!important}
+.pc::before,.ft::before,.mc::before,.kp::before,.setCard::before,.pc::after{display:none!important}
+.pc:hover,.ft:hover,.mc:hover{transform:none!important;background:#f7f8fa!important}
+.mc{padding:18px 0!important;animation:none}
+.setCard{padding:18px 0!important}
+.setCard h3,.mc h4,.cxH3{color:var(--b-blue)}
+.wBook,.autoT,.led{padding:14px 0!important}
+.note{background:#f4f5f7!important;border:0!important;border-radius:8px!important;color:#393a3d;padding:10px 14px}
+.emptyBig{padding:36px 0!important}
+.emptyBig .eIc{filter:none;animation:none}
+
+/* 数字列（KPI）：变成标题下面一行数字，不用框 */
+.kpi{border-top:0!important;gap:28px;margin-bottom:22px}
+.kpi .kp{padding:0;border-right:0;flex:0 0 auto}
+.kpi .kp b{font-size:20px;font-weight:700;color:var(--c-ink)}
+.kpi .kp small{color:var(--c-mute)}
+.kpi .kp:hover{background:transparent}
+
+/* 小标签：浅底深字 */
+.b.g{background:#e7f4ec!important;color:#17603a!important;border-color:#c9e6d4!important}
+.b.y{background:#eaf2fb!important;color:#0d4f93!important;border-color:#b9d3ee!important}
+.b.r{background:#fde8e7!important;color:#a11b10!important;border-color:#f5c2bf!important}
+.pcIn{background:#e7f4ec;color:#17603a}
+.pcInv span{background:#f4f5f7;border-color:#e3e5e9;color:#393a3d}
+.pcInv .more{color:var(--b-blue)}
+.aPart{border-color:#b9d3ee;color:#0d4f93;background:#eaf2fb}
+.tgR .fq{background:#f1f2f4;color:#55585f}
+.tgR .bd{background:#eaf2fb;color:#0d4f93}
+.tgR .au{background:#e7f4ec;color:#17603a}
+.tgR:hover{background:#f7f8fa}
+.tgR .tt,.task .tt{color:var(--c-ink)}
+.cdN{background:#f1f2f4;color:#393a3d}
+#cd-today .cdN{background:#fde8e7;color:#a11b10}
+#cd-claim .cdN{background:#e7f4ec;color:#17603a}
+
+/* 项目图示的占位方块 */
+.pj .ph,.dh .ph,.ch .ph,.ftH .ph,.pcH .ph,.mcH .ph,.cxLedN .ph,.ph{background:#eaf2fb!important;color:#0d4f93!important;box-shadow:none!important}
+
+/* 搜寻、排序、切换：浅灰底（Things 的分段控制） */
+.srch,.sortT,.vw{background:#eef0f3!important;border:1px solid transparent!important}
+.srch:focus-within{background:#fff!important;border-color:#1068c0!important;box-shadow:0 0 0 3px rgba(16,104,192,.18)}
+.srch input,#q{background:transparent!important;border:0!important;color:var(--c-ink)!important}
+.sortT a,.vw a{color:#393a3d}
+.sortT a:hover,.vw a:hover{color:var(--c-ink)}
+.sortT a.on,.vw a.on{background:#fff;color:var(--c-ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.fo{color:#393a3d}
+.fo em{background:#eef0f3;color:#55585f}
+.fo:hover{background:#f1f2f4;color:var(--c-ink)}
+.fo.on,.flt .fo.on,.flt a.on{background:#dde1e7!important;color:var(--c-ink)!important;box-shadow:none!important}
+.fo.on::before{display:none}
+.setNav a{color:#393a3d}
+.setNav a:hover{background:#f1f2f4;color:var(--c-ink)}
+.setNav a.on{background:#dde1e7;color:var(--c-ink)}
+.setNav a.on::before{display:none}
+.setSafe{background:#f4f5f7;border-color:#e3e5e9;color:#393a3d}
+.wc{background:#fff;border-color:#d4d7dd;color:#393a3d}
+.wc.on{background:#eaf2fb;border-color:#b9d3ee;color:#0d4f93}
+.wc:hover{border-color:#1068c0;color:var(--c-ink);box-shadow:none}
+
+/* 表单 */
+.inp,select,textarea,select.inp{background:#fff!important;border:1px solid #8a8f98!important;color:var(--c-ink)!important;border-radius:8px!important}
+.inW{background:#fff;border-color:#8a8f98}
+.inW .inp{border:0!important}
+.inW:focus-within{border-color:#1068c0;box-shadow:0 0 0 3px rgba(16,104,192,.18)}
+.sw i{background:#d4d7dd}
+.sw i:after{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked+i{background:#1f8a4c}
+.sw input:checked+i:after{background:#fff}
+
+/* 按钮 */
+.btn.y{background:#1068c0!important;border-color:#1068c0!important;color:#fff!important}
+.btn.y:hover{background:#0d5aa8!important}
+.btn.r{background:#fff!important;border:1px solid #f0b4af!important;color:#b42318!important}
+.btn.r:hover{background:#fde8e7!important}
+
+/* 钱包总表、任务表、进度 */
+.mx{background:#f4f5f7;border-color:#e3e5e9}
+.mx b{color:var(--c-ink)}
+.mx.ok{background:#e7f4ec;border-color:#c9e6d4}.mx.ok b{color:#17603a}
+.mx.mid{background:#eaf2fb;border-color:#b9d3ee}.mx.mid b{color:#0d4f93}
+.mx.no{background:#fff4f4;border-color:#f5c2bf}.mx.no b{color:#b42318}
+.mcT,.mcP{background:#fff!important;border:0!important;border-radius:0!important;padding:8px 0!important}
+.prog{background:#e6e8ec}
+.prog i{background:#1068c0}
+.tbl{background:#fff;border:0;border-radius:0}
+.tbl th,.tbl thead th{background:#fff!important;color:var(--c-mute);border-bottom:1px solid #e3e5e9}
+.tbl td{border-bottom:1px solid #f1f2f4}
+.tbl tbody tr:hover{background:#f7f8fa}
+.tbl tbody tr.sel{background:#eaf2fb}
+
+/* 精选横列：不用金色光晕 */
+.ft{background:#fff!important}
+.ftRow{mask-image:none;-webkit-mask-image:none}
+/* 去掉旧版的金色光晕、滑鼠光斑、按钮高光（Things 是平的） */
+.ftGlow,.mx::before,.btn::before{display:none!important}
+.stat.kp.on,.kpi .kp.on{background:transparent!important;box-shadow:inset 0 -2px 0 #1068c0!important}
+.ledT{background:#fff!important;border:0!important;border-top:1px solid #e6e8ec!important;border-radius:0!important;padding:14px 0!important}
+.cxLedI{background:#fff!important;border:0!important;border-top:1px solid #e6e8ec!important;border-radius:0!important;box-shadow:none!important}
+/* 还没做完≠危险：钱包总表的 0/2 用中性灰，红色只留给危险 */
+.mx.no{background:#f4f5f7;border-color:#e3e5e9}.mx.no b{color:var(--c-ink)}
+.fo.on em{background:#fff;color:#393a3d}
+nav#tabs a.on .cxBd{color:#393a3d}
+.ring.gC b{color:#17603a}
+/* 设定：每列之间细线（旧版是深色线），左边分类清单不用框 */
+.setCard .fld,.fld{border-bottom:1px solid #eceef1!important;border-radius:0!important}
+.setNav{background:transparent!important;border:0!important;box-shadow:none!important}
+/* 项目详情（右侧抽屉）：白底，分段细线；遮罩维持半透明黑（让人知道后面的画面暂停） */
+#drawer,aside#drawer{background:#fff!important;border-left:1px solid #e3e5e9!important;box-shadow:-12px 0 36px rgba(16,24,40,.14)!important;color:var(--c-ink)}
+#drawer .dh{background:#fff!important;border:0!important;border-bottom:1px solid #e6e8ec!important;border-radius:0!important;margin:-6px 0 14px!important}
+#drawer .dh::before,#drawer .dh::after{display:none!important}
+#drawer .dh h2,#drawer h2{color:var(--c-ink)}
+#drawer .dh .x{color:#393a3d;background:#f1f2f4;border:0}
+#drawer .sec{background:#fff!important;border:0!important;border-top:1px solid #e6e8ec!important;border-radius:0!important;padding-left:0;padding-right:0}
+#drawer .sec h4,.sec h4{color:var(--b-blue)}
+#drawer .kv>span{border-bottom:1px solid #f1f2f4}
+#drawer .kv>span:nth-child(odd){color:var(--c-mute)}
+#drawer .kv b.money,.pcM b.money,.ftM b{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--c-ink)!important}
+#drawer p,#drawer li,#drawer h5{color:var(--c-ink2)}
+#drawer .mute,#drawer p.mute{color:var(--c-mute)}
+.pp{color:#17603a}.pn{color:#b54708}
+.sbr span{color:#393a3d}.sbr i{background:#e6e8ec}.sbr u{background:#1068c0}
+.lk{background:#fff;border-color:#e3e5e9}
+/* 设定：运行纪录、关于 */
+.dgI{background:#fff;border:1px solid #e3e5e9}
+.dgI b{color:var(--c-ink)}.dgI span{color:#55585f}
+.dgI.ok{background:#f3faf6;border-color:#c9e6d4}.dgI.warn{background:#fffaeb;border-color:#f5dfa0}.dgI.bad{background:#fff4f4;border-color:#f5c2bf}
+.tlI i{background:#d4d7dd;border-color:#fff}.tlI:first-child i{background:#1068c0}.tlI span{color:#393a3d}
+.steps2{color:#393a3d}
+.osB{background:#f4f5f7;border:0;border-radius:8px}
+.osB p,.osB li{color:#393a3d}.osB a{color:#1068c0}.osB .osV{color:#55585f}
+/* 小元件 */
+.pcAdd{border:1px solid #b9d3ee;background:#eaf2fb;color:#1068c0}
+.pcAdd:hover{background:#1068c0;color:#fff;box-shadow:none}
+.wI .del{border:0;background:none;color:#6b6e75}
+.spEmpty{border:1px dashed #d4d7dd}
+.ledR{border-bottom:1px solid #f1f2f4}
+.lgD.mine{border-color:#1068c0}.lgD.start{background:#d9ccf5}.lgD.end{background:#b9d3ee}
+.b.vd,.b.vd.gC,.b.vd em{color:#17603a}
+.dgI span{color:#45484f}
+/* 高对比、强制色彩：批准红框加粗（要跟 .gate.key.hard 一样的优先权才盖得过） */
+@media (prefers-contrast:more){#gateBar .gate.hard,#gateBar .gate.key.hard{border-width:3px}}
+@media (forced-colors:active){#gateBar .gate.hard,#gateBar .gate.key.hard{border:3px solid CanvasText}.cxEstop{border:2px solid ButtonText}}
+/* ── 独立审查后修正（2026-12-05）── */
+/* 1. 批准视窗里的警告字（原本淡红字在浅底几乎看不到） */
+.warnBox{background:#fff4f4!important;border:1px solid #f5c2bf!important;color:#a11b10!important}
+/* 3. 旧深色配色留下的浅字、深色小方块 */
+.warnL{background:#fff4f4;color:#a11b10}
+.log{background:#f7f8fa;border-color:#e3e5e9;color:#393a3d}
+.b.p{background:#f1ecfb!important;color:#5b3fa8!important;border-color:#ddd2f5!important}
+.b.bl{background:#eaf2fb!important;color:#0d4f93!important;border-color:#b9d3ee!important}
+#termsDlg .tmBox{background:#fff;border-color:#e3e5e9;color:var(--c-ink)}
+.tlI.err span{color:#b42318}.tlI.err i{background:#d92d20!important}
+.task .bd,.chR .bd{background:#eaf2fb;color:#0d4f93}
+.up,.pv .up,.tbl .up,.tblX .up,.pcX .up,.xhC .up{color:#17603a}
+.pv .dn{color:#b42318}
+.cxSkip{background:#1068c0;color:#fff}
+.cxBd.y,nav#tabs a.on .cxBd.y{background:#d6204e}
+/* 7. 没勾的状态要看得出来（非文字对比 ≥3:1） */
+.bW::before{border-color:#7c818a}
+.sw i{background:#8f949c}
+/* 8. 顶列的 h1 不显示但留给读屏软体（页面大标题在内容里） */
+#pgT,#pgD{visibility:visible!important;position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dgI.ok span{color:#17603a}.dgI.warn span{color:#8a5a00}.dgI.bad span{color:#a11b10}
+.cxBd,nav#tabs a .cxBd{color:#55585f}
+
+/* ── 2026-12-05 独立审查后修正：旧深色样式在浅色下的残留 ── */
+/* 1. 金库「按住显示」私钥／助记词：原本黑底，浅色下变黑底黑字 */
+.vSec{background:#f4f5f7;color:#393a3d}.vSec.on{color:#0c0d10}
+/* 2. 使用条款：白底上原本是浅灰／白字 */
+#termsDlg .tmL{color:#393a3d}#termsDlg .tmL b{color:#0c0d10}.tmUpd{background:#f4f5f7;color:var(--c-ink)}
+/* 4. 日历：日期格、事件小标、滑过、载入骨架、步骤点 */
+.cd{background:#fff;border-color:#e3e5e9}.cd:hover{border-color:#c9cdd4}.cd b{color:#5f626a}.cd.td{border-color:#1068c0;box-shadow:inset 0 0 0 1px #1068c0}.cd.td b{color:#1068c0}
+/* .ce 的底色和字色由 rc.css 的 !important 统一成浅紫底深字（实测 #393a3d），这里只改边框和滑过 */ .ce.mine{border-color:#1068c0;box-shadow:none}.ce:hover{filter:none;text-decoration:underline}
+.cu:hover{background:#f1f2f4}.cu img,.cu .ph{background:#eaf2fb}
+.sk{background:#eceef1}.sk::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}.stp i{background:#d4d7dd}
+/* 8. 发现页筛选标签 */
+.fchips a:hover{color:var(--c-ink);border-color:#c9cdd4}.fchips a.on{background:#1068c0;color:#fff;border-color:#1068c0}
+/* 11. 长英文项目名在手机不撑出横向捲轴 */
+.bGh>*{min-width:0;overflow-wrap:anywhere}
+.cxBd.y,nav#tabs a .cxBd.y{color:#fff} /* 红底徽章维持白字（5.03:1） */
