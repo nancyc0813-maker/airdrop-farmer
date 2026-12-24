@@ -1,0 +1,24 @@
+# 撸毛聊天室（Cloudflare Workers + Durable Objects，免费方案就能跑）
+name = "lumao-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "ChatRoom"
+
+[[durable_objects.bindings]]
+name = "MOD"
+class_name = "Mod"
+
+[[durable_objects.bindings]]
+name = "MEDIA"
+class_name = "MediaStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom", "MediaStore", "Mod"]
+
+[vars]
+# 站长：撸毛助手本机 data/chat.json 里 uid 的 SHA-256（只放杂凑，原值只在站长自己的电脑）。多个用逗号分开。
+ADMIN_HASHES = "007257b33eab44de0d0138220f0292b5fa8202b1ceb8fc187d137b5c77a2139f"
