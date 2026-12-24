@@ -1,4 +1,4 @@
-import { runHeat, withHist } from './lib/xheat.mjs'; import { normCamp, cpFromBn, addPost as yapAdd, dueSoon as yapDue, LIM as YLIM } from './lib/yap.mjs'; import { makeVerified } from './lib/verified.mjs';
+import { runHeat, withHist } from './lib/xheat.mjs'; import { normCamp, cpFromBn, addPost as yapAdd, dueSoon as yapDue, okDay, LIM as YLIM } from './lib/yap.mjs'; import { makeVerified } from './lib/verified.mjs';
 import { safeErr, where } from './lib/safeerr.mjs'; import { makeVault } from './lib/vault.mjs'; import { redact } from './lib/redact.mjs'; import { rpc as chainRpc } from './lib/auto/wallet.mjs'; import { makeSybil } from './lib/sybil.mjs';
 // 撸毛助手：本地服务（只开在 127.0.0.1，别台电脑连不进来），画面用浏览器的 App 视窗打开。
 // 预设不碰私钥：只读公开资料＋你自己记的清单。你自己建立「本地钱包」（加密金库 lib/vault.mjs）后，私钥只存在这台电脑、加密保存，
@@ -219,8 +219,10 @@ const J = (res, code, v) => { res.writeHead(code, { 'content-type': 'application
 /* 我的撸毛＋钱包＋帐本（帐本在这里算：交易明细只在后端） */
 function ledView() { const scanOf = (wid) => CHAIN[String(wAddr(wid)).toLowerCase()];
   const wallets = MY.wallets.map((w) => { const sc = CHAIN[w.addr.toLowerCase()]; return { ...w, chain: sc ? { ...summarize(sc), at: sc._at } : null, gas: sc ? walletGas(sc, PX) : null }; });
-  const LK = liveKeys(); const my = Object.fromEntries(Object.entries(MY.items).filter(([k]) => !LK.has(k)).map(([k, it]) => [k, { ...it, risk: riskOf(it.link), ledger: projectLedger(it, scanOf, PX) }]));
-  return { my, wallets, total: totalLedger(Object.values(my).map((x) => x.ledger), wallets, PX), pxAt: PX.r ? Math.max(0, ...Object.values(PX.r).map((x) => x.to || 0)) : 0 }; }
+  const LK = liveKeys(); const all = Object.entries(MY.items).map(([k, it]) => [k, { ...it, risk: riskOf(it.link), ledger: projectLedger(it, scanOf, PX) }]); const my = Object.fromEntries(all.filter(([k]) => !LK.has(k)));
+  /* 已上线的：清单、任务、提醒都不放，但帐本要留（成本、收入、盈亏照算进总计） */
+  const LM = byKey((ST.list || []).filter(LIVE)); const myLive = Object.fromEntries(all.filter(([k]) => LK.has(k)).map(([k, it]) => [k, { ...it, live: { img: LM[k]?.img || '', token: LM[k]?.token || null } }]));
+  return { my, myLive, wallets, total: totalLedger(all.map(([, x]) => x.ledger), wallets, PX), pxAt: PX.r ? Math.max(0, ...Object.values(PX.r).map((x) => x.to || 0)) : 0 }; }
 const clean = (s, n = 200) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').slice(0, n);
 /* 首页数据仪表板（12/24）：只读汇总已经抓到本机的资料（空投详情、连结安全检查、币价、无币协议、币安活动），不打任何新的网路请求、不碰钱包 */
 function dashView() {
@@ -281,6 +283,7 @@ async function handle(req, res) {
     if (p === '/api/yap/camp') { const op = String(b.op || '');
       if (op === 'add') { if (Object.keys(YAP.camps).length >= YLIM.camps) return J(res, 200, { ok: 0, err: 'many' }); const r = normCamp(b); if (r.err) return J(res, 200, { ok: 0, err: r.err }); YAP.camps[r.camp.id] = r.camp; DB.write('yap.json', YAP); return J(res, 200, { ok: 1, id: r.camp.id }); }
       if (op === 'del') { const id = String(b.id || ''); if (id.startsWith('cp:')) { if (!YAP.hide.includes(id)) YAP.hide = [...YAP.hide, id].slice(-200); delete YAP.camps[id]; } else if (Object.hasOwn(YAP.camps, id)) delete YAP.camps[id]; else return J(res, 200, { ok: 0, err: 'nf' }); delete YAP.posts[id]; DB.write('yap.json', YAP); return J(res, 200, { ok: 1 }); }
+      if (op === 'ends') { const c = yapCamps().find((x) => x.id === String(b.id || '')); if (!c) return J(res, 200, { ok: 0, err: 'nf' }); const ends = String(b.ends || ''); if (ends && !okDay(ends)) return J(res, 200, { ok: 0, err: 'ends' }); YAP.camps[c.id] = { ...c, ends, added: c.added || Date.now() }; DB.write('yap.json', YAP); return J(res, 200, { ok: 1 }); } /* 公告抓来的活动没有截止日：自己填，才会提醒 */
       return J(res, 200, { ok: 0, err: 'op' }); }
     if (p === '/api/yap/post') { const op = String(b.op || ''); const camp = yapCamps().find((c) => c.id === String(b.camp || '')); if (!camp) return J(res, 200, { ok: 0, err: 'nf' });
       if (op === 'add') { const r = yapAdd(YAP, camp, b.url); if (r.ok) { if (camp.auto && !YAP.camps[camp.id]) YAP.camps[camp.id] = { ...camp, added: Date.now() }; /* 自动抓的 CreatorPad 活动：交过推文就存一份，公告过期也不会消失 */ DB.write('yap.json', YAP); } return J(res, 200, r.ok ? r : { ok: 0, err: r.err }); }

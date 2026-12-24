@@ -43,3 +43,4 @@ test('审查补测：不存在的日期、x.com/i 连结', () => {
   assert.equal(normCamp({ name: 'Bagel', url: 'https://kaito.ai', ends: '2028-02-29' }).camp.ends, '2028-02-29');
   const p = normPost('https://x.com/i/status/1880000000000000009'); assert.equal(p.who, ''); assert.equal(p.url, 'https://x.com/i/status/1880000000000000009');
 });
+test('截止日格式', async () => { const { okDay } = await import('../lib/yap.mjs'); assert.ok(okDay('2026-12-31')); for (const d of ['', '2026-02-31', '26-1-1', 'x']) assert.ok(!okDay(d), d); });
