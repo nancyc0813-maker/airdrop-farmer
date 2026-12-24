@@ -27,7 +27,8 @@ export function screen(text) {
   if (/(?:私信我|私讯我|私訊我|加我(?:微信|vx|tg|电报)|dm\s*me|客服|官方客服|support\s*team|领取空投请|claim\s*your\s*airdrop|免费送|保证收益|稳赚|穩賺)/i.test(s)) return 'scam';
   return '';
 }
-const cleanNick = (n) => String(n || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, LIM.nickMax);
+const cleanNick = (n) => String(n || '').normalize('NFKC').replace(/[\u0000-\u001f\u007f<>]|\p{Cf}/gu, '').trim().slice(0, LIM.nickMax); /* 全形、零宽字元这类变体先还原，冒充「Nancy／管理员」才挡得住 */
+const skel = (n) => n.toLowerCase().replace(/[аạà@4]/g, 'a').replace(/[сϲ]/g, 'c').replace(/[её3]/g, 'e').replace(/[оο0]/g, 'o').replace(/[рρ]/g, 'p').replace(/[у]/g, 'y').replace(/[ѕ5$]/g, 's').replace(/[іı1!|]/g, 'i').replace(/[ոп]/g, 'n').replace(/[т]/g, 't').replace(/[м]/g, 'm'); /* 常见的西里尔／希腊同形字母 */
 
 const ROOMS = ['zh', 'en', 'vi', 'ko', 'ja'];
 const mediaStub = (env, mid) => env.MEDIA.get(env.MEDIA.idFromName('s' + (parseInt(mid.slice(0, 2), 16) % SHARDS)));
@@ -127,6 +128,8 @@ export class ChatRoom extends DurableObject {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  async purge(uid, ip) { const ids = [...this.sql.exec('SELECT id FROM msgs WHERE uid=? AND del=0', uid)].map((x) => x.id); if (ids.length) { this.sql.exec('UPDATE msgs SET del=1 WHERE uid=?', uid); this.bcast({ t: 'delMany', ids }); }
+    for (const s of this.ctx.getWebSockets()) { const a = s.deserializeAttachment() || {}; const staffA = a.role === 'admin' || a.role === 'mod' || a.adm; if (a.uid === uid || (ip && a.ip === ip && !staffA)) { try { s.send(JSON.stringify({ t: 'err', code: 'banned' })); s.close(4003, 'banned'); } catch {} } } return ids.length; } /* 同一网路的站长／管理员不会被一起踢 */
   async webSocketMessage(ws, raw) {
     const me = ws.deserializeAttachment() || {}; let m; try { m = JSON.parse(String(raw)); } catch { return; }
     const err = (code, x = {}) => { try { ws.send(JSON.stringify({ t: 'err', code, ref: m.ref, ...x })); } catch {} };
@@ -134,7 +137,7 @@ export class ChatRoom extends DurableObject {
     if (m.t === 'msg') {
       if (me.role !== 'admin') { const c = await this.mod.check(me.uid, me.ip); me.role = c.role || ''; ws.serializeAttachment(me); if (c.banned) { err('banned'); try { ws.close(4003, 'banned'); } catch {} return; } const left = me.role ? 0 : LIM.newbieMs - (Date.now() - me.first); if (left > 0) return err('newbie', { wait: Math.ceil(left / 60e3) }); }
       const nick = cleanNick(m.nick); if (nick.length < LIM.nickMin) return err('nick');
-      if (me.role !== 'admin' && /(?:admin|管理员|管理員|官方|official|nancy|遇见|遇見|客服|support|moderator)/i.test(nick)) return err('nickRes');
+      if (me.role !== 'admin' && (/(?:admin|管理员|管理員|官方|official|nancy|遇见|遇見|客服|support|moderator)/i.test(nick) || /(?:admin|offici|nancy|support|moderat)/.test(skel(nick).replace(/[^a-z]/g, '')))) return err('nickRes');
       const text = String(m.text || '').replace(/\r\n?/g, '\n'); if (text.length > LIM.textMax) return err('long');
       let mid = null, mime = null, w = null, h = null;
       if (m.mid) { mime = String(m.mime || ''); if (!TYPES[mime] || !(await this.mod.hasMedia(String(m.mid)))) return err('media'); mid = m.mid; w = Math.min(10000, Math.max(0, +m.w | 0)) || null; h = Math.min(10000, Math.max(0, +m.h | 0)) || null; }
@@ -147,11 +150,12 @@ export class ChatRoom extends DurableObject {
       return;
     }
     /* 站长／管理员功能（管理员不能动站长和其他管理员，也不能改身分） */
+    if (me.role !== 'admin') { const c = await this.mod.check(me.uid, me.ip); me.role = c.role || ''; ws.serializeAttachment(me); if (c.banned) { err('banned'); try { ws.close(4003, 'banned'); } catch {} return; } } /* 管理动作前重新查身分：在别的房间被降级／封锁的，这里也马上失效 */
     const staff = me.role === 'admin' || me.role === 'mod'; if (!staff) return err('perm');
     const target = (id) => [...this.sql.exec('SELECT uid, ip, who FROM msgs WHERE id=?', +id || 0)][0];
     const protectedT = async (r) => { const tr = (await this.mod.check(r.uid, '')).role; return tr === 'admin' || (tr === 'mod' && me.role !== 'admin'); };
     if (m.t === 'del') { const r = target(m.id); if (r && r.uid !== me.uid && await protectedT(r)) return err('perm'); this.sql.exec('UPDATE msgs SET del=1 WHERE id=?', +m.id || 0); this.bcast({ t: 'del', id: +m.id || 0 }); return; }
-    if (m.t === 'ban') { const r = target(m.id); if (!r) return err('nf'); if (await protectedT(r)) return err('perm'); if (!(await this.mod.ban(r.uid, r.ip))) return err('perm'); const ids = [...this.sql.exec('SELECT id FROM msgs WHERE uid=?', r.uid)].map((x) => x.id); this.sql.exec('UPDATE msgs SET del=1 WHERE uid=?', r.uid); this.bcast({ t: 'delMany', ids }); for (const s of this.ctx.getWebSockets()) { const a = s.deserializeAttachment() || {}; if (a.uid === r.uid || (r.ip && a.ip === r.ip)) { try { s.send(JSON.stringify({ t: 'err', code: 'banned' })); s.close(4003, 'banned'); } catch {} } } return; }
+    if (m.t === 'ban') { const r = target(m.id); if (!r) return err('nf'); if (await protectedT(r)) return err('perm'); if (!(await this.mod.ban(r.uid, r.ip))) return err('perm'); for (const k of ROOMS) { try { await this.env.ROOM.get(this.env.ROOM.idFromName('room:' + k)).purge(r.uid, r.ip); } catch {} } return; } /* 封锁：每个语言房间都删掉他的讯息、踢掉他的连线 */
     if (m.t === 'pin') { const p = String(m.text || '').slice(0, 300); this.kv('pin', p); this.bcast({ t: 'pin', text: p }); return; }
     if (m.t === 'role') { const r = target(m.id); if (!r) return err('nf'); const role = ['mod', 'vip'].includes(m.role) ? m.role : ''; const cur = (await this.mod.check(r.uid, '')).role; /* 站长：什么都能改；管理员：只能把一般人升成认证、或把认证降回一般 */ if (me.role !== 'admin' && (role === 'mod' || cur === 'mod' || cur === 'admin')) return err('perm'); if (!(await this.mod.setRole(r.uid, role))) return err('perm'); this.sql.exec('UPDATE msgs SET role=? WHERE uid=?', role || null, r.uid); for (const s of this.ctx.getWebSockets()) { const a = s.deserializeAttachment() || {}; if (a.uid === r.uid) { a.role = role; s.serializeAttachment(a); try { s.send(JSON.stringify({ t: 'me', role })); } catch {} } } this.bcast({ t: 'role', who: r.who, role }); return; }
     if (m.t === 'slow') { const sec = Math.max(0, Math.min(300, +m.s | 0)); this.kv('slow', String(sec)); this.bcast({ t: 'slow', s: sec }); return; }

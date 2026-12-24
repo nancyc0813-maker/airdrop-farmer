@@ -8,6 +8,167 @@ const REP = { at: 0, r: null, open: false }; const repGet = async () => { if (!R
 const copyTxt = async (txt) => { try { await navigator.clipboard.writeText(txt); return true; } catch { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; } };
 document.addEventListener('toggle', async (e) => { if (e.target.id === 'repPrevD') REP.open = e.target.open; if (e.target.id === 'repPrevD' && e.target.open) { const r = await repGet(); $('#repPrev').textContent = r.text || ''; } }, true);
 const api = async (p, b) => { const r = await fetch('/api/' + p, { method: b ? 'POST' : 'GET', headers: { 'x-k': K, 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : undefined }); return r.json(); };
+/* ───────── 聊天室（12/24）─────────
+   文字＋图片＋短影片；一个语言一间房。连线到 Cloudflare 上的撸毛聊天伺服器（chat-worker/）。
+   聊天身分（uid）存在本机 data/chat.json，跟钱包完全无关；画面只显示暱称。讯息内容一律用 esc() 显示，不转成连结。 */
+const CH = { me: null, ws: null, room: '', msgs: [], online: 0, pin: '', slow: 0, adm: 0, waitUntil: 0, st: 'idle', unread: 0, note: '', noteT: 0, up: null, retry: 0, timer: 0, lim: { textMax: 800, imgMax: 3 * 1024 * 1024, vidMax: 25 * 1024 * 1024 }, hasMore: true, ref: 0, draft: '' };
+const CHROOMS = ['zh', 'en', 'vi', 'ko', 'ja'];
+const chBase = () => String(CH.me?.base || '');
+const chReady = () => /^(https:\/\/[a-z0-9.-]+|http:\/\/127\.0\.0\.1:\d+)$/i.test(chBase()) && !/CHANGE-ME/.test(chBase());
+const chHue = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const chTime = (ts) => { const d = new Date(ts), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' }) : d.toLocaleString(LOC(), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+function crNote(msg) { CH.note = msg; clearTimeout(CH.noteT); CH.noteT = setTimeout(() => { CH.note = ''; chPaintBar(); }, 6000); chPaintBar(); }
+
+async function chInit() { if (!CH.me) { try { CH.me = await api('chat/me'); } catch { CH.me = { uid: '', nick: '', room: '', base: '' }; } } if (!CH.room) CH.room = CHROOMS.includes(CH.me.room) ? CH.me.room : (CHROOMS.includes(lang()) ? lang() : 'en'); }
+function chConnect() {
+  if (!chReady() || !CH.me?.uid || CH.st === 'banned') return;
+  try { CH.ws?.close(); } catch {}
+  CH.st = 'conn'; CH.msgs = []; CH.hasMore = true; chPaint();
+  let ws; try { ws = new WebSocket(chBase().replace(/^http/, 'ws') + '/ws?room=' + CH.room + '&uid=' + CH.me.uid); } catch { CH.st = 'off'; chPaint(); return chRetry(); }
+  CH.ws = ws; const mine = ws;
+  ws.onmessage = (e) => { if (CH.ws !== mine) return; let m; try { m = JSON.parse(e.data); } catch { return; } crOn(m); };
+  ws.onclose = (e) => { if (CH.ws !== mine) return; if (e.code === 4003) { CH.st = 'banned'; chPaint(); return; } CH.st = 'off'; chPaint(); chRetry(); };
+}
+function chRetry() { clearTimeout(CH.timer); const d = Math.min(30e3, 1500 * 2 ** CH.retry++); CH.timer = setTimeout(() => { if (CH.st === 'off') chConnect(); }, d); }
+function crOn(m) {
+  if (m.t === 'hello') { CH.st = 'on'; CH.retry = 0; CH.msgs = m.hist || []; CH.pin = m.pin || ''; CH.slow = m.slow || 0; CH.online = m.online || 0; CH.role = m.role || ''; CH.adm = CH.role === 'admin' || CH.role === 'mod' ? 1 : 0; CH.waitUntil = Date.now() + (m.wait || 0); if (m.lim) CH.lim = m.lim; CH.hasMore = (m.hist || []).length >= 80; chPaint(); chScroll(true); return; }
+  if (m.t === 'msg') { CH.msgs.push(m.m); if (CH.msgs.length > 600) CH.msgs = CH.msgs.slice(-500); if (TAB !== 'chat' || document.hidden) { CH.unread++; cxShell(); } chAdd(m.m); return; }
+  if (m.t === 'older') { const rows = m.rows || []; CH.hasMore = rows.length >= 50; CH.msgs = rows.concat(CH.msgs); const L = $('#crL'); const h0 = L ? L.scrollHeight : 0; chPaintList(); if (L) L.scrollTop = L.scrollHeight - h0; return; }
+  if (m.t === 'del' || m.t === 'delMany') { const ids = new Set(m.t === 'del' ? [m.id] : m.ids || []); CH.msgs = CH.msgs.map((x) => ids.has(x.id) ? { id: x.id, del: 1 } : x); for (const id of ids) { const el = document.querySelector(`#crL [data-cid="${id}"]`); if (el) el.outerHTML = chMsgH({ id, del: 1 }); } return; }
+  if (m.t === 'online') { CH.online = m.n; chPaintBar(); return; }
+  if (m.t === 'pin') { CH.pin = m.text || ''; chPaint(); return; }
+  if (m.t === 'slow') { CH.slow = m.s || 0; chPaintBar(); return; }
+  if (m.t === 'me') { CH.role = m.role || ''; CH.adm = CH.role === 'admin' || CH.role === 'mod' ? 1 : 0; chPaint(); crNote(t('chRoleYou', { r: t(CH.role === 'mod' ? 'chMod' : CH.role === 'vip' ? 'chVip' : 'chRoleNone') })); return; }
+  if (m.t === 'role') { CH.msgs = CH.msgs.map((x) => x.who === m.who && !x.del ? { ...x, role: m.role || undefined } : x); chPaintList(); return; }
+  if (m.t === 'err') { if (m.code === 'banned') { CH.st = 'banned'; chPaint(); return; } if (m.code === 'newbie') CH.waitUntil = Date.now() + (m.wait || 1) * 60e3; crNote(t('chErr_' + m.code, { s: m.s || 2, m: m.wait || 1 })); if (m.ref && CH.draftRef === m.ref && !$('#crT')?.value) { const ta = $('#crT'); if (ta) ta.value = CH.draft; } return; }
+}
+function chScroll(force) { const L = $('#crL'); if (!L) return; if (force || L.scrollHeight - L.scrollTop - L.clientHeight < 160) L.scrollTop = L.scrollHeight; }
+function chMsgH(m) {
+  if (m.del) return `<div class="crM del" data-cid="${+m.id}"><span class="crDel">${esc(t('chDeleted'))}</span></div>`;
+  const media = m.mid && /^[a-f0-9]{32}$/.test(m.mid) ? (String(m.mime || '').startsWith('video/') ? `<video class="crMd" controls preload="metadata" playsinline src="${esc(chBase() + '/media/' + m.mid)}" ${m.w && m.h ? `style="aspect-ratio:${+m.w}/${+m.h}"` : ''}></video>` : `<img class="crMd" loading="lazy" alt="" data-chimg src="${esc(chBase() + '/media/' + m.mid)}" ${m.w && m.h ? `width="${+m.w}" height="${+m.h}"` : ''}>`) : '';
+  /* 站长：可删、可封、可改任何人身分；管理员：可删、可封一般人和认证，只能把人设成认证或一般 */
+  const canMod = (CH.role === 'admin' && m.role !== 'admin') || (CH.role === 'mod' && !['admin', 'mod'].includes(m.role));
+  const roleOpts = CH.role === 'admin' ? ['', 'vip', 'mod'] : ['', 'vip'];
+  const adm = canMod ? `<span class="crAct"><button class="btn s" data-chdel="${+m.id}">${esc(t('chDel'))}</button><button class="btn s r" data-chban="${+m.id}">${esc(t('chBan'))}</button><select class="crRole" data-chrole="${+m.id}" aria-label="${esc(t('chRole'))}">${roleOpts.map((r) => `<option value="${r}" ${(m.role || '') === r ? 'selected' : ''}>${esc(t(r === 'mod' ? 'chMod' : r === 'vip' ? 'chVip' : 'chRoleNone'))}</option>`).join('')}</select></span>` : '';
+  return `<div class="crM" data-cid="${+m.id}"><span class="crAv" style="--h:${chHue(m.who || m.nick)}" aria-hidden="true">${esc(String(m.nick || '?').trim().charAt(0).toUpperCase())}</span><div class="crB"><div class="crH"><b>${esc(m.nick)}</b>${m.role ? `<em class="crAdm ${esc(m.role)}">${esc(t(m.role === 'admin' ? 'chAdm' : m.role === 'mod' ? 'chMod' : 'chVip'))}</em>` : ''}<time>${esc(chTime(m.ts))}</time>${adm}</div>${m.text ? `<p>${esc(m.text).replace(/\n/g, '<br>')}</p>` : ''}${media}</div></div>`;
+}
+function chAdd(m) { const L = $('#crL'); if (!L) return; L.querySelector('.crEmpty')?.remove(); const near = L.scrollHeight - L.scrollTop - L.clientHeight < 160; L.insertAdjacentHTML('beforeend', chMsgH(m)); if (near) chScroll(true); }
+function chPaintList() { const L = $('#crL'); if (!L) return; L.innerHTML = (CH.hasMore && CH.msgs.length ? `<button class="btn s crMore" data-chmore>${esc(t('chMore'))}</button>` : '') + (CH.msgs.length ? CH.msgs.map(chMsgH).join('') : `<p class="crEmpty">${esc(t('chNone'))}</p>`); }
+function chPaintBar() {
+  const B = $('#crBar'); if (!B) return; const wait = Math.max(0, CH.waitUntil - Date.now());
+  B.innerHTML = `${CH.note ? `<span class="crNote" role="alert">${esc(CH.note)}</span>` : wait > 0 ? `<span class="crNote soft">${esc(t('chNewbie', { m: Math.ceil(wait / 60e3) }))}</span>` : ''}${CH.up ? `<span class="crUp"><i style="width:${CH.up.p}%"></i>${esc(t('chUp', { p: CH.up.p }))}</span>` : ''}`;
+  const o = $('#crOn'); if (o) o.textContent = t('chOnline', { n: CH.online });
+  const sl = $('#crSlowS'); if (sl) sl.value = String(CH.slow || 0);
+}
+function chPage() { return `<div class="crW" id="crW" data-keep></div>`; }
+const chatPage = chPage;
+/* ───────── 嘴撸（12/24）：发推后要把推文连结交回活动页才算分；这里只记录、检查、提醒，交件由使用者在活动页自己按送出 ───────── */
+const YP_PL = { kaito: 'ypPlatK', creatorpad: 'ypPlatC', other: 'ypPlatO' };
+function ypDue(c) { if (!c.ends) return `<span class="ypDue">${esc(t('ypNoEnd'))}</span>`; const d = days(c.ends); return d < 0 ? `<span class="ypDue end">${esc(t('ypEnded'))}</span>` : `<span class="ypDue ${d <= 2 ? 'hot' : ''}">${esc(d === 0 ? t('ypToday') : t('ypLeft', { d }))} · ${esc(c.ends)}</span>`; }
+function ypCard(c) {
+  const P = c.posts || []; const sub = P.filter((q) => q.sub).length; const url = safeUrl(c.url);
+  const rows = P.map((q) => `<li class="ypRow${q.sub ? ' done' : ''}"><a class="ypLk" href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener noreferrer">${esc(q.who ? '@' + q.who : t('ypPlatC'))} · ${esc(q.id.split(':')[1].slice(-6))}</a>
+    <button class="btn s ${q.sub ? 'g' : ''}" data-ypsub="${esc(c.id)}" data-yid="${esc(q.id)}" data-v="${q.sub ? 0 : 1}" aria-pressed="${q.sub ? 'true' : 'false'}">${esc(q.sub ? t('ypSub') : t('ypNotSub'))}</button>
+    ${url ? `<a class="btn s y" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-ypcopy="${esc(q.url)}">${esc(t('ypCopyOpen'))}</a>` : ''}
+    <button class="btn s ghost" data-ypdel="${esc(c.id)}" data-yid="${esc(q.id)}" aria-label="${esc(t('ypDelPost'))}">×</button></li>`).join('');
+  return `<article class="ypCard bSec" data-ypc="${esc(c.id)}"><header class="ypHd"><div><h3>${esc(c.name)}</h3><p class="ypMeta"><span class="b ${c.plat === 'kaito' ? 'p' : c.plat === 'creatorpad' ? 'y' : 'n'}">${esc(t(YP_PL[c.plat] || 'ypPlatO'))}</span>${c.reward ? `<span class="b g">${esc(t('ypReward', { r: c.reward }))}</span>` : ''}${ypDue(c)}</p></div>
+    <div class="ypAct">${url ? `<a class="btn s" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('ypOpen'))}</a>` : ''}<button class="btn s ghost" data-ypcdel="${esc(c.id)}" data-auto="${c.auto ? 1 : 0}">${esc(c.auto ? t('ypHide') : t('ypDelPost'))}</button></div></header>
+    <p class="ypProg"><b>${esc(c.max ? t('ypProg', { a: sub, b: c.max }) : t('ypProgN', { a: sub }))}</b>${c.max ? `<i class="ypBar" style="--p:${Math.min(100, Math.round((P.length / c.max) * 100))}%"></i>` : ''}</p>
+    <form class="ypAdd" data-keep data-ypform="${esc(c.id)}" data-ypp="${esc(c.plat)}" data-lang="${esc(lang())}"><label class="sr" for="yp_${esc(c.id)}">${esc(t('ypPaste'))}</label><input id="yp_${esc(c.id)}" name="url" type="url" inputmode="url" autocomplete="off" placeholder="${esc(c.plat === 'creatorpad' ? 'https://www.binance.com/square/post/…' : 'https://x.com/…/status/…')}" required><button class="btn y" type="submit">${esc(t('ypAddPost'))}</button></form>
+    ${rows ? `<ul class="ypList">${rows}</ul>` : ''}</article>`;
+}
+function yapPage() {
+  const C = S.yap?.camps || []; const mine = C.filter((c) => !c.auto).sort((a, b) => (a.ends || '9999').localeCompare(b.ends || '9999')); const cp = C.filter((c) => c.auto);
+  const form = `<details class="bSec ypNew" data-keep data-lang="${esc(lang())}"><summary>${esc(t('ypAddT'))}</summary><form id="ypCamp" class="ypForm">
+    <label>${esc(t('ypName'))}<input name="name" maxlength="60" required></label>
+    <label>${esc(t('ypPlat'))}<select name="plat"><option value="kaito">${esc(t('ypPlatK'))}</option><option value="creatorpad">${esc(t('ypPlatC'))}</option><option value="other">${esc(t('ypPlatO'))}</option></select></label>
+    <label class="w">${esc(t('ypUrl'))}<input name="url" type="url" placeholder="https://" required></label>
+    <label>${esc(t('ypEnds'))}<input name="ends" type="date"></label>
+    <label>${esc(t('ypMax'))}<input name="max" type="number" min="1" max="50" inputmode="numeric"></label>
+    <button class="btn y" type="submit">${esc(t('ypSave'))}</button></form></details>`;
+  return `<p class="ypIntro">${esc(t('ypIntro'))}</p>${form}
+    <section aria-labelledby="ypMH"><h3 id="ypMH" class="ypSH">${esc(t('ypMine'))}</h3>${mine.length ? mine.map(ypCard).join('') : `<p class="ypEmpty">${esc(t('ypEmpty'))}</p>`}</section>
+    <section aria-labelledby="ypCH"><h3 id="ypCH" class="ypSH">${esc(t('ypCp'))}</h3>${cp.length ? cp.map(ypCard).join('') : `<p class="ypEmpty">${esc(t('ypCpNone'))}</p>`}</section>`;
+}
+const ypErr = (e) => toast(t('ypErr_' + (e || 'nf')));
+document.addEventListener('submit', async (e) => {
+  const f = e.target; if (f.id === 'ypCamp') { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); const r = await api('yap/camp', { op: 'add', ...d }); if (!r.ok) return ypErr(r.err); f.reset(); f.closest('details').open = false; toast(t('ypAdded')); return load(); }
+  if (f.dataset.ypform) { e.preventDefault(); const inp = f.querySelector('input'); const r = await api('yap/post', { op: 'add', camp: f.dataset.ypform, url: inp.value }); if (!r.ok) return ypErr(r.err); inp.value = ''; toast(r.warn ? t('ypDupOther') : t('ypAdded')); return load(); }
+});
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest?.('[data-ypcopy],[data-ypsub],[data-ypdel],[data-ypcdel]'); if (!a) return;
+  if (a.dataset.ypcopy) { copyTxt(a.dataset.ypcopy).then((ok) => ok && toast(t('ypCopied'))); return; } /* 不挡连结：复制后照常打开活动页 */
+  e.preventDefault();
+  if (a.dataset.ypsub) { const r = await api('yap/post', { op: 'sub', camp: a.dataset.ypsub, id: a.dataset.yid, sub: a.dataset.v === '1' }); if (!r.ok) return ypErr(r.err); return load(); }
+  if (a.dataset.ypdel) { const r = await api('yap/post', { op: 'del', camp: a.dataset.ypdel, id: a.dataset.yid }); if (!r.ok) return ypErr(r.err); return load(); }
+  if (a.dataset.ypcdel) { if (a.dataset.auto !== '1' && !confirm(t('ypDelCamp'))) return; const r = await api('yap/camp', { op: 'del', id: a.dataset.ypcdel }); if (!r.ok) return ypErr(r.err); return load(); }
+});
+
+function chPaint() {
+  const W = $('#crW'); if (!W) return;
+  const head = `<div class="crTop"><div class="crRooms" role="tablist" aria-label="${esc(t('chRoom'))}">${CHROOMS.map((r) => `<button role="tab" aria-selected="${r === CH.room}" class="${r === CH.room ? 'on' : ''}" data-chroom="${r}">${esc(LANGS[r] || r)}</button>`).join('')}</div><span class="crOnline"><i class="dot ${CH.st === 'on' ? 'ok' : CH.st === 'conn' ? 'warn' : 'bad'}"></i><span id="crOn">${esc(t('chOnline', { n: CH.online }))}</span></span>${CH.adm ? `<label class="crSlow">${esc(t('chSlow'))} <select id="crSlowS">${[0, 10, 30, 60].map((s) => `<option value="${s}">${s ? s + 's' : esc(t('chSlowOff'))}</option>`).join('')}</select></label><button class="btn s" data-chpin>${esc(t('chPin'))}</button>` : ''}</div>`;
+  const rules = `<p class="crRules">🛡 ${esc(t('chRules'))}</p>${CH.pin ? `<p class="crPinB">📌 ${esc(CH.pin)}</p>` : ''}`;
+  let body;
+  if (!chReady()) body = `<div class="crState"><b>💬</b><p>${esc(t('chNoSrv'))}</p></div>`;
+  else if (CH.st === 'banned') body = `<div class="crState"><b>⛔</b><p>${esc(t('chBanned'))}</p></div>`;
+  else if (!CH.me?.nick) body = `<form class="crNick" id="crNickF"><b>${esc(t('chNickT'))}</b><input class="inp" id="crNickI" maxlength="16" placeholder="${esc(t('chNickPh'))}" autocomplete="off" required><button class="btn y" type="submit">${esc(t('chNickGo'))}</button><small>${esc(t('chErr_nickRes'))}</small></form>`;
+  else body = `<div class="crL" id="crL" aria-live="polite"></div><div class="crBar" id="crBar"></div>
+    <form class="crC" id="crF"><label class="crAt" title="${esc(t('chAttach'))}"><input type="file" id="crFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L10.2 17.7a1.7 1.7 0 0 1-2.4-2.4L15.5 7.6"/></svg><span class="sr">${esc(t('chAttach'))}</span></label><textarea id="crT" rows="1" maxlength="${CH.lim.textMax}" placeholder="${esc(t('chPh'))}" aria-label="${esc(t('chPh'))}"></textarea><button class="btn y" type="submit" id="crSend">${esc(t('chSend'))}</button></form>
+    <p class="crMe">${esc(t('chAs', { n: CH.me.nick }))} · <a data-chnick role="button" tabindex="0">${esc(t('chNickEdit'))}</a></p>`;
+  W.innerHTML = head + rules + body + (CH.st === 'off' && chReady() && CH.me?.nick ? `<p class="crOff">${esc(t('chOff'))}</p>` : CH.st === 'conn' && CH.me?.nick ? `<p class="crOff soft">${esc(t('chConn'))}</p>` : '');
+  chPaintList(); chPaintBar(); chScroll(true);
+}
+async function chatMount() {
+  CH.unread = 0; await chInit();
+  const W = $('#crW'); if (!W) return; if (!W.childElementCount) chPaint();
+  if (chReady() && CH.me?.nick && (CH.st === 'idle' || (CH.st === 'off' && !CH.timer))) chConnect();
+}
+async function chSendText() {
+  const ta = $('#crT'); if (!ta || CH.st !== 'on') return; const text = ta.value.replace(/\s+$/, ''); if (!text.trim()) return;
+  if (text.length > CH.lim.textMax) return crNote(t('chErr_long'));
+  CH.draft = text; CH.draftRef = ++CH.ref; CH.ws.send(JSON.stringify({ t: 'msg', nick: CH.me.nick, text, ref: CH.draftRef })); ta.value = ''; ta.style.height = '';
+}
+/* 图片在本机先缩小（最长边 1600、转 WEBP），影片只检查格式与大小，不在本机转档 */
+async function chPrep(file) {
+  const isV = /^video\/(mp4|webm)$/.test(file.type), isI = /^image\/(jpeg|png|webp|gif)$/.test(file.type);
+  if (!isV && !isI) throw new Error('type');
+  if (isV) { if (file.size > CH.lim.vidMax) throw new Error('size'); const d = await new Promise((r) => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { r([v.videoWidth, v.videoHeight]); URL.revokeObjectURL(v.src); }; v.onerror = () => r([0, 0]); v.src = URL.createObjectURL(file); }); return { blob: file, mime: file.type, w: d[0], h: d[1] }; }
+  if (file.type === 'image/gif') { if (file.size > CH.lim.imgMax) throw new Error('size'); const b = await createImageBitmap(file).catch(() => null); return { blob: file, mime: 'image/gif', w: b?.width || 0, h: b?.height || 0 }; }
+  const bm = await createImageBitmap(file); const k = Math.min(1, 1600 / Math.max(bm.width, bm.height)); const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k); cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height);
+  for (const q of [0.86, 0.75, 0.6, 0.45]) { const b = await new Promise((r) => cv.toBlob(r, 'image/webp', q)); if (b && b.type === 'image/webp' && b.size <= CH.lim.imgMax) return { blob: b, mime: 'image/webp', w: cv.width, h: cv.height }; }
+  const j = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.7)); if (j && j.size <= CH.lim.imgMax) return { blob: j, mime: 'image/jpeg', w: cv.width, h: cv.height }; throw new Error('size');
+}
+async function chUpload(file) {
+  if (CH.st !== 'on' || CH.up) return; if (Date.now() < CH.waitUntil) return crNote(t('chNewbie', { m: Math.ceil((CH.waitUntil - Date.now()) / 60e3) }));
+  let P; try { P = await chPrep(file); } catch (e) { return crNote(t('chErr_' + (e.message === 'type' ? 'type' : 'size'))); }
+  CH.up = { p: 0 }; chPaintBar();
+  const res = await new Promise((resolve) => { const x = new XMLHttpRequest(); x.open('POST', chBase() + '/upload'); x.setRequestHeader('content-type', P.mime); x.setRequestHeader('x-uid', CH.me.uid); x.upload.onprogress = (e) => { if (e.lengthComputable) { CH.up = { p: Math.round(e.loaded / e.total * 100) }; chPaintBar(); } }; x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch {} resolve({ ok: x.status === 200, j }); }; x.onerror = () => resolve({ ok: false, j: {} }); x.send(P.blob); });
+  CH.up = null; chPaintBar();
+  if (!res.ok || !res.j.mid) return crNote(t('chErr_' + (['banned', 'newbie', 'type', 'size', 'slow'].includes(res.j.err) ? res.j.err : 'up'), { m: res.j.wait || 1, s: 3 }));
+  const ta = $('#crT'); const text = ta ? ta.value.trim().slice(0, CH.lim.textMax) : ''; if (ta) { ta.value = ''; ta.style.height = ''; }
+  CH.ws?.send(JSON.stringify({ t: 'msg', nick: CH.me.nick, text, mid: res.j.mid, mime: res.j.mime || P.mime, w: P.w, h: P.h, ref: ++CH.ref }));
+}
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'crNickF') { e.preventDefault(); const v = $('#crNickI').value.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16); if (v.length < 2) return; try { CH.me = await api('chat/me', { nick: v }); } catch {} chPaint(); chConnect(); }
+  if (e.target.id === 'crF') { e.preventDefault(); chSendText(); }
+});
+document.addEventListener('keydown', (e) => { if (e.target.id === 'crT' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); chSendText(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'crT') { const ta = e.target; ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight) + 'px'; } });
+document.addEventListener('change', (e) => { if (e.target.id === 'crFile' && e.target.files?.[0]) { const f = e.target.files[0]; e.target.value = ''; chUpload(f); } if (e.target.id === 'crSlowS' && CH.adm) CH.ws?.send(JSON.stringify({ t: 'slow', s: +e.target.value })); if (e.target.dataset?.chrole) CH.ws?.send(JSON.stringify({ t: 'role', id: +e.target.dataset.chrole, role: e.target.value })); });
+document.addEventListener('paste', (e) => { if (e.target.id !== 'crT') return; const f = [...(e.clipboardData?.files || [])][0]; if (f) { e.preventDefault(); chUpload(f); } });
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest?.('[data-chroom],[data-chmore],[data-chdel],[data-chban],[data-chpin],[data-chnick],[data-chimg]'); if (!a) return;
+  if (a.dataset.chroom) { if (a.dataset.chroom === CH.room) return; CH.room = a.dataset.chroom; try { await api('chat/me', { room: CH.room }); } catch {} CH.retry = 0; chConnect(); return; }
+  if (a.hasAttribute('data-chmore')) { const first = CH.msgs[0]; if (first) CH.ws?.send(JSON.stringify({ t: 'older', before: first.id })); return; }
+  if (a.dataset.chdel) { CH.ws?.send(JSON.stringify({ t: 'del', id: +a.dataset.chdel })); return; }
+  if (a.dataset.chban) { if (confirm(t('chBanQ'))) CH.ws?.send(JSON.stringify({ t: 'ban', id: +a.dataset.chban })); return; }
+  if (a.hasAttribute('data-chpin')) { const v = prompt(t('chPin'), CH.pin || ''); if (v != null) CH.ws?.send(JSON.stringify({ t: 'pin', text: v })); return; }
+  if (a.hasAttribute('data-chnick')) { CH.me = { ...CH.me, nick: '' }; try { CH.ws?.close(); } catch {} CH.ws = null; CH.st = 'idle'; chPaint(); return; }
+  if (a.hasAttribute('data-chimg')) { const box = document.createElement('div'); box.className = 'crLb'; box.innerHTML = `<img alt="" src="${esc(a.getAttribute('src'))}">`; box.onclick = () => box.remove(); document.body.appendChild(box); }
+});
+document.addEventListener('error', (e) => { if (e.target?.matches?.('.crMd')) { const n = document.createElement('span'); n.className = 'crExp'; n.textContent = t('chExpired'); e.target.replaceWith(n); } }, true);
+setInterval(() => { if (TAB === 'chat' && CH.waitUntil > Date.now()) chPaintBar(); }, 20e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TAB === 'chat') { CH.unread = 0; cxShell(); } });
 const toast = (m) => { const e = $('#toast'); e.textContent = m; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (e.hidden = true), 2200); };
 const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : '');
 const money = (n) => (n >= 1e9 ? (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n));
@@ -35,7 +196,7 @@ async function load() { try { S = await api('state'); regionGate(); S.my = Objec
 /* 方向 B：内容跟上次一样就不动画面（每 3 秒更新时不闪、不丢掉滑鼠停留和捲动状态） */
 function setH(el, h) { if (!el) return false; if (el.__h === h) { /* 没重画时：勾选框若跟资料不一致（例如送出失败），改回资料的状态；正在操作的那一个不动 */ for (const c of el.querySelectorAll('input[data-tk]')) if (c !== document.activeElement && c.checked !== c.defaultChecked) c.checked = c.defaultChecked; return false; } if (el.__h != null && !ANIM) { const tp = document.createElement('template'); tp.innerHTML = h; bMorph(el, tp.content); } else el.innerHTML = h; el.__h = h; return true; }
 /* 方向 B：同一页的自动更新只改有变的字和属性（做法同 morphdom），不整块换掉，所以不闪、不丢捲动和输入中的内容 */
-function bMorph(a, b) { const A = [...a.childNodes], B = [...b.childNodes]; for (let i = 0; i < B.length; i++) { const x = A[i], y = B[i]; if (!x) { a.appendChild(y.cloneNode(true)); continue; } if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { a.replaceChild(y.cloneNode(true), x); continue; } if (x.nodeType === 3 || x.nodeType === 8) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; } if (x.nodeType !== 1) continue; if ((/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(x.tagName) || x.hasAttribute('tabindex')) && bKey(x) !== bKey(y)) { a.replaceChild(y.cloneNode(true), x); continue; } /* 可聚焦的元素：type／id／name／任何 data-* 不同就整个换掉，键盘焦点不会留在已经换成别的项目的按钮上 */ const ov = x.getAttribute('value'), oc = x.hasAttribute('checked'), ot = x.tagName === 'TEXTAREA' ? x.textContent : null; for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); bMorph(x, y);
+function bMorph(a, b) { const A = [...a.childNodes], B = [...b.childNodes]; for (let i = 0; i < B.length; i++) { const x = A[i], y = B[i]; if (!x) { a.appendChild(y.cloneNode(true)); continue; } if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { a.replaceChild(y.cloneNode(true), x); continue; } if (x.nodeType === 3 || x.nodeType === 8) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; } if (x.nodeType !== 1) continue; if ((/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(x.tagName) || x.hasAttribute('tabindex')) && bKey(x) !== bKey(y)) { a.replaceChild(y.cloneNode(true), x); continue; } /* 可聚焦的元素：type／id／name／任何 data-* 不同就整个换掉，键盘焦点不会留在已经换成别的项目的按钮上 */ if (x.hasAttribute('data-keep')) { if (bKey(x) !== bKey(y)) a.replaceChild(y.cloneNode(true), x); continue; } /* 保留区块（聊天室、嘴撸表单）：身分（id／data-*）一样就整块不动（连 open 等属性都不动）；换成别的活动或换语言就整块换新 */ const ov = x.getAttribute('value'), oc = x.hasAttribute('checked'), ot = x.tagName === 'TEXTAREA' ? x.textContent : null; for (const at of [...x.attributes]) if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); for (const at of [...y.attributes]) if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); if (!x.hasAttribute('data-keep')) bMorph(x, y);
   /* 表单的值：只有资料本身变了（新旧 value／checked 属性不同）才改；她打了还没存的字、还没存的勾选都不动；正在操作的那一个也不动。送出成功后的清空由各个按钮自己做 */
   if (x !== document.activeElement) { if (x.tagName === 'INPUT' && (x.type === 'checkbox' || x.type === 'radio')) { if (oc !== y.hasAttribute('checked')) x.checked = y.hasAttribute('checked'); } else if (x.tagName === 'INPUT' ? ov !== y.getAttribute('value') : x.tagName === 'TEXTAREA' && ot !== y.textContent) x.value = y.value; } } for (let i = A.length - 1; i >= B.length; i--) a.removeChild(A[i]); }
 const bKey = (e) => [...e.attributes].filter((at) => at.name === 'type' || at.name === 'id' || at.name === 'name' || at.name.startsWith('data-')).map((at) => at.name + '=' + at.value).sort().join('\n');
@@ -44,8 +205,8 @@ function render() { document.documentElement.lang = { zh: 'zh-CN', en: 'en', vi:
   $('#upd').textContent = S.busy ? t('updating') : S.at ? t('updatedAt', { t: new Date(S.at).toLocaleString({ zh: 'zh-CN', en: 'en-US', vi: 'vi-VN', ko: 'ko-KR', ja: 'ja-JP' }[lang()], { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }) : t('never'); $('#btnRefresh').innerHTML = `<span aria-hidden="true">↻</span><span class="rT"> ${esc(t('refresh'))}</span>`; $('#btnRefresh').title = t('refresh'); $('#btnRefresh').disabled = !!S.busy;
   const d = S.diag || {}; $('#srcDots').innerHTML = (() => { const A = [['airdrops.io', d.aio], ['DropsTab', d.ds], ['DefiLlama', d.llama], ['VC', d.vc], ['Polymarket', d.pm], ['Binance', d.bn]].filter(([, x]) => x && x.why !== 'region'); const okN = A.filter(([, x]) => x.n).length; return `<span class="srcPill" data-tab="settings" data-sec="diag" role="link" tabindex="0" title="${esc(A.map(([n, x]) => n + ': ' + (x.n ? x.n : ew(x.why) || t('fail'))).join('\n'))}"><i class="dot ${okN === A.length ? 'ok' : okN ? 'warn' : 'bad'}"></i>${esc(t('srcPill', { a: okN, b: A.length }))}</span>`; })();
   const lw = $('#langSw'); const open = lw.classList.contains('open'); lw.innerHTML = `<button class="lgBtn" data-lgt aria-label="Language"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></svg><span>${esc(LANGS[lang()])}</span><svg class="cv" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="lgMenu">${Object.entries(LANGS).map(([k, n]) => `<a data-lang="${k}" class="${lang() === k ? 'on' : ''}">${esc(n)}${lang() === k ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>' : ''}</a>`).join('')}</div>`; lw.classList.toggle('open', open);
-  const m = $('#main'); const sy = window.scrollY; const af = document.activeElement?.matches?.('#main input[data-tk]') ? document.activeElement.dataset : null; /* 方向 B：重画后把键盘焦点放回同一格 */ ANIM = lastTab !== TAB; m.classList.toggle('still', !ANIM); lastTab = TAB; setH(m, TAB === 'home' ? cxHome() : bPg(TAB, TAB === 'discover' ? discover() : TAB === 'mine' ? mine() : TAB === 'cal' ? calendar() : TAB === 'wallets' ? cxWallets() : TAB === 'ledger' ? cxLedger() : settings())) && af && m.querySelector(`input[data-tk="${CSS.escape(af.tk)}"][data-id="${CSS.escape(af.id)}"][data-w="${CSS.escape(af.w)}"]`)?.focus({ preventScroll: true }); window.scrollTo(0, sy);
-  if (OPEN) drawer(OPEN); countUp(); rings(); mxHint(); refocus(); }
+  const m = $('#main'); const sy = window.scrollY; const af = document.activeElement?.matches?.('#main input[data-tk]') ? document.activeElement.dataset : null; /* 方向 B：重画后把键盘焦点放回同一格 */ ANIM = lastTab !== TAB; m.classList.toggle('still', !ANIM); lastTab = TAB; setH(m, TAB === 'home' ? cxHome() : bPg(TAB, TAB === 'discover' ? discover() : TAB === 'mine' ? mine() : TAB === 'cal' ? calendar() : TAB === 'chat' ? chatPage() : TAB === 'yap' ? yapPage() : TAB === 'wallets' ? cxWallets() : TAB === 'ledger' ? cxLedger() : settings())) && af && m.querySelector(`input[data-tk="${CSS.escape(af.tk)}"][data-id="${CSS.escape(af.id)}"][data-w="${CSS.escape(af.w)}"]`)?.focus({ preventScroll: true }); window.scrollTo(0, sy);
+  if (OPEN) drawer(OPEN); countUp(); rings(); mxHint(); refocus(); if (TAB === 'chat') chatMount(); }
 /* 用键盘选筛选标签后，画面重画（含之后的自动更新）还是把焦点放回同一个标签，不跳回页首 */
 let KFOCUS = null; function refocus() { if (!KFOCUS || Date.now() > KFOCUS.until) { KFOCUS = null; return; } const n = document.querySelector('#main ' + KFOCUS.sel); if (n && document.activeElement !== n) { const y = window.scrollY; n.focus({ preventScroll: true }); window.scrollTo(0, y); } }
 document.addEventListener('click', (e) => { if (e.target.closest?.('[data-bflt]')) { BFLT = !BFLT; render(); return; } }); document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-gbtog]'); if (!b) return; const el = document.getElementById('gateBar'); if (e.isTrusted) el.dataset.user = '1'; /* 程式代按（首页「查看」）不算她按过 */ const min = el.classList.toggle('min'); document.body.classList.toggle('cxGateMin', min); b.setAttribute('aria-expanded', String(!min)); b.querySelector('span[aria-hidden]').textContent = min ? '▴' : '▾'; b.querySelector('.vh').textContent = t(min ? 'gbShow' : 'gbHide'); }); /* 手机宽度：批准视窗可以收起来，底下的内容才点得到（收起时只剩一条标题列，紧急全停照样在顶列） */
@@ -143,7 +304,7 @@ function discover() { if (F.sort === 'xh' && !S.xheat) F.sort = 'score'; /* 金�
   const FT = F.q.trim() || F.st === 'live' || F.st === 'ended' ? [] : (() => { const per = {}; return [...L].filter((o) => !o.post && !o.ended && (S.ver?.enforce ? o.verified : (o.sc?.conf || 0) >= 60 && String(o.desc || o.about || '').trim())).sort((a, b) => (b.sc?.s || 0) - (a.sc?.s || 0) || (b.fund || 0) - (a.fund || 0)).filter((o) => { const k = (o.types || [])[0] || '-'; per[k] = (per[k] || 0) + 1; return per[k] <= 2; }).slice(0, 10); })();
   const R0 = filtered(); const plain = !F.q.trim() && F.card === 'all' && !F.st && !F.ty && !F.ch && !F.fund && !F.kyc && !F.wk && F.sort === 'score'; const FK = new Set(plain && !S.ver?.enforce ? FT.map((o) => o.key) : []); /* 查证模式项目少：精选和下面清单都显示 */ const R = R0; const RG = R0.filter((o) => !FK.has(o.key)); /* 精选里已经有的，下面清单不重复（计数照算全部） */
   const grp = (title, key, list, lim) => { const all = F.more === key ? list : list.slice(0, lim); return `<div class="fg"><h5>${esc(t(title))}</h5><a role="button" tabindex="0" aria-pressed="${!!(!F[key])}" class="fo ${!F[key] ? 'on' : ''}" data-f="${key}" data-v=""><span>${esc(t('fAll'))}</span></a>${all.map(([k, n]) => `<a role="button" tabindex="0" aria-pressed="${!!(F[key] === k)}" class="fo ${F[key] === k ? 'on' : ''}" data-f="${key}" data-v="${esc(k)}"><span>${esc(key === 'ty' ? tyName(lang(), k) : key === 'ch' ? chName(lang(), k) : k)}</span><em>${n}</em></a>`).join('')}${list.length > lim ? `<a class="fmore" role="button" tabindex="0" data-more="${F.more === key ? '' : key}">${F.more === key ? '－' : '＋'} ${list.length - lim}</a>` : ''}</div>`; };
-  const stOpts = [['', 'fAll'], ['claim', 'st_claim'], ['confirmed', 'st_confirmed'], ['potential', 'st_potential'], ['upcoming', 'st_upcoming'], ['live', 'stLive'], ['reward', 'stReward'], ['ended', 'stEnded'], ...(S.xheat ? [['xhot', 'xHot']] : []), ...((S.tokenless || []).length ? [['tokenless', 'tlBoard']] : []), ...((S.bn || []).length ? [['bn', 'bnBoard']] : [])];
+  const stOpts = [['', 'fAll'], ['claim', 'st_claim'], ['confirmed', 'st_confirmed'], ['potential', 'st_potential'], ['upcoming', 'st_upcoming'], ['reward', 'stReward'], ['ended', 'stEnded'], ...(S.xheat ? [['xhot', 'xHot']] : []), ...((S.tokenless || []).length ? [['tokenless', 'tlBoard']] : []), ...((S.bn || []).length ? [['bn', 'bnBoard']] : [])];
   const funds = [[0, 'fAll'], [1e6, '$1M+'], [1e7, '$10M+'], [5e7, '$50M+']]; const SP = F.st === 'tokenless' || F.st === 'bn' || F.st === 'xhot'; /* 币安活动、无币协议是另一种清单：融资／类型／链／排序／视图都不适用，就不显示 */
   const qq = F.q.trim().toLowerCase(), spN = F.st === 'xhot' ? xRows(qq).length : F.st === 'bn' ? (S.bn || []).filter((x) => bnM(x, qq)).length : (S.tokenless || []).filter((x) => tlM(x, qq)).length;
   /* 统计卡和左侧状态是同一组筛选：「可以领了」就是状态＝可以领了；「全部」＝没有任何状态／快捷筛选 */
@@ -432,11 +593,11 @@ function settings() { const v = (k) => S.set[k] ?? '';
   return `<div class="setLay"><nav class="setNav">${secs.map((k) => `<a data-sec="${k}" class="${SEC === k ? 'on' : ''}${DRAFT[k] ? ' dirty' : ''}" ${SEC === k ? 'aria-current="page"' : ''} ${DRAFT[k] ? `title="${esc(t('secDraft'))}"` : ''}><span>${ic[k]}</span>${esc(k === 'wallet' ? t(S.feat?.keys ? 'wTitle' : 'wPwTitle') : k === 'tg' ? t('tgTitle') : k === 'keys' ? t('keysTitle') : k === 'diag' ? t('srcDiag') : k === 'log' ? t('logTitle') : k === 'upd' ? t('updTitle') : k === 'quit' ? t('quitTitle') : k === 'about' ? t('aboutTitle') : t('g:' + k).replace(/（.*|\(.*/, ''))}</a>`).join('')}<div class="setSafe">🔒 ${esc(t(S.feat?.keys ? 'safety' : 'safety1'))}</div></nav><div class="setBody" data-cur="${SEC}">${body(SEC)}</div></div>`; }
 // ── 方向 C：照 Copilot Money Mac 版整套（左侧栏：搜寻、导览、钱包清单、自动任务；右边卡片仪表板）。
 //    只换介面层：所有动作仍走原本的处理（data-tab／data-tk／data-arun／data-akill／data-add／#gateBar 批准视窗），不新增任何花钱或签名的路径。 ──
-const CXI = { home: '<rect x="4" y="4" width="7" height="9" rx="1.8"/><rect x="13" y="4" width="7" height="5" rx="1.8"/><rect x="13" y="11" width="7" height="9" rx="1.8"/><rect x="4" y="15" width="7" height="5" rx="1.8"/>', discover: '<circle cx="12" cy="12" r="8.2"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/>', mine: '<path d="M12 3.5 5 6.5v5.2c0 4.2 2.9 7.6 7 8.8 4.1-1.2 7-4.6 7-8.8V6.5z"/><path d="m9 12.2 2.1 2.1L15.2 10"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>', wallets: '<rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M15.5 14.5h2"/>', ledger: '<path d="M6.5 3.5h8l3.5 3.5v13.5h-11.5z"/><path d="M9.5 11h6M9.5 14.5h6M9.5 18h3.5"/>', settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M5.8 18.2l1.8-1.8M16.4 7.6l1.8-1.8"/>' };
+const CXI = { yap: '<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>', chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>', home: '<rect x="4" y="4" width="7" height="9" rx="1.8"/><rect x="13" y="4" width="7" height="5" rx="1.8"/><rect x="13" y="11" width="7" height="9" rx="1.8"/><rect x="4" y="15" width="7" height="5" rx="1.8"/>', discover: '<circle cx="12" cy="12" r="8.2"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/>', mine: '<path d="M12 3.5 5 6.5v5.2c0 4.2 2.9 7.6 7 8.8 4.1-1.2 7-4.6 7-8.8V6.5z"/><path d="m9 12.2 2.1 2.1L15.2 10"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>', wallets: '<rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M15.5 14.5h2"/>', ledger: '<path d="M6.5 3.5h8l3.5 3.5v13.5h-11.5z"/><path d="M9.5 11h6M9.5 14.5h6M9.5 18h3.5"/>', settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M5.8 18.2l1.8-1.8M16.4 7.6l1.8-1.8"/>' };
 const cxI = (k, sz = 18) => `<svg class="cxI" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CXI[k] || ''}</svg>`;
 /* 方向 B：每页跟「今天」一样，内容最上面放彩色图示＋大标题（照 Things 每个清单的标题），顶列不再重复页名 */
 const bPg = (k, html) => `<div class="bPg bPg-${k}"><header class="bHd bPH"><h2 id="bH1">${cxI(k, 24)}<span>${esc(t((CXT.find(([x]) => x === k) || [0, 'cxHome'])[1]))}</span></h2></header>${html}</div>`;
-const CXT = [['home', 'cxHome'], ['discover', 'tDiscover'], ['mine', 'tMine'], ['cal', 'tCal'], ['wallets', 'cxWallets'], ['ledger', 'cxLedger'], ['settings', 'tSettings']];
+const CXT = [['home', 'cxHome'], ['discover', 'tDiscover'], ['mine', 'tMine'], ['yap', 'cxYap'], ['cal', 'tCal'], ['chat', 'cxChat'], ['wallets', 'cxWallets'], ['ledger', 'cxLedger'], ['settings', 'tSettings']];
 const WCOL = ['#e8c66a', '#7da2ff', '#ff9b7a', '#7fd4a8', '#c08cff', '#5fd0e0', '#f07fb0', '#c9d16a'];
 const wCol = (id) => WCOL[Math.max(0, (S.wallets || []).findIndex((x) => x.id === id)) % WCOL.length];
 const wKind = (a) => (/^0x/i.test(String(a || '')) ? 'EVM' : 'SOL');
@@ -446,7 +607,7 @@ const mdS = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
 /* 左侧栏＋顶列（每次 render 都重画；搜寻框 #gq 是固定元素，打字时不会被洗掉） */
 function cxShell() { const A = S.auto || {}; const G = (A.gates || []).length; const nW = (S.wallets || []).length; const nM = Object.keys(S.my || {}).length;
   const nav = $('#tabs'); nav.setAttribute('aria-label', t('cxNav'));
-  setH(nav, CXT.map(([k, l]) => { const n = k === 'mine' ? nM : k === 'wallets' ? nW : 0; const bd = k === 'home' && G ? `<em class="cxBd y" title="${esc(t('cxSubGate', { n: G }))}">${G}</em>` : n ? `<em class="cxBd">${n}</em>` : ''; return `<a data-tab="${k}" role="link" tabindex="0" data-tip="${esc(t(l))}" class="${TAB === k ? 'on' : ''}" ${TAB === k ? 'aria-current="page"' : ''}>${cxI(k)}<span>${esc(t(l))}</span>${bd}</a>`; }).join(''));
+  setH(nav, CXT.map(([k, l]) => { const n = k === 'mine' ? nM : k === 'wallets' ? nW : k === 'chat' && TAB !== 'chat' ? Math.min(99, CH.unread) : 0; const bd = k === 'home' && G ? `<em class="cxBd y" title="${esc(t('cxSubGate', { n: G }))}">${G}</em>` : n ? `<em class="cxBd">${n}</em>` : ''; return `<a data-tab="${k}" role="link" tabindex="0" data-tip="${esc(t(l))}" class="${TAB === k ? 'on' : ''}" ${TAB === k ? 'aria-current="page"' : ''}>${cxI(k)}<span>${esc(t(l))}</span>${bd}</a>`; }).join(''));
   const W = S.wallets || []; setH($('#sideW'), bSideP() + `<div class="cxSec">${esc(t('cxWallets'))} · ${nW}</div>${W.slice(0, 8).map((w) => `<a class="cxWl" data-tab="wallets" role="link" tabindex="0" title="${esc(w.addr)}"><i style="background:${wCol(w.id)}"></i><span>${esc(w.label || short(w.addr))}</span><em>${wKind(w.addr)}</em></a>`).join('')}${W.length > 8 ? `<a class="cxWl more" data-tab="wallets" role="link" tabindex="0">+${W.length - 8}</a>` : ''}${W.length ? '' : `<a class="cxWl add" data-tab="wallets" role="link" tabindex="0">＋ ${esc(t('wAdd'))}</a>`}`);
   const st = A.set || {}; const ext = !st.wallet || st.wallet === 'ext'; const wl = st.wallet === 'okx' ? 'OKX' : st.wallet === 'baw' ? 'Binance' : st.wallet === 'key' ? t('awKey') : t('awExt'); const run = A.busy || !!A.batch || (A.runs || []).some((r) => r.status === 'running');
   $('#sideA').innerHTML = `<a class="cxAuto ${A.kill ? 'k' : ''}" data-tab="mine" role="link" tabindex="0"><span class="r"><b>${esc(t('aTitle'))}</b><span class="st ${A.kill ? 'k' : run ? 'on' : ''}">● ${esc(A.kill ? t('cxStKill') : run ? t('as_running') : t('cxStIdle'))}</span></span><span class="r">${esc(wl)}</span><span class="r">${esc(st.autopilot ? t('cxAutoOn') : t('cxAutoOff'))}</span><span class="r sm">${esc(ext ? t('cxExtShort') : t('aUsedToday', { v: usd(A.dayUsed || 0), m: usd(+st.maxDayUsd) }))}</span></a>`;
