@@ -40,7 +40,7 @@ ok('sign.mjs（临时测试金钥）跑得完', /^signed 9\.9\.9/.test(out.trim(
 ok('sign.mjs 没有执行 repo 里的 lib/updater.mjs（记号档不存在）', !existsSync(MARK));
 let man = null; try { man = JSON.parse(readFileSync(join(repo, 'update.json'), 'utf8')); } catch {}
 const { sig, ...body } = man || {};
-const LEGACY = /^(server\.mjs|run\.mjs|open\.mjs|install\.mjs|uninstall\.mjs|mac-install\.sh|version\.json|README\.md|LICENSE|给AI的说明\.md|ui\/[\w.-]+|assets\/[\w.-]+|lib\/[\w.-]+(\/[\w.-]+)*\.mjs|①双击安装（Windows）\.bat|移除（Windows）\.bat|安装（Mac）\.command|移除（Mac）\.command)$/u;
+const LEGACY = /^(server\.mjs|run\.mjs|open\.mjs|install\.mjs|uninstall\.mjs|mac-install\.sh|version\.json|README\.md|LICENSE|给AI的说明\.md|ui\/[\w.-]+|assets\/[\w.-]+|lib\/[\w.-]+(\/[\w.-]+)*\.mjs|一键安装\.bat|①双击安装（Windows）\.bat|移除（Windows）\.bat|安装（Mac）\.command|移除（Mac）\.command)$/u;
 const want = git('ls-tree', '-r', '--name-only', head).split('\n').filter((p) => p && U.allowed(p) && LEGACY.test(p)).sort();
 ok('清单的档案 = updater.allowed() 认可的档案（不多不少）', man && JSON.stringify(body.files.map((f) => f.path).sort()) === JSON.stringify(want), JSON.stringify(man && body.files.map((f) => f.path)));
 ok('sign.mjs 的签章，用 updater.canon() 重算内容也验得过（两边 canon 真的一样）', man && U.verifySig(body, sig, [KM.publicKey]));

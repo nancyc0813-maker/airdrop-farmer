@@ -23,7 +23,21 @@ curl -fsSL https://raw.githubusercontent.com/nancyc0813-maker/airdrop-farmer/mai
 
 没有 Node.js 会自动下载官方版并核对档案，不用管理员密码、不会被系统挡。装好后桌面会出现图示，开机登入后自动在背景运行。
 
-**Windows**：先装 Node.js（LTS）：https://nodejs.org ；再按本页绿色的「Code」→「Download ZIP」，全部解压后双击 `①双击安装（Windows）.bat`。
+**Windows**（最省事：让你的 AI 帮你装）：把这句丢给你电脑上能执行指令的 AI ——「帮我安装 https://github.com/nancyc0813-maker/airdrop-farmer 」。
+
+或自己打开 **PowerShell**，贴这一段按 Enter（自动下载、自动用 winget 装 Node、装好自动开视窗，不用先装 Node、不用解除封锁）：
+
+```
+git clone https://github.com/nancyc0813-maker/airdrop-farmer.git "$HOME\Desktop\airdrop-farmer"; cd "$HOME\Desktop\airdrop-farmer"; .\一键安装.bat
+```
+
+没有 git 就用这段（下载 ZIP、自动解压再装）：
+
+```
+$d="$HOME\Desktop\airdrop-farmer"; iwr https://codeload.github.com/nancyc0813-maker/airdrop-farmer/zip/refs/heads/main -OutFile "$env:TEMP\af.zip"; Expand-Archive "$env:TEMP\af.zip" "$env:TEMP\af" -Force; if(Test-Path $d){Remove-Item $d -Recurse -Force}; Move-Item "$env:TEMP\af\airdrop-farmer-main" $d; cd $d; .\一键安装.bat
+```
+
+装好后桌面会出现「撸毛助手」图示。（若你改用「Code → Download ZIP」手动安装，Windows 解压后双击 `一键安装.bat` 时可能跳 SmartScreen，点「更多信息 → 仍要运行」即可；用上面 AI／PowerShell 的方式则不会跳。）
 
 **自动更新**：装好后不用再下载。程式每 15 分钟检查一次，有新版就自动换上（你的设定和纪录不会动；新版打不开会自动退回旧版）。在「设定 → 版本更新」可以看版本、手动检查。
 
@@ -31,10 +45,10 @@ curl -fsSL https://raw.githubusercontent.com/nancyc0813-maker/airdrop-farmer/mai
 
 移除：Windows 双击 `移除（Windows）.bat`；Mac 在终端机执行 `bash ~/Library/Application\ Support/lumao/移除（Mac）.command`（你的资料不会删）。
 
-- EN: Mac — open Terminal, paste the line above, press Enter (Node.js is downloaded and verified automatically, no admin password). Windows — install Node.js, Code → Download ZIP, extract, double-click the .bat. Updates install automatically.
-- VI: Mac — mở Terminal, dán dòng lệnh ở trên rồi nhấn Enter. Windows — cài Node.js, Code → Download ZIP, giải nén, nhấp đúp file .bat. Tự động cập nhật.
-- KO: Mac — 터미널에 위 명령 한 줄을 붙여넣고 Enter. Windows — Node.js 설치 후 Code → Download ZIP, 압축 해제, .bat 더블클릭. 자동 업데이트.
-- JA: Mac — ターミナルに上の 1 行を貼り付けて Enter。Windows — Node.js をインストールし、Code → Download ZIP、解凍して .bat をダブルクリック。自動アップデート。
+- EN: Mac — open Terminal, paste the line above, press Enter. Windows — easiest is to tell your AI "install https://github.com/nancyc0813-maker/airdrop-farmer", or paste the PowerShell block above (it auto-downloads, installs Node via winget, and opens — no need to pre-install Node or unblock anything). Updates install automatically.
+- VI: Mac — mở Terminal, dán dòng lệnh trên rồi Enter. Windows — dễ nhất là bảo AI của bạn "cài https://github.com/nancyc0813-maker/airdrop-farmer", hoặc dán đoạn PowerShell ở trên (tự tải, tự cài Node bằng winget, tự mở — không cần cài Node trước hay bỏ chặn). Tự động cập nhật.
+- KO: Mac — 터미널에 위 줄을 붙여넣고 Enter. Windows — 가장 쉬운 방법은 AI에게 "https://github.com/nancyc0813-maker/airdrop-farmer 설치해줘"라고 하거나, 위 PowerShell 블록을 붙여넣기 (자동 다운로드·winget으로 Node 자동 설치·자동 실행 — Node 미리 설치나 차단 해제 불필요). 자동 업데이트.
+- JA: Mac — ターミナルに上の行を貼り付けて Enter。Windows — いちばん簡単なのは AI に「https://github.com/nancyc0813-maker/airdrop-farmer をインストールして」と頼むか、上の PowerShell を貼り付け（自動ダウンロード・winget で Node 自動インストール・自動起動。事前の Node 導入やブロック解除は不要）。自動アップデート。
 
 🔒 预设不碰私钥；只有你开「自动任务」时才会签名，保护方式依钱包而不同：自己的钱包插件＝由插件让你按确认，撸毛助手不经手、不设上限；OKX／币安 AI 钱包＝先过统一安全闸门，每个新的网站＋合约＋功能第一次都要输入金库密码核准（可勾「以后自动」），超过上限或高风险动作每次都要密码；本地钱包＝同样先过统一安全闸门，预设只能用测试网，每个新的网站＋合约＋功能第一次和高风险动作都要密码，超过上限一律拒绝。只在本机 127.0.0.1 运行，资料存在 `data/`。所有筛选条件预设关闭，由你自己设定。只整理公开来源的事实，不是投资建议（DYOR）。
 
