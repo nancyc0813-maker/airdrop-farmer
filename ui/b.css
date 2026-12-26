@@ -39,7 +39,7 @@ html,body{background:#fff!important;color:var(--c-ink)}
 #side nav#tabs a[data-tab="settings"] .cxI{color:#7a7d84}
 .cxBd{background:transparent;color:var(--c-mute);font-weight:500}
 nav#tabs a.on .cxBd{background:transparent;color:var(--c-mute)}
-.cxBd.y,nav#tabs a.on .cxBd.y{background:var(--b-pink);color:#fff;font-weight:700}
+.cxBd.y,nav#tabs a.on .cxBd.y{background:var(--b-pink);color:#fff;font-weight:600}
 .cxSec{color:var(--c-mute);font-weight:600;margin:18px 10px 4px}
 .bP{display:flex;align-items:center;gap:9px;min-height:30px;padding:4px 10px;border-radius:7px;font-size:14px;color:var(--c-ink);text-decoration:none!important;cursor:pointer}
 .bP:hover{background:#e9ebef}
@@ -67,17 +67,17 @@ main#main{padding:28px 40px 80px}
 /* ── 首页 ── */
 .bHome{max-width:760px;margin:0 auto;padding-top:6px}
 .bHd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.bHd h2{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.bHd h2{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .bStar{color:var(--b-star);font-size:24px}
 .btn.bRun{height:34px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;background:#1068c0;border:0;color:#fff}
 .btn.bRun:hover{background:#0d5aa8}
 .btn.bRun:disabled{background:#eef0f3;color:var(--c-ink2);cursor:default;opacity:1}
 .cxSpin{border-color:#d4d7dd;border-top-color:#1068c0}
-.bSub{margin:6px 0 22px 38px;color:var(--c-mute);font-size:14px;line-height:1.5}.bSub b{color:var(--c-ink2);font-weight:600}
+.bSub{margin:7px 0 24px 38px;color:var(--c-mute);font-size:14.5px;line-height:1.6}.bSub b{color:var(--c-ink2);font-weight:600}
 
 /* 红框：等你批准（有才出现） */
 .bFlag{border:2px solid var(--b-alert);border-radius:12px;padding:12px 16px 10px;margin:0 0 28px;background:#fff}
-.bFlag h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:700;color:#b42318}
+.bFlag h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:600;color:#b42318}
 .bN{margin-left:auto;min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:#c4161c;color:#fff;font-size:12px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
 .bFi{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #f3d6d6}
 .bFi .l{flex:1;min-width:0}.bFi b{display:block;font-weight:600;overflow-wrap:anywhere}
@@ -88,7 +88,7 @@ main#main{padding:28px 40px 80px}
 
 /* 任务清单：照项目分组（蓝色分组标题＋细线），每列一个任务，右边每个钱包一个勾选标签 */
 .bG{margin:0 0 26px}
-.bGh{display:flex;align-items:baseline;gap:10px;margin:0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:15px;font-weight:700}
+.bGh{display:flex;align-items:baseline;gap:10px;margin:0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:15px;font-weight:600}
 .bGh a{color:var(--b-blue);text-decoration:none;cursor:pointer}.bGh a:hover{text-decoration:underline}
 .bGh small{margin-left:auto;font-size:var(--fs-s);font-weight:500;color:var(--c-mute);white-space:nowrap}
 .hot{color:#b42318;font-weight:600}
@@ -115,7 +115,7 @@ main#main{padding:28px 40px 80px}
 
 /* 下方两段：截止与里程碑、已查证（细线分段，不用卡片） */
 .bBelow{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
-.bSec h3{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:13px;font-weight:700;color:var(--c-mute);letter-spacing:.02em}
+.bSec h3{display:flex;align-items:baseline;gap:10px;margin:18px 0 0;padding:0 0 6px;border-bottom:1px solid #e6e8ec;font-size:13px;font-weight:600;color:var(--c-mute);letter-spacing:.02em}
 .bSec h3 a{margin-left:auto;font-weight:500;color:#1068c0;text-decoration:none;cursor:pointer}
 .bL li{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 0;border-bottom:1px solid #f1f2f4}
 .bL .nm{flex:0 1 auto;min-width:0;color:var(--c-ink);font-weight:500;text-decoration:none;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bL .nm:hover{color:#1068c0}
@@ -154,7 +154,7 @@ main#main{padding:28px 40px 80px}
 @media (max-width:1000px){
  #side{background:var(--c-side);border-bottom:1px solid #e6e8ec}
  main#main{padding:18px 16px 80px}
- .gbTog{border:2px solid #ff4d4f;background:#c4161c;color:#fff;font-weight:700;position:sticky;top:0;z-index:2}
+ .gbTog{border:2px solid #ff4d4f;background:#c4161c;color:#fff;font-weight:600;position:sticky;top:0;z-index:2}
 }
 @media (max-width:760px){
  .bSub,.bSys{margin-left:0}
@@ -212,7 +212,7 @@ main#main{padding:28px 40px 80px}
 /* 数字列（KPI）：变成标题下面一行数字，不用框 */
 .kpi{border-top:0!important;gap:28px;margin-bottom:22px}
 .kpi .kp{padding:0;border-right:0;flex:0 0 auto}
-.kpi .kp b{font-size:20px;font-weight:700;color:var(--c-ink)}
+.kpi .kp b{font-size:20px;font-weight:600;color:var(--c-ink)}
 .kpi .kp small{color:var(--c-mute)}
 .kpi .kp:hover{background:transparent}
 
