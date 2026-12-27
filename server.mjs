@@ -169,7 +169,7 @@ async function digest() { const all = ENF() ? view().filter((o) => vListed(o) &&
 async function linkTick() { const want = []; for (const it of Object.values(MY.items)) for (const u of [it.link]) if (u) want.push(u); for (const o of ST.list) for (const u of [o.links.join, o.links.site]) if (u) want.push(u);
   let n = 0; for (const u of [...new Set(want)]) { const r = RISK[u]; if (r && Date.now() - r.at < 86400e3) continue; if (n++ >= T.linkBudget) break; try { RISK[u] = { ...(await checkUrl(u, SET)), at: Date.now() }; } catch {} } if (n) DB.write('risk.json', RISK); }
 const riskOf = (u) => (u && RISK[u] ? { u, lvl: RISK[u].lvl, why: RISK[u].why } : null);
-/* 自动更新（同 TermiX 工具的做法）：每 15 分钟读一次 GitHub 上签名过的更新清单；有新版、而且没有自动任务在跑 → 立刻换上并重开。开发资料夹（有 .git）和测试模式不自动更新 */
+/* 自动更新（同 TermiX 工具的做法）：每 1 小时读一次 GitHub 上签名过的更新清单；有新版、而且没有自动任务在跑 → 立刻换上并重开。开发资料夹（有 .git）和测试模式不自动更新 */
 const UP = makeUpdater({ root: ROOT, version: VERSION, log: (m) => log(m), base: process.env.LUMAO_UPDATE_BASE || undefined }); const upAuto = !existsSync(join(ROOT, '.git')) && (!process.env.LUMAO_TEST || !!process.env.LUMAO_UPDATE_BASE);
 async function upTick(force) { if ((!upAuto && !force) || UP.status().applied) return UP.status(); const s = await UP.check(); if (!s.available) return s; if (AUTO.active()) { log('update waiting: auto task running'); return { ...s, wait: 1 }; }
   AUTO.hold(true); try { await UP.apply(); } catch (e) { AUTO.hold(false); throw e; } /* 下载期间不开始新任务；失败就恢复 */
@@ -345,7 +345,7 @@ async function handle(req, res) {
     return J(res, 404, { err: 'not found' });
   } catch (e) { log(L('logErr') + safeErr(e)); return J(res, 500, { err: 'server' }); } }
 const port = +process.env.LUMAO_PORT || T.port;
-server.listen(port, '127.0.0.1', () => { migrateMy(); log(L('logStart', { v: VERSION, p: port })); writeFileSync(join(ROOT, 'data', 'url.txt'), `http://127.0.0.1:${port}/?k=${CFG.key}`); rebuild(false); setTimeout(() => tick().catch(() => {}), 3000); setInterval(() => tick().catch(() => {}), T.tickMs); setTimeout(() => upTick().catch((e) => log('update: ' + safeErr(e))), 20e3); setInterval(() => upTick().catch((e) => log('update: ' + safeErr(e))), 15 * 60e3); });
+server.listen(port, '127.0.0.1', () => { migrateMy(); log(L('logStart', { v: VERSION, p: port })); writeFileSync(join(ROOT, 'data', 'url.txt'), `http://127.0.0.1:${port}/?k=${CFG.key}`); rebuild(false); setTimeout(() => tick().catch(() => {}), 3000); setInterval(() => tick().catch(() => {}), T.tickMs); setTimeout(() => upTick().catch((e) => log('update: ' + safeErr(e))), 20e3); setInterval(() => upTick().catch((e) => log('update: ' + safeErr(e))), 60 * 60e3); });
 /* 端口被占用：先看是不是自己已经在跑（安装时安装程式和开机启动会同一秒各开一次）→ 是的话记一般讯息、安静结束；不是才算启动失败 */
 server.on('error', async (e) => { if (e.code !== 'EADDRINUSE') { log(L('logStartFail') + safeErr(e)); process.exit(1); }
   let mine = false; try { const r = await fetch(`http://127.0.0.1:${port}/api/alive`, { signal: AbortSignal.timeout(3000) }); mine = r.status === 403 && /no key/.test(await r.text()); } catch {}
