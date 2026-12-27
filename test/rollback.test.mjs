@@ -8,7 +8,7 @@ const ROOT = new URL('..', import.meta.url).pathname; let P = 0, F = 0; const ok
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const APP = mkdtempSync(join(tmpdir(), 'rb-')); for (const f of ['server.mjs', 'run.mjs', 'version.json', 'lib', 'ui', 'assets']) cpSync(join(ROOT, f), join(APP, f), { recursive: true });
 const { privateKey, publicKey } = generateKeyPairSync('ed25519'); const pem = publicKey.export({ type: 'spki', format: 'pem' }).replace(/-----[^-]+-----|\s/g, '');
-const uf = join(APP, 'lib', 'updater.mjs'); writeFileSync(uf, readFileSync(uf, 'utf8').replace('MCowBQYDK2VwAyEAkSq3pNUZRYBuBSR6NY1uWzMDMDHkXR1PS4db5mt9WWc=', pem));
+const uf = join(APP, 'lib', 'updater.mjs'); writeFileSync(uf, readFileSync(uf, 'utf8').replace('MCowBQYDK2VwAyEAN5SV7qdAQik4Fc15f0g85RsZnrCG4ma6HeH+1shr9I0=', pem));
 const OLD = JSON.parse(readFileSync(join(APP, 'version.json'), 'utf8')).version; const oldServer = readFileSync(join(APP, 'server.mjs'));
 const BAD = Buffer.from("console.error('new version boot failure (test)'); process.exit(1);\n"); const VJ = Buffer.from(JSON.stringify({ version: '9.9.9', date: '2026-12-31' }));
 const commit = 'c'.repeat(40); const sha = (b) => createHash('sha256').update(b).digest('hex');
